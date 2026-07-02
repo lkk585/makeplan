@@ -1,0 +1,1129 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>策宣簿 · 让每一次宣传，都有好故事可讲</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0b6e7a;
+            --primary-light: #1a8a9a;
+            --primary-dark: #06525c;
+            --primary-bg: #e6f4f6;
+            --accent: #e8a838;
+            --accent-light: #f5d48a;
+            --text-dark: #2a3a4a;
+            --text-mid: #5a6e82;
+            --text-light: #8e9bac;
+            --bg-body: #f7f9fc;
+            --card-bg: #ffffff;
+            --border-light: #e0e6ed;
+            --shadow: 0 8px 30px rgba(11, 110, 122, 0.08);
+            --shadow-hover: 0 16px 48px rgba(11, 110, 122, 0.15);
+            --radius: 18px;
+            --radius-sm: 10px;
+            --transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --font-main: 'Segoe UI', 'PingFang SC', Roboto, system-ui, sans-serif;
+            --font-heading: 'Poppins', var(--font-main);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-body);
+            color: var(--text-dark);
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            position: relative;
+        }
+        .app-wrapper { max-width: 1400px; width: 100%; padding: 0 20px; }
+        .site-header {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            padding: 20px 0; border-bottom: 2px solid var(--border-light); margin-bottom: 32px; gap: 16px;
+        }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand-icon {
+            width: 48px; height: 48px; background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 14px; display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 24px; box-shadow: 0 6px 16px rgba(11,110,122,0.3); transition: var(--transition);
+        }
+        .brand-icon:hover { transform: scale(1.05); box-shadow: 0 8px 20px rgba(11,110,122,0.4); }
+        .brand h1 { font-family: var(--font-heading); font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: var(--text-dark); }
+        .brand h1 span { color: var(--primary); }
+        .brand small { display: block; font-size: 14px; font-weight: 400; color: var(--text-light); margin-top: 2px; }
+        .year-badge {
+            background: var(--primary-bg); padding: 8px 20px; border-radius: 30px; font-weight: 600;
+            font-size: 14px; color: var(--primary-dark); display: inline-flex; align-items: center; gap: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .year-badge i { color: var(--primary); }
+        .filters-bar {
+            background: var(--card-bg); border-radius: var(--radius); padding: 24px 32px; box-shadow: var(--shadow);
+            margin-bottom: 36px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 40px;
+            border: 1px solid var(--border-light);
+        }
+        .filter-group { display: flex; flex-direction: column; gap: 8px; flex: 1 0 180px; }
+        .filter-group label { font-size: 14px; font-weight: 600; color: var(--text-mid); display: flex; align-items: center; gap: 8px; }
+        .filter-group label i { color: var(--primary-light); }
+        .filter-group select, .filter-group input[type="text"] {
+            padding: 12px 18px; border: 1px solid var(--border-light); border-radius: var(--radius-sm);
+            font-size: 16px; font-family: var(--font-main); background: var(--bg-body); color: var(--text-dark);
+            transition: all 0.2s ease; width: 100%; cursor: pointer;
+        }
+        .filter-group select {
+            appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238e9bac' width='18px' height='18px'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 12px center;
+        }
+        .filter-group select:focus, .filter-group input[type="text"]:focus {
+            border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(11,110,122,0.15); background-color: var(--card-bg);
+        }
+        .form-hint { font-size: 13px; color: var(--text-light); margin-top: 4px; }
+        .filter-actions { display: flex; gap: 16px; align-items: center; flex: 0 0 auto; }
+        .btn {
+            padding: 12px 28px; border: none; border-radius: var(--radius-sm); font-weight: 600; font-size: 16px;
+            background: var(--primary); color: #fff; cursor: pointer; transition: all 0.2s; display: inline-flex;
+            align-items: center; gap: 10px; white-space: nowrap; box-shadow: var(--shadow);
+        }
+        .btn:hover { background: var(--primary-dark); transform: translateY(-3px); box-shadow: 0 10px 25px rgba(11,110,122,0.3); }
+        .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); box-shadow: none; }
+        .btn-outline:hover { background: var(--primary-bg); transform: translateY(-3px); box-shadow: 0 4px 10px rgba(11,110,122,0.1); }
+        .stats-row {
+            display: flex; flex-wrap: wrap; gap: 20px 40px; background: var(--card-bg); padding: 18px 32px;
+            border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 30px; align-items: center;
+            border: 1px solid var(--border-light);
+        }
+        .stats-row .stat-item { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--text-mid); }
+        .stats-row .stat-item i { color: var(--primary-light); width: 20px; font-size: 18px; }
+        .stats-row .stat-item strong { color: var(--primary-dark); font-size: 22px; margin-right: 4px; font-weight: 700; }
+        .section-title {
+            display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap;
+            gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border-light);
+        }
+        .section-title h2 { font-family: var(--font-heading); font-size: 24px; font-weight: 700; color: var(--text-dark); display: flex; align-items: center; gap: 10px; }
+        .section-title h2 i { color: var(--accent); font-size: 22px; }
+        .section-title .sub { font-size: 16px; color: var(--text-light); font-weight: 500; display: flex; align-items: center; gap: 8px; }
+        .section-title .sub i { color: var(--primary-light); }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 28px; }
+        .event-card {
+            background: var(--card-bg); border-radius: var(--radius); padding: 24px 26px 26px;
+            box-shadow: var(--shadow); transition: var(--transition); border: 1px solid var(--border-light);
+            border-left: 6px solid var(--primary-light); cursor: pointer; display: flex; flex-direction: column; position: relative;
+        }
+        .event-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); border-left-color: var(--primary); }
+        .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; }
+        .date-badge { background: var(--primary-bg); color: var(--primary-dark); font-weight: 700; padding: 4px 16px; border-radius: 30px; white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+        .date-badge i { color: var(--primary); font-size: 14px; }
+        .main-type-tag { font-size: 13px; background: var(--primary-bg); color: var(--primary-dark); padding: 4px 12px; border-radius: 30px; font-weight: 500; display: flex; align-items: center; gap: 6px; }
+        .main-type-tag i { color: var(--primary-light); }
+        .event-card h3 { font-family: var(--font-heading); font-size: 20px; font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; color: var(--text-dark); line-height: 1.3; }
+        .event-card h3 i { color: var(--accent); font-size: 18px; }
+        .brief { color: var(--text-mid); font-size: 14px; line-height: 1.6; flex: 1; margin-bottom: 16px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--border-light); padding-top: 16px; margin-top: 8px; flex-wrap: wrap; gap: 10px; }
+        .formats { display: flex; gap: 8px; font-size: 13px; color: var(--text-light); flex-wrap: wrap; }
+        .format-tag { background: #f0f4f8; padding: 3px 8px; border-radius: 6px; color: var(--text-mid); font-weight: 500; display: inline-flex; align-items: center; gap: 4px; }
+        .format-tag i { color: var(--text-light); }
+        .click-hint { color: var(--primary-light); font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+        .click-hint i { font-size: 12px; transition: transform 0.2s; }
+        .event-card:hover .click-hint i { transform: translateX(4px); }
+        .no-results {
+            grid-column: 1 / -1; text-align: center; padding: 80px 20px; background: var(--card-bg);
+            border-radius: var(--radius); color: var(--text-light); border: 1px solid var(--border-light); box-shadow: var(--shadow);
+        }
+        .no-results i { font-size: 64px; opacity: 0.2; margin-bottom: 20px; }
+        .no-results h3 { font-family: var(--font-heading); font-size: 24px; color: var(--text-mid); margin-bottom: 12px; }
+        .no-results p { font-size: 16px; color: var(--text-light); line-height: 1.6; }
+        .modal-overlay {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); backdrop-filter: blur(8px);
+            z-index: 999; justify-content: center; align-items: center; padding: 24px; opacity: 0; transition: opacity 0.3s;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-box {
+            background: var(--card-bg); border-radius: var(--radius); max-width: 960px; width: 100%; max-height: 90vh;
+            overflow-y: auto; padding: 36px 40px 40px; position: relative; box-shadow: 0 40px 100px rgba(0,0,0,0.35);
+            transform: translateY(20px); opacity: 0; transition: opacity 0.3s, transform 0.3s; border: 1px solid var(--border-light);
+        }
+        .modal-overlay.active .modal-box { transform: translateY(0); opacity: 1; }
+        .modal-close { position: absolute; top: 18px; right: 18px; background: #f0f4f8; border: none; border-radius: 50%; width: 44px; height: 44px; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-light); z-index: 10; transition: all 0.2s; }
+        .modal-close:hover { background: var(--primary-bg); color: var(--primary); transform: rotate(90deg) scale(1.05); }
+        .modal-title { font-family: var(--font-heading); font-size: 30px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; color: var(--primary-dark); line-height: 1.2; }
+        .modal-title i { color: var(--accent); font-size: 28px; }
+        .modal-sub { color: var(--text-light); font-size: 15px; margin-bottom: 24px; border-bottom: 1px dashed var(--border-light); padding-bottom: 18px; }
+        .modal-tabs { display: flex; gap: 6px; background: var(--bg-body); border-radius: var(--radius-sm); padding: 6px; margin-bottom: 28px; flex-wrap: wrap; box-shadow: inset 0 1px 3px rgba(0,0,0,0.05); }
+        .modal-tabs button { flex: 1; min-width: 100px; padding: 12px 18px; border: none; background: transparent; border-radius: 8px; font-weight: 600; color: var(--text-mid); cursor: pointer; transition: all 0.2s; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .modal-tabs button.active { background: var(--card-bg); color: var(--primary); box-shadow: 0 4px 12px rgba(0,0,0,0.08); font-weight: 700; }
+        .modal-tabs button:hover:not(.active) { color: var(--primary-dark); background: #f0f4f8; }
+        .tab-content { display: none; opacity: 0; transform: translateY(10px); transition: opacity 0.2s, transform 0.2s; }
+        .tab-content.active { display: block; opacity: 1; transform: translateY(0); }
+        .tab-content h4 { font-family: var(--font-heading); font-size: 20px; margin-bottom: 15px; color: var(--primary-dark); display: flex; align-items: center; gap: 10px; border-bottom: 1px dotted var(--border-light); padding-bottom: 10px; }
+        .tab-content h4 i { color: var(--accent); font-size: 20px; }
+        .content-block { background: var(--bg-body); padding: 22px 26px; border-radius: var(--radius-sm); margin-bottom: 20px; white-space: pre-wrap; line-height: 1.8; font-size: 15px; color: var(--text-mid); border: 1px solid var(--border-light); }
+        .content-block strong { color: var(--text-dark); font-weight: 600; }
+        .site-footer { margin-top: 50px; padding-top: 28px; border-top: 2px solid var(--border-light); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; color: var(--text-light); font-size: 14px; }
+        .site-footer span { display: flex; align-items: center; gap: 8px; }
+        .site-footer span i { color: var(--primary-light); }
+        .loading-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.8); backdrop-filter: blur(2px); display: flex; justify-content: center; align-items: center; z-index: 1000; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }
+        .loading-overlay.active { opacity: 1; visibility: visible; }
+        .loading-overlay i { font-size: 48px; color: var(--primary); animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @media (max-width: 1024px) { .cards-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); } }
+        @media (max-width: 768px) {
+            body { padding: 15px; } .app-wrapper { padding: 0 10px; }
+            .filters-bar { flex-direction: column; padding: 20px 24px; gap: 20px; }
+            .filter-group { flex: auto; } .filter-actions { flex-wrap: wrap; gap: 10px; }
+            .btn { flex: 1; justify-content: center; padding: 10px 20px; font-size: 15px; }
+            .modal-box { padding: 28px 24px; max-width: 95vw; }
+            .modal-title { font-size: 24px; } .cards-grid { grid-template-columns: 1fr; }
+            .stats-row { flex-direction: column; gap: 10px; padding: 15px 20px; }
+            .site-header { flex-direction: column; }
+            .brand h1 { font-size: 22px; }
+        }
+        .modal-box::-webkit-scrollbar { width: 6px; } .modal-box::-webkit-scrollbar-track { background: var(--bg-body); border-radius: 10px; }
+        .modal-box::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div class="app-wrapper">
+        <main>
+            <header class="site-header">
+                <div class="brand">
+                    <div class="brand-icon"><i class="fas fa-book-open"></i></div>
+                    <div>
+                        <h1>策宣<span>簿</span></h1>
+                        <small>让每一次宣传，都有好故事可讲</small>
+                    </div>
+                </div>
+                <div><span class="year-badge"><i class="fas fa-calendar-alt"></i> 2026</span></div>
+            </header>
+            <section class="filters-bar">
+                <div class="filter-group">
+                    <label for="industrySelect"><i class="fas fa-briefcase"></i> 岗位 / 职业</label>
+                    <select id="industrySelect">
+                        <option value="hospital">🏥 医院</option>
+                        <option value="school">🎓 学校</option>
+                        <option value="police">👮 公安/交警</option>
+                        <option value="fire">🧯 消防/应急</option>
+                        <option value="culture">🏛️ 文旅/博物馆</option>
+                        <option value="community">🏘️ 社区/街道办</option>
+                        <option value="party">🚩 党建</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="monthSelect"><i class="fas fa-calendar-day"></i> 月份</label>
+                    <select id="monthSelect">
+                        <option value="1">1月</option><option value="2">2月</option><option value="3">3月</option>
+                        <option value="4">4月</option><option value="5">5月</option><option value="6" selected>6月</option>
+                        <option value="7">7月</option><option value="8">8月</option><option value="9">9月</option>
+                        <option value="10">10月</option><option value="11">11月</option><option value="12">12月</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="searchInput"><i class="fas fa-search"></i> 关键词搜索</label>
+                    <input type="text" id="searchInput" placeholder="搜索标题或简介">
+                </div>
+                <div class="filter-group">
+                    <label for="formatSelect"><i class="fas fa-tasks"></i> 活动形式</label>
+                    <select id="formatSelect">
+                        <option value="all">全部形式</option>
+                        <option value="科普视频">🎬 科普视频</option>
+                        <option value="直播">📡 直播</option>
+                        <option value="义诊/体验">🏥 义诊/体验</option>
+                        <option value="温情短片">❤️ 温情短片</option>
+                        <option value="图文/海报">🖼️ 图文/海报</option>
+                        <option value="讲座/培训">🎤 讲座/培训</option>
+                        <option value="演练/开放日">🚨 演练/开放日</option>
+                        <option value="沉浸式云游">🌐 沉浸式云游</option>
+                        <option value="文物故事">🏺 文物故事</option>
+                        <option value="旅游攻略">🗺️ 旅游攻略</option>
+                        <option value="民俗体验">🎎 民俗体验</option>
+                        <option value="志愿服务">🤝 志愿服务</option>
+                        <option value="邻里故事">🏡 邻里故事</option>
+                        <option value="活动招募">📢 活动招募</option>
+                    </select>
+                    <span class="form-hint">筛选包含该形式的主题活动</span>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn" id="applyFilters"><i class="fas fa-filter"></i> 筛选</button>
+                    <button class="btn btn-outline" id="resetFilters"><i class="fas fa-undo"></i> 重置</button>
+                </div>
+            </section>
+            <section class="stats-row" id="statsRow">
+                <span class="stat-item"><i class="fas fa-calendar-check"></i> <strong id="statTotal">0</strong> 个活动节点</span>
+                <span class="stat-item"><i class="fas fa-video"></i> 视频 <strong id="statVideo">0</strong></span>
+                <span class="stat-item"><i class="fas fa-broadcast-tower"></i> 直播 <strong id="statLive">0</strong></span>
+                <span class="stat-item"><i class="fas fa-notes-medical"></i> 义诊/体验 <strong id="statClinic">0</strong></span>
+                <span class="stat-item"><i class="fas fa-heart"></i> 温情短片 <strong id="statWarm">0</strong></span>
+                <span class="stat-item"><i class="fas fa-image"></i> 图文 <strong id="statPhoto">0</strong></span>
+            </section>
+            <section>
+                <div class="section-title">
+                    <h2 id="monthTitle"><i class="fas fa-calendar-alt"></i> 6月 策划方案</h2>
+                    <span class="sub" id="industryLabel"><i class="fas fa-briefcase"></i> 医院</span>
+                </div>
+                <div class="cards-grid" id="cardsGrid" role="list"></div>
+            </section>
+        </main>
+        <footer class="site-footer">
+            <span>© 2026 策宣簿 · 让每一次宣传，都有好故事可讲</span>
+            <span><i class="fas fa-hands-clapping"></i> 覆盖医院 · 学校 · 公安 · 消防 · 文旅 · 社区 · 党建</span>
+        </footer>
+    </div>
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            <div class="modal-title" id="modalTitle"></div>
+            <div class="modal-sub" id="modalSub"></div>
+            <div class="modal-tabs">
+                <button class="active" data-tab="tab1"><i class="fas fa-book-open"></i> 科普内容</button>
+                <button data-tab="tab2"><i class="fas fa-lightbulb"></i> 设计思路</button>
+                <button data-tab="tab3"><i class="fas fa-newspaper"></i> 新闻稿模板</button>
+                <button data-tab="tab4"><i class="fas fa-film"></i> 视频脚本</button>
+            </div>
+            <div id="tab1" class="tab-content active"><h4><i class="fas fa-book-open"></i> 科普内容</h4><div class="content-block" id="modalScience"></div></div>
+            <div id="tab2" class="tab-content"><h4><i class="fas fa-lightbulb"></i> 设计思路</h4><div class="content-block" id="modalIdea"></div></div>
+            <div id="tab3" class="tab-content"><h4><i class="fas fa-newspaper"></i> 新闻稿模板</h4><div class="content-block" id="modalPress"></div></div>
+            <div id="tab4" class="tab-content"><h4><i class="fas fa-film"></i> 视频脚本</h4><div class="content-block" id="modalScript"></div></div>
+        </div>
+    </div>
+    <div class="loading-overlay" id="loadingOverlay"><i class="fas fa-spinner"></i></div>
+
+    <script>
+    const DB = {
+        hospital: {
+            name: '医院', icon: 'fa-hospital-user',
+            months: {
+                1: [
+                    { id:'h1-1', date:'1月1日', title:'元旦·新年健康第一检', formats:['科普视频','图文/海报'], brief:'发布新年体检指南，科普春节高发意外急救。',
+                        science:'【鱼刺卡喉】停止进食，用手电筒观察口腔，若肉眼可见且易取则用镊子取出，否则立即就医；千万不能吞饭团、喝醋。  \n【鞭炮伤】立即冷敷止血，若眼睛炸伤切勿揉搓，用干净纱布遮盖速送医院。  \n【醉酒急救】让醉酒者侧卧，防止呕吐物窒息，注意保暖，若昏迷不醒立刻拨打120。  \n【新年体检】每年一次全面体检可早期发现高血压、糖尿病、肿瘤等隐患，推荐包含血常规、肝肾功能、血脂血糖、肿瘤标志物及影像学检查的基础套餐。',
+                        idea:'1. 主题“新年Flag：健康不打折”，将体检项目比喻为新年愿望，如“肺常好”对应肺部CT，“心动力”对应心脏彩超。  \n2. 视觉采用中国红+医疗蓝，主图设计为新年福字中嵌入健康符号。  \n3. 互动：生成专属健康Flag海报，用户分享朋友圈集赞可兑换体检折扣或中医体验券。  \n4. 系列倒计时海报：“去年熬夜多少天？”“今年还敢不体检吗？”“你的健康Flag立稳了吗？”连续三天推送。',
+                        press:'标题：我院推出“元旦健康第一检”惠民活动，多项套餐低至5折  \n导语：新年伊始，XX医院宣传科联合体检中心于1月1日至1月31日推出“健康Flag”主题体检惠民活动，涵盖心脑血管、肿瘤早筛、消化系统等共计12款定制套餐，最低仅需199元。  \n正文：据体检中心主任介绍，每年春节前后因饮食不节、作息紊乱导致的急性胰腺炎、酒精中毒等病例激增，提前进行针对性检查能有效预防。本次活动特别增加“新年Flag”互动环节，市民可通过医院公众号生成个人专属健康海报，分享至朋友圈可额外享受9折优惠，家庭组团预约还可获赠急救包一个。  \n结尾：医院领导表示，希望通过此次活动提高公众健康管理意识，让“主动体检”成为新年俗。咨询热线：XXXX-XXXXXXX。',
+                        script:'时长：60秒，风格：快节奏警示  \n0-5秒：黑屏字幕“每年春节，急诊室都会迎来一批特殊病人……”，配心跳声  \n5-20秒：快切鱼刺卡喉、鞭炮炸伤、醉酒呕吐等模拟画面，紧张音乐  \n20-35秒：医生正面手持福字，翻转背面写着“健康第一检”，微笑说：“与其把健康交给运气，不如交给我们。”  \n35-50秒：体检中心明亮环境，护士引导，仪器运作，套餐价格字幕弹出  \n50-60秒：LOGO及口播：“新年，从关爱身体开始。”' },
+                    { id:'h1-2', date:'1月（年初）', title:'年度回顾与新年展望', formats:['科普视频','图文/海报'], brief:'年度回顾与新年展望',
+                        science:'（本活动偏重文化建设，融入医院发展数据解读）  \n一年数据的总结不仅是成绩展示，更是对患者信任的回馈。通过对门诊量、手术量、新技术开展等关键指标的回顾，可以直观看到医院的进步。同时，展示科研突破、人才引进、设备更新等内容，有助于增强职工凝聚力和市民信心。',
+                        idea:'1. “数据海报”系列：用信息图呈现“2025年我们做了多少台手术、救治了多少急危重症、开展了多少项新技术”。  \n2. “温暖瞬间”照片展：精选全年感动瞬间（如医生跪地抢救、护士为老人洗脚），制作成电子相册在公众号及候诊区播放。  \n3. “奋斗者说”专访：采访3-5名获得年度先进的职工，用图文+短视频讲述他们的故事。  \n4. 新年展望：院长致新年贺词视频，提出2026年重点目标。',
+                        press:'标题：致敬奋斗，启航新程——我院发布2025年度回顾与2026工作展望  \n导语：近日，XX医院通过公众号以系列推文形式回顾了2025年的发展足迹，从医疗质量、学科建设到人文服务，全面展现医院取得的突破。其中，“年度十大温暖瞬间”引发职工和患者强烈共鸣。  \n正文：2025年，医院完成门急诊量XX万人次，出院患者XX万人次，开展心脑血管介入等新技术XX项。科研方面，获批国家自然科学基金X项，发表SCI论文XX篇。服务方面，推行“一站式”出入院服务，患者满意度提升至98.5%。院长在新年寄语中提出，2026年将以创建三级甲等医院为契机，持续提升医疗质量和服务水平。  \n结尾：新的一年，医院将继续守护人民健康，做百姓身边的放心医院。',
+                        script:'时长：120秒，风格：混剪回顾  \n0-20秒：航拍医院全景，晨曦光线  \n20-70秒：手术成功、患者出院感谢、医护获奖等经典镜头快速剪辑  \n70-100秒：各科室职工新年祝福合集（“祝大家身体健康！”“我们准备好了！”）  \n100-120秒：字幕“2026，我们继续守护”，LOGO' },
+                    { id:'h1-3', date:'1月', title:'春节·健康锦囊系列', formats:['科普视频','图文/海报'], brief:'流感、支原体肺炎高发，戴口罩、勤洗手、多通风，建议老人儿童接种疫苗。',
+                        science:'【冬季呼吸道防线】流感、支原体肺炎高发，戴口罩、勤洗手、多通风，建议老人儿童接种疫苗。  \n【小寒大寒养生】防寒保暖，适当进补，早睡晚起，避免过量油腻。  \n【春节就医指南】急诊24小时开放，门诊初一至初三停诊，初四起正常上班，具体排班关注公众号。  \n【爆竹伤预防】购买合格产品，远离可燃物，儿童需成人陪同。  \n【旅途急救】晕厥平卧抬高下肢，扭伤遵循RICE原则（休息、冰敷、加压、抬高），随身携带常用药品。',
+                        idea:'1. 推出“春节健康锦囊”合集，分饮食、急救、育儿、慢病管理四大篇章，每日推送一篇。  \n2. 制作“春节我在岗”系列海报，提前预告急诊、ICU、产科等科室24小时值守，配文案“我们一直都在”。  \n3. 腊八节当天，给住院患者送腊八粥，图文记录并发公众号。  \n4. 设计“春节门诊排班表”长图，清晰标注各科室开诊时间，方便市民保存。',
+                        press:'标题：春节健康不打烊，我院多举措保障群众安心过年  \n导语：为确保春节期间医疗服务不断档，XX医院提前公布门急诊安排，并储备了充足的急救药品。宣传科策划的“春节健康锦囊”系列科普受到市民欢迎，单篇阅读量破万。  \n正文：除夕当天，院领导带队慰问坚守一线的医护人员和住院患者，送上热腾腾的饺子。急诊科主任介绍，每年春节急性胰腺炎、醉酒、鞭炮伤患者增多，医院已做好应急准备。公众号推出的“锦囊”涵盖了从饮食到意外处理的方方面面，不少市民留言“收藏了，很实用”。  \n结尾：医院提醒，春节期间注意饮食有度、作息规律，如有不适及时就医。祝全市人民新春快乐，健康平安！',
+                        script:'时长：90秒，风格：温情+实用  \n0-15秒：医院挂起红灯笼、贴福字，年味渐浓  \n15-45秒：医生出镜讲解春节高发疾病预防（分屏展示正确包饺子、适量饮酒等）  \n45-70秒：值班医护人员在岗位上向家人拜年，隔空拥抱  \n70-90秒：字幕“我们坚守，为您的健康守岁”，LOGO' }
+                ],
+                2: [                    { id:'h2-1', date:'2月（春节）', title:'节后身体“大扫除”', formats:['科普视频','直播','义诊/体验'], brief:'关注节后肠胃紊乱，推出体检优惠。',
+                        science:'【节后综合征】连续熬夜、暴饮暴食导致胃肠功能紊乱，常见腹胀、便秘、食欲下降。油腻食物和酒精加重肝脏负担，甚至诱发胆囊炎、胰腺炎。  \n【饮食调整】多吃山药、小米、南瓜等健脾食材，煮粥养胃；增加绿叶蔬菜，补充膳食纤维；每日饮水不少于1500毫升，可饮用大麦茶、山楂水助消化。  \n【运动建议】从散步、瑜伽等温和运动开始，逐步恢复体能，避免剧烈运动损伤。  \n【体检重点】节后推荐检查肝功能、血脂、血糖、腹部彩超，尤其是有脂肪肝或胆结石病史者。',
+                        idea:'1. 概念“给身体一个假期后的SPA”，将体检类比成身体大扫除，用清洁工具图标隐喻检查项目（如血压计=除尘刷，CT=深度清洁）。  \n2. 线上直播：营养科、消化内科医生联合坐诊，解答观众弹幕提问，同时展示低脂餐制作。  \n3. 线下体验区设置“肠道年检”互动墙，把肠道比喻成厨房下水道，展示油污堵塞的视觉模型，直观震撼。  \n4. 推送系列短视频“春节剩菜处理指南”“三天清肠食谱”，引流至体检套餐预约小程序。',
+                        press:'标题：节后健康“扫尘”正当时，XX医院推出“春节后身体大扫除”体检套餐  \n导语：正月十五刚过，XX医院宣传科适时推出“身体大扫除”特惠体检活动，包含肝肾功能、血脂血糖、腹部彩超等核心项目，最低5折起，截至2月底。  \n正文：据消化内科王主任介绍，每年节后门诊量上升约30%，多数表现为消化不良、脂肪肝加重等。本次套餐特意加入“中医体质辨识”项目，由资深中医师根据舌脉辨证提供个性化调理建议。同时，医院将在视频号开展两场健康直播，讲解剩菜存储和家庭运动技巧。  \n结尾：即日起关注医院公众号回复“大扫除”即可领取200元体检代金券，限量500份，先到先得。咨询电话：XXXX。',
+                        script:'时长：45秒，风格：轻松动画  \n0-5秒：动画呈现厨房油污画面，旁白：“春节过完，厨房要打扫，你的身体呢？”  \n5-15秒：卡通肠道、肝脏形象出现，垃圾食品堆积，表情痛苦  \n15-30秒：医生卡通形象登场，用扫把和抹布清洁器官，加入山药、蔬菜等食物动画  \n30-40秒：画面转实景，干净明亮的体检中心，护士微笑服务  \n40-45秒：字幕“身体大扫除，现在开始”，LOGO及二维码' }
+                ],
+                3: [                    { id:'h3-1', date:'3月8日', title:'三八妇女节·关爱“她”健康', formats:['科普视频','温情短片','义诊/体验'], brief:'聚焦女性高发疾病，致敬女性医护。',
+                        science:'【乳腺癌自查】每月月经结束后3-5天自检，平躺，用指腹螺旋式触摸乳房及腋窝，注意肿块、皮肤凹陷、乳头溢液，40岁起每年做乳腺超声或钼靶。  \n【宫颈癌筛查】HPV+TCT联合筛查推荐21岁以上有性生活女性每3-5年一次，接种HPV疫苗后仍需定期筛查。  \n【更年期保健】多食豆制品、奶制品补钙，规律运动，潮热失眠可中医调理，必要时激素替代治疗需遵医嘱。  \n【女性心理】产后抑郁发生率约15%，职场压力、家庭关系都是诱因，鼓励表达与求助。',
+                        idea:'1. 主题“她力量·她健康”，分两条线：致敬女性医护、关爱普通女性。  \n2. 温情短片《她的一天》拍摄本院女医生、护士工作及生活，穿插家属采访。  \n3. 线下义诊设置粉红丝带专属通道，乳腺外科、妇科、心理科专家联合坐诊。  \n4. 设计“她的健康日历”H5，涵盖全年龄段女性健康节点（如21岁宫颈癌筛查、30岁乳腺自查、45岁更年期评估等），可生成提醒海报。',
+                        press:'标题：致敬“她力量”，守护“她健康”——我院三八妇女节系列活动温暖上线  \n导语：在3月8日国际妇女节来临之际，XX医院特别策划“她健康·她力量”主题活动，通过温情短片致敬女性医护，面向全市女性推出免费两癌筛查及专家义诊。  \n正文：活动当天，医院门诊大厅将设立“女性健康快闪诊室”，免挂号费提供乳腺触诊、妇科咨询、更年期评估等服务。同时，医院视频号首播自摄短片《她的一天》，真实记录女医生的24小时。此外，医院联合市妇联推出“关爱女性健康”公益讲座，走进三家大型企业开展乳腺癌防治科普。  \n结尾：凡3月8日当天就诊女性患者均可获赠定制版健康手账本及康乃馨一枝，愿每一位她都被温柔以待。',
+                        script:'时长：90秒，风格：温情双线叙事  \n0-10秒：清晨，女医生轻轻关门，孩子仍在睡梦中，旁白：“她，有很多身份。”  \n10-40秒：手术室、门诊、病房快切女医护工作画面，穿插家属采访（孩子画妈妈、丈夫做饭）  \n40-70秒：镜头转向普通女性，职场妈妈加班、照顾家人，疲惫时按压乳房（自查提示），字幕弹出“别忘了，爱自己”  \n70-80秒：粉红丝带飘扬，义诊现场温馨互动  \n80-90秒：LOGO及口号“策宣簿·让每一次宣传，都有好故事可讲”' }
+                ],
+                4: [{ id:'h4-1', date:'4月15-21日', title:'全国肿瘤防治宣传周', formats:['科普视频','直播','图文/海报'], brief:'肺癌、胃癌、结直肠癌早筛。',
+                    science:'【肺癌】低剂量螺旋CT是早期发现肺癌的有效手段，建议40岁以上、吸烟指数≥20包年等高危人群每年检查。\n【胃癌】幽门螺杆菌检测+胃镜是金标准，根除Hp可降低胃癌风险。\n【结直肠癌】粪便隐血试验、肠镜筛查，45岁起应常规检查，腺瘤性息肉及时切除可预防癌变。\n【防癌生活方式】戒烟限酒、减少加工肉、多吃蔬菜水果、规律运动、保持健康体重。',
+                    idea:'【设计思路】\n1. 策划“谣言粉碎机”系列，每期击破一个癌症谣言（如活检导致扩散），用动画+医生讲解。\n2. 直播“对话肿瘤专家”，邀请三位不同科室主任同框，回答“我还年轻会得癌吗”等热门问题。\n3. 设计长图“癌症早筛时刻表”，清晰标注不同年龄、性别应做的检查项目。\n4. 发起#我的防癌Flag#话题，鼓励用户留言，抽取幸运者送免费筛查名额。',
+                    press:'【新闻稿模板】\n标题：早筛一小步，健康一大步——我院启动肿瘤防治宣传周系列活动\n导语：4月15日至21日是全国肿瘤防治宣传周，XX医院围绕“早发现、早诊断、早治疗”主题，推出专家直播、免费咨询、高危人群筛查补贴等六大公益举措。\n正文：宣传周期间，医院将每日推出一集“肿瘤谣言粉碎机”科普动画，并在微信、抖音同步更新。4月18日下午3点，肿瘤科、胸外科、消化内科三位主任将进行线上直播，现场解答观众提问，并公布50个免费低剂量CT筛查名额。同时，门诊大厅设置“癌症早筛时刻表”互动展板，市民可拍照留存。\n结尾：医院院长表示，癌症不是绝症，早筛是提高生存率最经济有效的方式，希望人人树立防癌意识。',
+                    script:'【视频脚本】\n时长：70秒 风格：动画+实拍\n0-10秒：动画小人体内出现癌细胞，旁白：“如果早一点发现，结局会不会不同？”\n10-35秒：分屏展示肺癌、胃癌、肠癌筛查动画，低剂量CT、胃镜、肠镜简洁演示，字幕注明高危人群\n35-55秒：医生实拍讲解：“低剂量CT辐射量相当于坐一次飞机，不必恐惧。”\n55-70秒：实景拍摄患者康复后与家人散步，字幕“早筛，让爱不留遗憾”，LOGO' }
+                ],
+                5: [{ id:'h5-1', date:'5月12日', title:'国际护士节·我的妈妈是护士', formats:['温情短片','图文/海报'], brief:'孩子视角看护士妈妈。',
+                    science:'（本活动侧重人文关怀，科普内容融入护士日常工作急救知识）\n【家庭急救小贴士】\n1. 烫伤：冲冷水15分钟，勿涂牙膏酱油，水泡不要挑破。\n2. 异物卡喉：海姆立克法，站在患者背后拳心向内冲击上腹部。\n3. 心肺复苏：按压频率100-120次/分，深度5-6厘米，30:2进行人工呼吸。',
+                    idea:'【设计思路】\n1. 核心创意“我的妈妈是护士，也是我的超人”，采访5-10位护士的孩子，让他们画出妈妈工作的样子。\n2. 将孩子画作制作成海报，在院内展出，同时制作成电子版在公众号发布。\n3. 短片拍摄护士妈妈下班回家与孩子互动的真实场景，配孩子原声旁白。\n4. 护士节当天门诊大厅设置“表白墙”，患者和家属可写下对护士的感谢贴纸。',
+                    press:'【新闻稿模板】\n标题：孩子眼中的提灯女神——我院举办“我的妈妈是护士”温情画展\n导语：5月12日国际护士节，XX医院门诊大厅变身儿童画廊，展出了20幅由护士子女创作的绘画作品，孩子们用稚嫩的笔触描绘出心目中“超人妈妈”的形象。\n正文：活动源于宣传科的一次内部征集，共收到来自各科室护士家庭的画作43幅。画中，有的妈妈长着翅膀守护病床，有的手持针管与病毒战斗。医院特别挑选了20幅装裱展出，并录制了同名温情短片。短片首映礼上，几位护士妈妈看到孩子录制的“妈妈我爱你”时纷纷落泪。医院领导还为全体护士送上了定制版护手霜礼盒。\n结尾：护理部主任表示，这样的活动让护士感受到职业尊严，也让社会更加理解护理工作的价值。',
+                    script:'【视频脚本】\n时长：100秒 风格：纪实温情\n0-15秒：早晨，护士妈妈穿好工作服，孩子抱着她的腿说“早点回来”，字幕：我的妈妈是护士\n15-50秒：医院工作场景，妈妈忙碌的背影，穿插孩子在家画画的镜头\n50-80秒：孩子拿着画介绍：“这是我妈妈，她在和病毒打架。”多位孩子原声叠加\n80-90秒：妈妈们看到视频惊喜流泪，拥抱孩子\n90-100秒：结尾字幕“致敬所有护士妈妈，你们是孩子的骄傲”，LOGO' }
+                ],
+                6: [
+                    { id:'h6-1', date:'6月1日', title:'儿童节·夏季儿童常见病', formats:['科普视频','直播','义诊/体验'], brief:'手足口、疱疹性咽峡炎科普，趣味闯关。',
+                        science:'【手足口病】由肠道病毒（柯萨奇A16型、EV71型等）引起，飞沫、疱疹液、粪便传播。症状：发热、口腔疱疹、手足臀部皮疹，少数可发展为脑炎。预防：EV71疫苗6月龄-5岁接种，勤洗手，玩具消毒。  \n【疱疹性咽峡炎】类似手足口，但皮疹仅限口腔，突然高热、咽痛。  \n【夏季腹泻】轮状病毒、诺如病毒常见，注意饮食卫生，口服补液盐防脱水。  \n【儿童意外伤害】跌落、烫伤、溺水高发，掌握海姆立克及心肺复苏术。',
+                        idea:'1. 策划“健康小卫士”闯关游戏，设置三关：洗手魔法屋（教会七步洗手法）、口罩超人（正确戴口罩）、疫苗护卫（认识疫苗）。  \n2. 儿科门诊布置成卡通诊所，小朋友完成闯关获得“健康小卫士”徽章。  \n3. 直播由儿科医生带领，现场演示疱疹辨别，解答家长提问。  \n4. 制作动画短片《病毒大作战》，拟人化手足口病毒，教孩子防护。',
+                        press:'标题：欢度六一，“童”享健康——XX医院儿童节科普闯关活动受热捧  \n导语：6月1日，XX医院儿科门诊变成了一个五彩缤纷的“健康城堡”，百余名小朋友在家长的陪伴下参加了“健康小卫士”闯关游戏，在欢乐中掌握了手足口病防治知识。  \n正文：活动设置三大关卡，第一关“洗手魔法屋”，护士姐姐用荧光液模拟细菌，让孩子直观看到洗手前后的变化；第二关“口罩超人”，教孩子正确佩戴儿童口罩；第三关“疫苗护卫”，通过拼图游戏认识EV71疫苗。完成全部关卡的小朋友获得特制徽章和卡通科普绘本。同时，儿科主任进行了30分钟线上直播，详细讲解手足口病与疱疹性咽峡炎的区别，在线观看超2000人次。  \n结尾：该活动是医院“健康童行”系列的首场，后续还将走进幼儿园开展健康筛查，欢迎家长关注公众号预约。',
+                        script:'时长：80秒，风格：动画+活动实拍  \n0-10秒：动画病毒小怪兽登场，旁白：“夏天来了，讨厌的病毒也来了！”  \n10-30秒：动画演示病毒通过手、口传播，孩子生病躺在床上  \n30-55秒：儿科医生卡通形象出现，展示“七步洗手法”“正确戴口罩”，病毒被消灭  \n55-70秒：实拍医院闯关活动，小朋友洗手、玩游戏、获得徽章的笑脸  \n70-80秒：字幕“健康小卫士，快乐过六一”，医院公众号二维码' },
+                    { id:'h6-2', date:'6月6日', title:'全国爱眼日·全生命周期眼健康', formats:['科普视频','温情短片','直播'], brief:'覆盖儿童、打工人、老年人，温情片《多久没带爸妈看眼睛了？》。',
+                        science:'【儿童近视防控】保证每天户外活动2小时，减少近距离用眼，建立屈光档案。  \n【上班族干眼症】病因：长时间盯屏幕导致眨眼减少，泪液蒸发过快。建议：20-20-20法则（每20分钟看20英尺外20秒），使用人工泪液。  \n【老年白内障】晶状体混浊，早期症状为视物模糊、颜色变暗、重影。超声乳化手术是目前主流术式，一般视力低于0.5即可考虑。',
+                        idea:'1. 主线温情短片《多久没带爸妈看眼睛了？》，以儿子视角发现父亲手机字号调到最大、母亲穿针困难，最终带父母检查眼睛。  \n2. 直播“眼科三人谈”，儿童眼科、角膜病、白内障三位医生分别代表人生不同阶段。  \n3. 设计“护眼时刻表”海报，标注各年龄段护眼要点。  \n4. 门诊免费提供视力检查、裂隙灯检查，配镜8折优惠。',
+                        press:'标题：爱眼日特别策划：全生命周期眼健康，从孩童到银发都需“睛”彩  \n导语：6月6日全国爱眼日，XX医院眼科推出“全生命周期眼健康”主题系列活动，涵盖儿童屈光筛查、成人干眼评估、老年白内障咨询，并提供200个免费检查名额。  \n正文：活动当天，眼科门诊外排起长队，许多市民带着父母和孩子前来检查。医院同时发布温情短片《多久没带爸妈看眼睛了？》，引发广泛共鸣。下午举办的线上直播中，眼科三位专家分别就儿童近视防控、上班族眼疲劳、白内障手术时机等话题进行深入讲解，弹幕互动热烈。  \n结尾：眼科主任提醒，40岁以上人群应每年进行一次眼底检查，糖尿病、高血压患者更需关注视网膜病变。',
+                        script:'时长：75秒，风格：温情叙事  \n0-15秒：镜头跟随一位上班族儿子回家，看到父亲把手机举得很远看，字幕“有多久没关注过爸妈的眼睛了？”  \n15-40秒：母亲在缝衣服，多次穿不进针线，表情无奈。儿子上网搜索，意识到可能是白内障。  \n40-60秒：儿子带着父母走进医院，检查、诊断，医生亲切交谈  \n60-70秒：手术后，母亲重新穿针成功，父亲看报纸不再费力，一家人笑容满面  \n70-75秒：字幕“关爱眼健康，别让等待模糊了爱”，LOGO' },
+                    { id:'h6-3', date:'6月14日', title:'世界献血者日·热血传递', formats:['科普视频','图文/海报'], brief:'破除献血谣言。',
+                        science:'【献血谣言辟谣】1. 献血不会伤身：人体造血功能强大，一次献血200-400ml仅占全身血量5-10%，很快补充。2. 献血不会发胖：献血后有些人因补偿性多吃导致体重增加，非献血本身。3. 献血安全：使用一次性无菌耗材，无感染风险。  \n【献血条件】18-55周岁，体重男≥50kg女≥45kg，血压正常，无传染性疾病。',
+                        idea:'1. 制作“献血冷知识”系列海报，每张破除一个谣言，风格采用幽默插画。  \n2. 街头采访形式拍摄短视频，随机问路人“你为什么不献血？”，然后由医生现场解答。  \n3. 联合血站发起“热血勋章”活动，凡当天献血者可获定制勋章和感谢信。  \n4. 公众号发布“献血者故事”，选择三位长期献血者进行图文专访。',
+                        press:'标题：每一份热血都是生命的礼物——我院举办世界献血者日系列科普活动  \n导语：6月14日是第22个世界献血者日，XX医院联合市中心血站开展“献血冷知识”街头科普活动，并在院内设置献血点，当日共150人成功献血，累计献血量达48000ml。  \n正文：为破除公众对献血的误解，医院宣传科提前一周在抖音发布“献血辟谣”系列短视频，累计播放量超过10万。活动当日，院领导带头献血，多名医护人员挽袖上阵。现场还设置了“热血勋章墙”，每一位献血者可将自己的名字贴在爱心形状的展板上。  \n结尾：输血科主任表示，临床用血常年紧张，希望更多健康适龄公民加入无偿献血队伍。',
+                        script:'时长：60秒，风格：街采+医生回应  \n0-10秒：街头随机采访：“你觉得献血会伤身吗？”“我担心感染。”  \n10-30秒：医生出镜，用通俗语言解释：“献血就像给汽车换机油，换掉一小部分，新车（新鲜血液）会马上生产出来。”配合动画演示  \n30-50秒：实拍献血车内，护士操作，献血者轻松微笑，展示一次性器材  \n50-60秒：字幕“你的一次，他的一生”，LOGO' },
+                    { id:'h6-4', date:'6月19-21日', title:'端午节·中医香囊与养生', formats:['科普视频','图文/海报'], brief:'揭秘香囊配方，发布门诊排班。',
+                        science:'【香囊配方】传统防感香囊：藿香、佩兰、艾叶、苍术、白芷、石菖蒲各5克，打粗末装入布袋。芳香化湿，辟秽驱虫。  \n【端午养生】粽子食用建议：趁热吃，搭配山楂茶消食，糖尿病患者可选杂粮粽。雄黄酒有毒不宜饮用。  \n【端午艾灸】端午艾灸足三里、关元穴可温阳补气，适合虚寒体质。',
+                        idea:'1. 中医科制作“古法香囊”视频教程，从选药到缝制全程跟拍。  \n2. 推文介绍香囊文化历史，并附门诊端午排班表方便就医。  \n3. 门诊大厅发放限量版香囊，扫码关注公众号领取。  \n4. 直播“端午养生堂”，中医师在线教授穴位艾灸。',
+                        press:'标题：端午安康，香囊传情——XX医院中医科秘制防感香囊免费送  \n导语：粽叶飘香之际，XX医院中医科依据古方配制了2000只防感香囊，在门诊大厅免费向市民发放，并同步推出端午门诊排班表，确保假期医疗服务不中断。  \n正文：此次发放的香囊由藿香、佩兰、艾叶等六味中药组成，具有芳香辟秽、驱蚊防感之效。中医科李主任介绍，端午正值湿热交蒸，佩戴香囊是传统的中医外治法。现场还举办了“手作香囊”体验活动，市民在药师指导下亲手制作专属香囊。同时，医院公众号公布了端午假期门诊安排，急诊24小时开放。  \n结尾：一位拿到香囊的大妈笑着说：“这比外面卖的有意义，闻着就放心。”活动持续到端午当天。',
+                        script:'时长：65秒，风格：古风雅致  \n0-10秒：古琴背景乐，特写研磨药材，慢动作粉末飞扬  \n10-30秒：中医师讲解每味药功效，画面展示药材形态及名称字幕  \n30-50秒：缝制香囊过程，漂亮布袋，打结，成品特写  \n50-60秒：门诊大厅医护人员发放香囊，市民笑脸  \n60-65秒：字幕“XX医院端午门诊排班表，扫码查看”，LOGO' },
+                    { id:'h6-5', date:'6月21日', title:'父亲节·给沉默的他一份礼物', formats:['科普视频','温情短片','义诊/体验'], brief:'关注男性健康，拍摄男医护温情。',
+                        science:'【男性常见病】前列腺增生：夜尿增多、排尿困难，50岁以上男性半数以上有此困扰，可药物或微创手术。高血压高血脂：沉默杀手，定期测血压、血脂，低盐低脂饮食。  \n【男性心理健康】中年男性抑郁往往表现为易怒、失眠，需关注。',
+                        idea:'1. 拍摄“医院里的父亲们”短片，选取男医生、男护士、男技师等，展现他们作为父亲的温柔一面。  \n2. 推出“父亲健康体检套餐”，包含PSA（前列腺特异性抗原）检测。  \n3. 设置“父爱如山·健康靠山”留言墙，子女写下对父亲的健康叮嘱。  \n4. 文案侧重“沉默的爱需要被看见”，呼吁子女带父亲做一次体检。',
+                        press:'标题：父爱无声，健康有声——XX医院父亲节温情策划致敬“医院里的父亲们”  \n导语：父亲节来临之际，XX医院将镜头对准本院已为人父的男职工，拍摄短片《医院里的父亲们》，并同步推出男性健康体检优惠套餐，给沉默的父爱一份看得见的关怀。  \n正文：短片记录了急诊科男医生下夜班后为女儿讲睡前故事、手术室男护士利用休息时间陪儿子踢球等真实场景，让患者看到白大褂背后平凡而伟大的父亲形象。医院还特别定制了“父亲体检套餐”，包含前列腺彩超、血脂四项、PSA等，以优惠价格鼓励男性关注自身健康。  \n结尾：医院宣传科表示，男性通常是家庭中就医意愿最低的群体，希望借节日契机推动健康观念的转变。',
+                        script:'时长：80秒，风格：温暖写实  \n0-15秒：画面分屏，左边急诊室紧张抢救，右边家里女儿在餐桌上留纸条“爸爸，早点回来”  \n15-45秒：多位男医护口播采访：“孩子问我为什么总是晚回家……”“但我希望他长大后能理解。”穿插他们与孩子互动的快乐画面  \n45-65秒：父亲背影特写，体检中心温馨环境  \n65-80秒：字幕“爸，这次换我守护你”，推出体检套餐信息，LOGO' }
+                ],
+                7: [                    { id:'h7-1', date:'7月28日', title:'世界肝炎日·护肝行动', formats:['科普视频','直播','义诊/体验'], brief:'乙肝、丙肝、脂肪肝科普。',
+                        science:'【乙肝】母婴阻断成功率超95%，成人感染后95%可自愈，慢性乙肝需长期抗病毒治疗。  \n【丙肝】可治愈，口服直接抗病毒药物疗程8-12周，国家医保可报销。  \n【脂肪肝】非酒精性脂肪肝与肥胖、糖尿病相关，减重5-10%可明显改善，运动+饮食控制是基石。  \n【护肝饮食】多摄入优质蛋白（鱼、豆制品）、新鲜蔬果，避免霉变食物（含黄曲霉素）。',
+                        idea:'1. 设计“护肝行动”H5小游戏，用户拖动食物投喂虚拟肝脏，油腻食物会积累脂肪，健康食物减脂。  \n2. 直播“问肝专家”，肝病科主任在线答疑，随机抽取观众送免费肝脏弹性检测。  \n3. 制作动画《肝脏变形记》，展示脂肪肝到肝硬化的过程。  \n4. 院内开展免费乙肝抗原、丙肝抗体快筛。',
+                        press:'标题：消除肝炎，时不我待——XX医院世界肝炎日义诊活动为200名市民免费筛查  \n导语：7月28日，XX医院肝病科联合感染科举办大型义诊，为市民提供免费乙肝、丙肝快速检测及肝脏弹性扫描，当日筛查出乙肝表面抗原阳性者12人，均已给予就医指导。  \n正文：活动现场，肝病专家耐心解答关于乙肝母婴阻断、丙肝治愈新药等热点问题。医院还发布了原创科普动画《肝脏变形记》，以生动的方式提醒公众警惕“无声的肝损伤”。据主任介绍，我国仍有约7000万乙肝病毒携带者，但知晓率不足20%，主动筛查意义重大。  \n结尾：即日起至8月28日，医院肝病门诊免挂号费，欢迎携带既往检查资料前来咨询。',
+                        script:'时长：70秒，风格：动画警示  \n0-15秒：动画肝脏小精灵活泼可爱，字幕“我叫小肝”  \n15-40秒：小肝遭遇各种伤害：酗酒（啤酒动画）、高脂饮食（炸鸡）、病毒入侵，逐渐从健康红色变成黄色脂肪肝、再硬化成硬块  \n40-55秒：医生画外音：“好在，大部分肝病可以预防和治疗。”画面反转变回健康，配上运动、蔬菜  \n55-70秒：实拍医院义诊现场，快速检测，医生微笑。字幕“你的肝，你了解吗？”LOGO' }
+                ],
+                8: [                    { id:'h8-1', date:'8月19日', title:'中国医师节·24小时跟拍', formats:['温情短片','直播'], brief:'真实记录急诊室医生。',
+                        science:'（本片旨在展现医生日常，附带急救知识）  \n【家庭急救】1. 心梗：胸痛持续不缓解，嚼服阿司匹林300mg，立即拨打120。2. 脑卒中：FAST口诀，Face（面部歪斜）、Arm（手臂无力）、Speech（言语不清）、Time（抓紧时间）。3. 心肺复苏要点：按压深度5-6cm，频率100-120次/分。',
+                        idea:'1. 采用纯纪实跟拍方式，从早上7点急诊交班开始，跟踪一位急诊科医生直到次日凌晨。  \n2. 不加旁白解说，以现场同期声和简单字幕交代情节，突出真实感。  \n3. 剪辑成3分钟微纪录片，在医院官方视频号首发。  \n4. 医师节当天，院领导到各科室送蛋糕和贺卡，直播这一温馨过程。',
+                        press:'标题：24小时，看见医生——XX医院医师节纪实短片刷屏朋友圈  \n导语：8月19日中国医师节，XX医院推出纪实短片《24小时》，全程跟拍急诊科张医生一天的工作与生活，没有炫技剪辑，没有刻意煽情，却令无数网友“泪目”。  \n正文：短片从早上7点急诊交班开始，记录了张医生处理心梗患者、安抚焦虑家属、快速判断脑卒中病人、深夜会诊等一系列真实场景。其中，张医生蹲在走廊吃盒饭的镜头让很多同行感同身受。短片发布后，迅速在本地社群传播，半天内播放量突破8万。医院还在医师节当天举行了简单而温馨的庆祝仪式，院领导亲手将贺卡和鲜花送到每一位医生手中。  \n结尾：宣传科负责人表示，希望通过这样的纪实影像，增进社会对医生的理解和尊重。',
+                        script:'时长：180秒，风格：纪实无旁白  \n0-30秒：早晨7:00，急诊室交班，医生整装，时钟特写。字幕：”2026.8.19 7:00am”  \n30-90秒：忙碌的一天，接诊、查体、开单，穿插家属对话，争吵与感谢  \n90-140秒：傍晚，张医生蹲在走廊角落快速吃盒饭，手机响起，扔下饭盒就跑  \n140-170秒：深夜抢救，心肺复苏，团队协作，病人稳定，医生疲惫地靠在墙边  \n170-180秒：凌晨1点，张医生走出急诊室，回头看了一眼亮着灯的急诊大楼，字幕”致敬所有医师”LOGO' },
+                    { id:'h8-2', date:'8月8日', title:'全民健身日·科学运动指南', formats:['科普视频','直播','图文/海报'], brief:'分人群运动指南：产后妈妈、上班族、老年人科学健身方法。',
+                        science:'【产后妈妈】顺产后6周可开始温和运动，剖宫产需8周后。推荐3个不伤盆底肌的动作：凯格尔运动（缩紧肛门阴道肌肉，5秒/次）、桥式抬臀、侧卧抬腿。避免仰卧起坐和剧烈跳跃。\n【办公室一族】久坐导致颈肩腰背酸痛，推荐”5分钟颈肩放松操”：米字操、耸肩绕肩、俯身拉伸，每个动作重复10次，每天上下午各做一组。\n【老年人】散步时护膝方法：穿缓冲好的运动鞋，步幅小，步频慢，走平路，避免爬山。运动损伤急救：扭伤遵循RICE原则（休息、冰敷、加压、抬高）。\n【运动处方】每周至少150分钟中等强度有氧运动（如快走、游泳），配合2次力量训练。',
+                        idea:'1. 康复科/骨科医生出镜，分人群录制运动指南短视频：产后妈妈篇、上班族篇、老年人篇。\n2. 制作GIF动图”5分钟颈肩放松操”，微信一键转发，方便在办公室跟着做。\n3. 线上直播”科学健身，我们随时护航”，骨科医生解答常见运动损伤问题。\n4. 免费发放”家庭运动急救包清单”卡片，科普扭伤、肌肉拉伤处理。',
+                        press:'标题：全民健身日，我院骨科教您科学运动不伤身\n导语：8月8日全民健身日，我院康复科、骨科推出分人群运动指南，提醒市民健身需科学，不当运动反伤身。\n正文：康复科主任针对产后妈妈设计了3个不伤盆底肌的温和收腹动作，配有真人示范动图，妈妈们在群里纷纷收藏。骨科医生则针对久坐族推出”5分钟颈肩放松操”，一组动图被广泛转发，网友惊呼”上班摸鱼就能做”。老年人最关心的护膝散步法也得到详细讲解，医生强调避免爬山爬楼。直播中，医生还现场演示了扭伤后的RICE处理流程，观众互动热烈。\n结尾：科学健身，我院康复团队随时护航。运动前请充分热身，量力而行。',
+                        script:'时长：80秒 风格：分屏教学\n0-15秒：健身日标语，快速切换不同人群运动画面\n15-35秒：产后妈妈跟着医生做凯格尔运动、桥式抬臀，字幕”不伤盆底肌”\n35-55秒：上班族坐在办公椅上做米字操、耸肩绕肩，轻松微笑\n55-70秒：老年人在公园平路散步，护膝特写，字幕”护膝散步法”\n70-80秒：医生结尾：”科学健身，我们随时护航”，LOGO' },
+                    { id:'h8-3', date:'8月25日', title:'全国残疾预防日·儿童发育筛查', formats:['科普视频','义诊/体验','图文/海报'], brief:'0-6岁发育里程碑，孤独症早期识别，免费发育筛查。',
+                        science:'【发育迟缓早期信号】0-6岁宝宝发育里程碑：3个月抬头、6个月坐、1岁走路、2岁说简单句。若明显落后于同龄儿，应及时筛查。孤独症早期表现：不看人、不指物、不回应、语言倒退。\n【发育筛查时间表】建议在3、6、8、12、18、24、36月龄进行规范筛查，使用丹佛发育筛查测验（DDST）等工具。\n【早期干预意义】脑发育关键期在3岁前，早发现、早干预能最大程度开发潜能。我院儿童康复科已帮助数十名发育迟缓儿童通过训练入园、入学。',
+                        idea:'1. 儿童康复科设计”0-6岁发育里程碑”卡通长图，按月份列出大运动、精细动作、语言、社交四大维度，家长一看就懂。\n2. 分享一个孤独症宝宝通过早期训练成功入园的真实案例（打码保护隐私），增强干预信心。\n3. 推出”发育评估服务体验周”，免费提供DDST筛查，并解读报告。\n4. 制作短视频，演示家庭自测小方法，提醒定期体检。',
+                        press:'标题：定期发育筛查，点亮孩子未来——我院举办残疾预防日公益活动\n导语：8月25日全国残疾预防日，我院儿童康复科推出”发育加油站”活动，为0-6岁儿童提供免费发育评估，并发布《0-6岁发育里程碑》长图。\n正文：活动当天，许多家长带着孩子前来咨询。”我家孩子2岁半了还不说话，是不是有问题？”一位母亲焦虑地问。经过专业筛查，发现孩子存在语言发育迟缓，康复师当场制定了家庭训练计划，并预约了系统干预。科室主任分享了一个成功案例：一名孤独症谱系障碍儿童在3岁前开始干预，经过两年训练，已顺利进入普通幼儿园。现场还发放了卡通版发育时间表，被家长称为”带娃秘籍”。\n结尾：医生提醒，不要用”贵人语迟”自我安慰，定期筛查比什么都重要。',
+                        script:'时长：75秒 风格：动画+实拍\n0-15秒：婴儿特写，旁白：”每个宝宝都有自己的成长节奏，但有些信号不能忽视。”\n15-40秒：动画演示发育里程碑：3个月抬头、6个月坐、1岁走路，出现红色感叹号在落后项上\n40-60秒：实拍康复训练：治疗师引导孩子做游戏训练，孩子逐渐有回应，妈妈激动\n60-75秒：家长采访：”早发现真能改变孩子一生。”字幕”定期筛查，点亮未来”' }
+                ],
+                9: [                    { id:'h9-1', date:'9月21日', title:'世界阿尔茨海默病日·爱的记忆', formats:['科普视频','温情短片'], brief:'早期识别，家庭照护。',
+                        science:'【十大警示信号】1.记忆力减退影响日常生活 2.难以完成熟悉任务 3.语言表达障碍 4.时间地点混淆 5.判断力下降 6.抽象思维困难 7.放东西在不恰当的地方 8.情绪行为改变 9.性格改变 10.失去主动性。  \n【照护要点】耐心沟通，建立规律作息，家中做好防走失措施（佩戴GPS定位器）。  \n【早期干预】认知训练、社交活动、控制血压血糖可延缓进展。',
+                        idea:'1. 短片《爱的记忆》，拍摄一位阿尔茨海默病老人在街头茫然，家属焦急寻找，最后通过医院记忆门诊重新建立连接。  \n2. 推出“记忆筛查”简易问卷，可在公众号自测，高危者引导就诊。  \n3. 举办线下“记忆咖啡”活动，邀请患者家属分享照护故事，神经内科医生现场咨询。  \n4. 设计黄手环发放点，免费为有走失风险的老人登记发放。',
+                        press:'标题：别让记忆擦肩而过——XX医院举办阿尔茨海默病日关爱活动  \n导语：9月21日，XX医院神经内科联合老年科举办“爱的记忆”主题公益活动，通过科普讲座、免费筛查、黄手环发放等形式，呼吁社会关注阿尔茨海默病患者群体。  \n正文：活动重点发布了自测问卷，帮助市民早期识别认知障碍。现场还播放了自制短片《爱的记忆》，讲述一位退休教师在家人陪伴下通过早期干预延缓病情的故事。许多家属在分享环节落泪，表示“原来不是老糊涂，是生病了”。医院当天共发放黄手环78只，并为56位老人进行了免费认知评估。  \n结尾：神经内科主任强调，阿尔茨海默病目前无法治愈，但早发现、早干预能显著延缓进展，提高生活质量。',
+                        script:'时长：90秒，风格：感人叙事  \n0-20秒：老人在街头茫然四顾，手里拿着买菜的篮子却忘记回家的路  \n20-50秒：闪回老人年轻时抱着女儿的画面，过渡到如今女儿焦急寻找  \n50-70秒：志愿者发现老人，通过黄手环联系家属，送至医院记忆门诊  \n70-85秒：医生与老人耐心交流，女儿紧握妈妈的手，老人忽然微笑”我好像记得你”  \n85-90秒：字幕”记忆会褪色，但爱不会”，LOGO' },
+                    { id:'h9-2', date:'9月20日', title:'全国爱牙日·口腔健康', formats:['科普视频','义诊/体验','直播'], brief:'巴氏刷牙法教学，牙周病防治，儿童涂氟，种植牙科普。',
+                        science:'【正确刷牙法】巴氏刷牙法：刷毛与牙面成45度，置于牙龈沟内，小幅度水平震颤，每次刷2-3颗牙，保证每个面刷到，时间不少于2分钟。每天至少刷牙两次，睡前刷牙更重要。\n【牙周病防治】牙周病早期症状：牙龈红肿、刷牙出血、口腔异味。发展至晚期会导致牙齿松动脱落。定期洗牙（每年1-2次）可有效预防。\n【种植牙】缺牙后，种植牙是首选的修复方式，不损伤邻牙，稳固舒适。手术微创，一般3-6个月完成。\n【儿童涂氟】3岁以上儿童可定期涂氟保护漆，预防龋齿。窝沟封闭也推荐在6-7岁第一恒磨牙萌出后做。',
+                        idea:'1. 口腔科制作巴氏刷牙法视频，用牙齿模型放大演示，并制作图文教程。\n2. 开展线上线下义诊：免费口腔检查、儿童涂氟半价、老年人种牙咨询。\n3. 在候诊区摆放刷牙体验角，护士指导患者正确刷牙，并用牙菌斑显示剂检验效果。\n4. 发布”口腔健康自测”H5，用户回答症状后获得建议，引导就诊。',
+                        press:'标题：全国爱牙日，我院口腔科教你刷出健康好牙\n导语：9月20日是第38个全国爱牙日，我院口腔科开展义诊和科普，教市民正确刷牙方法，并推出儿童涂氟、种植牙等优惠。\n正文：活动现场，医生用牙齿模型演示巴氏刷牙法，纠正了不少人”横着拉锯式刷牙”的错误习惯。同时提供免费口腔检查，共检查出牙周病隐患56例，龋齿23例，均给出治疗建议。儿童诊区气氛活跃，医生给小朋友涂氟后，还送上了沙漏刷牙计时器。公众号同步推送的”口腔自测”H5，让市民在家就能初步评估牙齿健康状况。\n结尾：口腔健康，全身健康。建议每半年到一年进行一次口腔检查。',
+                        script:'时长：65秒 风格：教学演示\n0-10秒：特写一口健康的牙齿，旁白：”你会刷牙吗？”\n10-35秒：牙齿模型演示巴氏刷牙法，角度、震颤、时长逐一步骤讲解，对比错误横刷法\n35-50秒：儿童诊室，医生给小朋友涂氟，小朋友勇敢配合，获得小奖品\n50-65秒：牙科医生总结：”每天认真刷牙，定期洗牙，80岁也能有20颗好牙。”字幕”口腔健康，全身健康”' },
+                    { id:'h9-3', date:'9月最后一个周日', title:'世界心脏日·守护心脏', formats:['科普视频','直播','义诊/体验'], brief:'心肺复苏CPR教学，AED使用，心血管疾病风险因素科普。',
+                        science:'【心血管疾病风险】吸烟、高血压、高血脂、糖尿病、肥胖、缺乏运动是主要危险因素。典型心绞痛表现为胸骨后压榨性疼痛，可放射至左肩、下颌，休息或含服硝酸甘油缓解。\n【心肺复苏（CPR）教学】突遇心脏骤停，确认环境安全→判断意识呼吸→呼救取AED→胸外按压（深度5-6cm，频率100-120次/分）→开放气道→人工呼吸→尽早使用AED。只按压也可有效。\n【健康生活方式】饮食：少油少盐，多蔬果全谷物，每周吃鱼两次；运动：每周至少150分钟中等强度运动；戒烟限酒；保持健康体重。',
+                        idea:'1. 心血管内科联合急诊科开展”心肺复苏全民培训”，在门诊大厅放置模拟人，医护人员手把手教。\n2. 拍摄”救心行动”视频，完整演示CPR+AED使用，并做成分解动作图在公众号发布。\n3. 直播”心血管专家在线问”，解答”心慌是不是心脏病””年轻人会心梗吗”等问题。\n4. 设计”心脏年龄测试”H5，输入生活习惯数据后测算心脏年龄，促进健康行为。',
+                        press:'标题：世界心脏日，我院专家教您”救心”一技\n导语：9月最后一个周日是世界心脏日，我院心内科、急诊科联合开展”心肺复苏全民培训”，百余市民在模拟人上实操，学会救命技能。\n正文：活动现场，急诊科护士长示范了胸外按压和AED使用，并强调”只按压不吹气也可以救人”，消除了很多人的顾虑。一位年轻的女士在指导下完成了全程操作，她说：”我父亲有心脏病，学会这个心里有底了。”线上直播中，心内科主任回答了”年轻人为何心梗”等热点问题，提醒熬夜、压力大、吸烟是年轻人心梗的三大诱因。”心脏年龄测试”H5也在公众号上线，吸引大量市民自测。\n结尾：心脏健康，从日常做起。记住120，出现胸痛及时就医。',
+                        script:'时长：80秒 风格：教学+现场\n0-15秒：有人突然倒地，路人惊慌，医生迅速上前判断意识\n15-45秒：分解演示CPR：按压位置、深度、频率，AED开机跟随语音操作，动画图解\n45-65秒：市民轮流在模拟人上练习，医生纠正动作，成功”除颤”后指示灯亮起\n65-80秒：医生总结：”学会CPR，关键时刻能救人一命。”字幕”守护心脏，从你我做起”' }
+                ],
+                10: [                    { id:'h10-1', date:'10月29日', title:'世界卒中日·BEFAST识别', formats:['科普视频','直播','图文/海报'], brief:'推广卒中急救口诀。',
+                        science:'【BEFAST口诀】B：平衡（Balance）失去平衡；E：眼睛（Eyes）视力模糊；F：面部（Face）歪斜；A：手臂（Arms）无力；S：言语（Speech）含糊；T：时间（Time）立即拨打120。  \n【卒中预防】控制高血压、糖尿病、房颤，戒烟限酒，颈动脉狭窄需治疗。  \n【急救要点】发病后4.5小时内是溶栓黄金时间，勿自行喂药喂水，保持侧卧。',
+                        idea:'1. 制作急救地图H5，整合本市具备溶栓/取栓能力的医院信息，可一键导航。  \n2. 直播神经内科医生用模拟人演示中风识别，观众可互动提问。  \n3. 设计“时间就是大脑”系列倒计时海报，突出发病后黄金4.5小时。  \n4. 在社区举办“中风急救演练”，手把手教居民识别和呼救。',
+                        press:'标题：争分夺秒，挽回大脑——XX医院开展世界卒中日宣教活动  \n导语：在第21个世界卒中日之际，XX医院神经内科发布本市“卒中急救地图”，并开展线上线下结合的健康教育，帮助市民掌握“BEFAST”快速识别法。  \n正文：卒中急救地图整合了全市6家具备24小时溶栓能力的医院地址和联系电话，市民关注公众号即可随时查询。神经内科专家指出，脑卒中致残率极高，但若能3小时内溶栓，预后将大大改善。医院还组织医护团队走进3个社区，现场教授识别口诀并发放冰箱贴（印有BEFAST），让急救知识贴在千家万户。  \n结尾：医院呼吁，一旦发现身边人有可疑症状，切勿等待，立刻拨打120。',
+                        script:'时长：50秒，风格：快节奏讲解  \n0-5秒：时钟滴答声，画面快速倒计时：4.5小时  \n5-20秒：医生分屏出现，快速比划B-E-F-A-S-T每个字母对应的动作，同步字幕  \n20-40秒：模拟人场景，一人演示面部歪斜、手臂抬不起来，旁边另一人拨打120  \n40-50秒：字幕”时间就是大脑，记住BEFAST”，LOGO与急救地图二维码' },
+                    { id:'h10-2', date:'10月8日', title:'全国高血压日·知晓您的血压', formats:['科普视频','义诊/体验','直播'], brief:'规范血压测量，减盐技巧，高血压危害科普。',
+                        science:'【规范测量】测血压前静坐5分钟，不喝咖啡茶，排空膀胱。袖带下缘距肘窝2-3cm，松紧可插入一指，上臂与心脏同高。每天早晚各测一次，记录在血压日记中。\n【减盐技巧】每日食盐＜5克，使用限盐勺；警惕”隐性盐”：酱油（10ml=1.5g盐）、蚝油、咸菜、挂面、火腿肠。建议购买低钠盐（肾病患者除外）。\n【高血压危害】长期高血压损害心、脑、肾、眼，是脑卒中、心梗的主要危险因素。降压药需长期服用，不能血压正常就停药。',
+                        idea:'1. 心血管内科在门诊设立”血压测量体验区”，护士指导患者规范测量，纠正错误。\n2. 制作”盐值大挑战”H5，展示常见食物含盐量，用户拖拽食物到餐盘，超出每日5g红线即提示。\n3. 专家直播讲解降压治疗常见误区，如”血压正常了能停药吗””降压药会成瘾吗”。\n4. 联合食堂提供低盐健康餐试吃，发放限盐勺。',
+                        press:'标题：您的血压测对了吗？我院高血压日活动教市民科学测压\n导语：10月8日全国高血压日，我院心内科开展”知晓您的血压”义诊宣教，免费测量血压，并科普规范测量方法和减盐技巧。\n正文：义诊发现，很多市民在测血压前并未静坐，导致测量值偏高。护士一一纠正，并在重测后显示正常值。心内科主任在直播中强调：”血压控制是终身之事，不可擅自停药。”H5游戏”盐值大挑战”让市民直观看到一碗方便面的含盐量就接近一天上限，直呼震惊。现场还发放了限盐勺和低盐食谱。\n结尾：我国高血压患者超2.45亿，知晓率仅51.6%。定期测压，科学降压，别让血压”高”人一等。',
+                        script:'时长：70秒 风格：轻松教学\n0-15秒：不同场景错误测血压（边聊边测、袖带绑在毛衣上），旁白：”您可能一直在假测血压！”\n15-35秒：护士分步正确示范：休息、挽袖、袖带位置、保持安静，血压计读数平稳\n35-55秒：医生出场讲减盐，展示酱油、咸菜等隐形盐实物，和限盐勺使用方法\n55-70秒：义诊现场，老人测量后满意点头，字幕”您的血压，您知晓吗？”' },
+                    { id:'h10-3', date:'10月10日', title:'世界精神卫生日·情绪自救指南', formats:['科普视频','直播','图文/海报'], brief:'抑郁症科普，正念呼吸、478呼吸法等减压技巧，心理援助渠道。',
+                        science:'【常见误区】”想开点”不仅无效，还可能加重抑郁。抑郁症是大脑神经递质失衡的疾病，需要规范治疗。心理问题就像心灵感冒，可治可控。\n【减压小技巧】正念呼吸：闭眼，关注呼吸，当思绪飘走时轻轻拉回，每天5分钟。478呼吸法：吸气4秒，屏气7秒，缓慢呼气8秒，循环几次，能有效平复焦虑。\n【何时求助】连续两周情绪低落、兴趣减退、睡眠食欲改变，或有自伤念头，应尽快到心理科或精神科就诊。可拨打心理援助热线：12355。\n【社会支持】多与亲友沟通，不独自承受；规律运动、充足睡眠对情绪有益。',
+                        idea:'1. 心理科、精神科联合制作”情绪急救包”图文，列出负面情绪来袭时的应对小卡，可打印张贴。\n2. 医生录制正念呼吸引导音频，在公众号免费提供，帮助听众练习。\n3. 直播”解忧杂货铺”，在线收集匿名烦恼，由心理医生给予回应和建议。\n4. 走进企业、学校开展心理健康讲座，普及抑郁症知识，减少污名化。',
+                        press:'标题：世界精神卫生日，我院心理科教你科学”自救”\n导语：10月10日世界精神卫生日，我院心理科、精神科推出”情绪自救指南”，并通过直播、音频引导等形式，呼吁公众关注心理健康。\n正文：精神科主任指出，我国抑郁症终生患病率达3.4%，但就诊率不足30%，许多患者因”病耻感”延误治疗。医院发布的”情绪急救包”图文包含478呼吸法、正念冥想、肌肉放松等技巧，简单易行。心理医生录制的正念呼吸音频上线后，下载量突破5000次，有用户留言”听着就睡着了，很安心”。直播中，医生耐心回答了各种匿名提问，并为高危者提供了就诊指引。\n结尾：心理和身体一样会生病，不必羞耻，及时求助是智慧的表现。',
+                        script:'时长：85秒 风格：舒缓疗愈\n0-20秒：快速切换城市喧嚣、职场压力、独自emo的镜头，旁白：”你还好吗？”\n20-50秒：心理医生温柔讲解478呼吸法，画面示范吸气、屏气、呼气，节奏放慢\n50-70秒：演示正念呼吸，闭眼镜头，自然声音（海浪、鸟鸣），文字引导浮现\n70-85秒：医生结尾：”如果以上方法依然无法缓解，请记得，我们一直在。”字幕”心理健康，不容忽视”' },
+                    { id:'h10-4', date:'10月20日', title:'世界骨质疏松日·骨骼健康', formats:['科普视频','直播','图文/海报'], brief:'补钙食物红黑榜，维生素D补充，骨密度检查，强骨健身操。',
+                        science:'【补钙误区】喝骨头汤不补钙，汤里主要是脂肪和嘌呤。真正补钙食物TOP5：牛奶（每天300ml）、豆制品（北豆腐、豆干）、深绿色蔬菜（芥蓝、油菜）、芝麻酱、小鱼小虾。\n【维生素D】补钙必须同时补VD，否则钙难以吸收。晒太阳是最佳方式：每天15-20分钟，露出脸和手臂，不隔玻璃，避开正午。食物来源有蛋黄、深海鱼。\n【骨质疏松警示】身高变矮超过3cm、无原因的腰背疼痛、轻微外力就骨折，是骨骼在报警。女性绝经后是高风险人群，建议做骨密度检查（DXA）。\n【运动建议】负重运动（快走、慢跑、跳绳）和抗阻训练（哑铃、弹力带）有助于增加骨密度。平衡训练防跌倒。',
+                        idea:'1. 骨科、内分泌科制作”补钙食物红黑榜”长图，用红绿标签直观区分，广为传播。\n2. 直播”骨骼保卫战”，专家解读骨密度报告，解答”年轻人需要补钙吗”等问题。\n3. 设计”一分钟骨质疏松风险自测”问卷（IOF量表），在公众号发布，高风险者引导就诊。\n4. 康复科录制”强骨健身操”，动作温和，适合中老年人跟练。',
+                        press:'标题：喝骨头汤不补钙！我院骨质疏松日科普打破常见误区\n导语：10月20日世界骨质疏松日，我院骨科、内分泌科发布”补钙食物红黑榜”，指出骨头汤含钙极低，真正补钙食物是奶制品、豆制品和深绿蔬菜，并提醒注意维生素D补充。\n正文：活动现场，一位阿姨说：”我天天喝骨头汤，怎么还骨质疏松？”医生解释后她才恍然大悟。补钙红黑榜长图在朋友圈被大量转发，芝麻酱、芥蓝意外成为”补钙明星”。内分泌科主任强调，绝经后女性应每1-2年查一次骨密度，不要等到骨折才就诊。线上直播中，医生还回答了”补钙会导致肾结石吗”等热点问题，指出适量补钙不会，反而缺乏会增加结石风险。\n结尾：身高变矮超过3cm，可能是骨骼的求救信号，请及时就医。',
+                        script:'时长：75秒 风格：图文科普+专家\n0-15秒：动画展示一杯骨头汤，钙含量显示极低，旁边牛奶钙含量高高，打破常规认知\n15-40秒：专家出镜讲解补钙Top5食物，并展示一份一日补钙食谱，搭配晒太阳\n40-60秒：演示强骨健身操几个简单动作，中老年人跟着做\n60-75秒：字幕”别等骨折才关注骨骼，骨密度检查要趁早”' }
+                ],
+                11: [
+                    { id:'h11-1', date:'11月14日', title:'世界糖尿病日·甜蜜负担', formats:['科普视频','义诊/体验','直播'], brief:'饮食误区，免费测血糖。',
+                        science:'【饮食误区】1.无糖食品可以多吃？错，无糖饼干含淀粉也会升糖。2.只吃粗粮不吃细粮？粗粮过量增加肠胃负担。3.水果不能吃？可选择低GI水果如苹果、柚子，两餐间少量。  \n【并发症】糖尿病足、视网膜病变、肾病，控糖是预防关键。  \n【血糖监测】空腹血糖正常值3.9-6.1mmol/L，餐后2小时＜7.8mmol/L。',
+                        idea:'1. 营养师现场配餐展示，将“理想一餐”实物摆盘，与“错误一餐”对比，直观震撼。  \n2. 直播“糖友会”，邀请控糖达人和专家交流。  \n3. 免费测血糖、糖化血红蛋白，发放控糖食谱折页。  \n4. 设计“甜蜜负担”趣味测试H5，回答日常饮食问题得出个人风险等级。',
+                        press:'标题：拒绝甜蜜负担，科学控糖——XX医院糖尿病日义诊惠及300市民  \n导语：11月14日联合国糖尿病日，XX医院内分泌科举办大型义诊，为300余位市民免费检测血糖、糖化血红蛋白，并通过“餐盘革命”实物展示纠正饮食误区。  \n正文：活动亮点是营养科设计的“糖友理想餐盘”，用真实饭菜配比展示碳水化合物、蛋白质、蔬菜的黄金比例，对比旁边堆满白米饭和红烧肉的“危险餐盘”，让市民大呼“原来这样吃才正确”。此外，医院开设了线上直播，糖友分享控糖经验，专家答疑。  \n结尾：内分泌科主任提醒，我国糖尿病患者超1.4亿，知晓率仅36.5%，定期体检至关重要。',
+                        script:'时长：70秒，风格：情景对比  \n0-10秒：特写甜蜜蛋糕、饮料，旁白：“甜蜜，也可能成为负担。”  \n10-35秒：镜头分屏，左侧“错误吃法”（大碗白米饭+红烧肉+西瓜），右侧“正确吃法”（杂粮饭+清蒸鱼+大量蔬菜），血糖曲线动画显示左侧飙升  \n35-55秒：营养师出镜点评，拿起实物讲解“无糖饼干”的陷阱  \n55-70秒：义诊现场测血糖，市民拿着健康餐盘满意微笑，字幕“管住嘴，迈开腿”，LOGO' },
+                    { id:'h11-2', date:'11月20日', title:'世界慢阻肺日·畅快呼吸', formats:['直播'], brief:'慢性阻塞性肺疾病，主要症状：慢性咳嗽、咳痰、气短或呼吸困难，吸烟是最主要病因。',
+                        science:'【慢阻肺】慢性阻塞性肺疾病，主要症状：慢性咳嗽、咳痰、气短或呼吸困难，吸烟是最主要病因。  \n【诊断】肺功能检查是金标准，FEV1/FVC＜70%即可诊断。  \n【康复治疗】呼吸康复操：缩唇呼吸（鼻吸口呼，呼气时缩唇如吹口哨）、腹式呼吸，长期坚持可改善肺功能。  \n【冬季防护】规范用药，预防感冒，接种流感/肺炎疫苗，避免冷空气刺激。',
+                        idea:'1. 呼吸科医生示范“呼吸康复操”，拍摄教学视频。  \n2. 直播讲解吸入剂正确使用方法（常见错误：未呼气、未屏气）。  \n3. 制作“吸烟指数与肺功能”长图，直观显示吸烟量对肺的影响。  \n4. 提供免费简易肺功能筛查。',
+                        press:'标题：让呼吸更顺畅——XX医院世界慢阻肺日科普活动助您认识肺功能  \n导语：11月20日，XX医院呼吸与危重症医学科开展慢阻肺日义诊宣传，教市民呼吸康复操，并强调肺功能检查的重要性。  \n正文：活动中，医生发现不少长期吸烟者从未做过肺功能检查，经过简易吹气测试，一些人已出现中重度阻塞性通气功能障碍。呼吸科主任强调，慢阻肺虽不可逆，但规范治疗和管理可以大大改善生活质量，延缓疾病进展。现场还分发了呼吸训练器。  \n结尾：如有吸烟史且年龄超过40岁，建议每年进行一次肺功能检查。',
+                        script:'时长：65秒，风格：教学演示  \n0-15秒：一位吸烟者爬楼气喘，坐下休息  \n15-40秒：医生讲解慢阻肺知识，并演示缩唇呼吸、腹式呼吸动作，旁注要领  \n40-55秒：患者跟着练习，表情放松，再次尝试走路轻松许多  \n55-65秒：字幕”关注肺功能，自由呼吸”，LOGO' },
+                    { id:'h11-3', date:'11月21日', title:'世界压疮预防日·卧床老人护理', formats:['科普视频','图文/海报'], brief:'压疮分期图解，翻身教学，卧床老人家庭护理指南。',
+                        science:'【压疮成因】压疮是皮肤长时间受压，血液循环受阻导致的组织坏死，好发于骨突出部位（骶尾、足跟、肘部）。”压”出来而非“磨”出来，湿度和摩擦力会加重。\n【分期图解】Ⅰ期：红斑压之不褪色；Ⅱ期：水泡或浅层破溃；Ⅲ期：全层皮肤缺损，可见皮下脂肪；Ⅳ期：深及肌肉、骨骼。Ⅱ期以上需由专业医护人员处理。\n【预防措施】勤翻身（每2小时一次），使用气垫床或减压垫，保持皮肤清洁干燥，营养支持（充足蛋白质、维生素C、锌），避免拖拽患者。\n【家属护理】每天检查全身皮肤，尤其骨突出处，用温和沐浴露，轻轻擦干，可涂皮肤保护膏。若发现皮肤发红且不退，应立即减压并寻求护士指导。',
+                        idea:'1. 护理部、伤口造口门诊制作”压疮分期图解”海报，用图示教家属识别各期压疮。\n2. 录制翻身、减压垫使用教学视频，由护士真人演示，简单易学。\n3. 提供”卧床老人家庭护理包”清单，内含气垫床、体位垫、护肤膏等推荐。\n4. 开通伤口护理咨询热线，为居家卧床患者家属提供免费电话指导。',
+                        press:'标题：家有卧床老人，如何远离褥疮？我院护理团队来支招\n导语：11月21日世界压疮预防日，我院护理部发布”压疮分期图解”和翻身教学视频，为居家卧床老人的家属提供实用护理知识。\n正文：许多家属误以为压疮是”磨”出来的，其实主要是持续压力导致。护理专家用模型展示了不同分期的压疮外观，并强调：Ⅰ期红斑立即减压可逆，Ⅱ期以上水泡破溃需严格无菌处理。护士演示了每2小时翻身的正确手法，并用图解标出需要重点检查的骨突出部位。一位前来咨询的女士说：”我母亲卧床半年，看了视频才知道我们有很多地方做得不对。”医院还公布了伤口护理热线。\n结尾：压疮防大于治，科学照护能让卧床老人有尊严地生活。',
+                        script:'时长：75秒 风格：教学演示\n0-15秒：卧床老人，旁白：”长期卧床，最怕褥疮。”镜头推到老人背部\n15-40秒：护士用模型演示压疮分期，图解红、泡、破、深各期，并讲处理要点\n40-60秒：演示正确翻身手法：双手托起臀部，避免拖拽，放置体位垫，检查皮肤\n60-75秒：家属跟着学习，老人舒适微笑，字幕”压疮预防，从翻身开始”' }
+                ],
+                12: [                    { id:'h12-1', date:'12月1日', title:'世界艾滋病日·消除歧视', formats:['科普视频','温情短片'], brief:'暴露前后预防，医护故事。',
+                        science:'【HIV传播途径】性接触、血液、母婴，日常握手、共餐、蚊虫叮咬不传播。  \n【PEP阻断】高危行为后72小时内服用阻断药，连续28天，成功率很高。  \n【U=U】HIV感染者接受规范抗病毒治疗，病毒载量检测不到则不会通过性途径传播。  \n【反歧视】感染者享有平等就业、就医等权利，歧视比病毒更可怕。',
+                        idea:'1. 短片《与“艾”同行》采访感染科护士，讲述多年陪伴患者的故事。  \n2. 设计“爱的抱抱”快闪活动，志愿者举着“我愿和HIV感染者握手”牌子在商区互动。  \n3. 线上推文重点科普U=U概念，消除恐惧。  \n4. 院内设立咨询室，提供免费匿名检测和心理咨询。',
+                        press:'标题：共抗艾滋，共享健康——XX医院举办世界艾滋病日反歧视公益活动  \n导语：12月1日，XX医院皮肤性病科联合市疾控中心举行“消除歧视，科学防艾”主题宣传，通过免费检测、科普展览及反歧视快闪活动，向社会传递正确防艾理念。  \n正文：本次科普重点介绍了“U=U”（测不到=不传染）新理念，打破公众对HIV感染者的恐惧。医院感染科资深护士在短片《与“艾”同行》中讲述了自己照顾艾滋病患者20年的心路历程，呼吁给予患者更多尊重。活动现场，志愿者举着“我愿意和HIV感染者握手”的牌子邀请路人合影，绝大多数市民欣然参与。  \n结尾：医院提供全年无休的免费匿名检测服务，咨询电话XXXX。',
+                        script:'时长：85秒，风格：纪实采访  \n0-20秒：感染科护士出镜独白：“很多人问我，怕不怕被传染？我说，最可怕的是冷漠。”  \n20-45秒：穿插她为患者抽血、发药、谈心的画面，患者面部打码  \n45-65秒：患者声音处理后的采访：“确诊时我想死，是护士长告诉我可以像正常人一样活着。”  \n65-80秒：街头快闪，志愿者与路人拥抱、握手  \n80-85秒：字幕“U=U，有爱无艾”，LOGO' }
+                ]
+            }
+        },
+        school: {
+            name: '学校', icon: 'fa-graduation-cap',
+            months: {
+                1: [                    { id:'s1-1', date:'1月', title:'寒假安全教育与学习计划', formats:['科普视频','图文/海报'], brief:'未满12岁不骑自行车上路，乘车系好安全带，不在马路上追逐打闹。',
+                        science:'【交通安全】未满12岁不骑自行车上路，乘车系好安全带，不在马路上追逐打闹。下雪天路面湿滑，步行时要穿防滑鞋，小心慢行。\n【防滑冰溺水】不私自或结伴到野外冰面玩耍、滑冰，应在家长陪同下到正规冰场。发现有人落水，不盲目施救，应立即呼救和拨打110。\n【网络安全】控制上网时间，不透露个人信息，不轻信网友，谨防游戏充值、红包返利等网络诈骗。家长应设置青少年模式。\n【学习计划】制定寒假每日时间表，保证每天阅读30分钟、体育锻炼1小时，按时完成作业。可进行手工、绘画等兴趣活动，减少屏幕时间。',
+                        idea:'1. 制作动画短片，以卡通人物“小明”为主角，演绎寒假中可能遇到的各种危险场景，并用正确做法作对比。\n2. 设计“寒假安全打卡”小程序或表格，内容涵盖交通安全、防溺水、网络文明等，学生每天完成任务后打卡。\n3. 通过学校公众号发布《寒假安全告家长书》，明确假期监护责任，并附上分年级推荐书单和锻炼指南。\n4. 联合交警部门录制正确过马路、正确乘车等情景剧，增加说服力。',
+                        press:'标题：平安快乐过寒假——XX学校发布假期安全指南及学习规划\n导语：寒假来临，XX学校通过公众号、家长群发布《寒假安全告知书》及分年级学习建议，确保学生度过一个安全、充实的假期。\n正文：学校从交通、消防、饮食、网络等方面提出具体要求，并附上推荐书单和每日锻炼计划。各班主任通过线上家长会，详细解读了“寒假安全打卡”任务，特别强调了防滑冰溺水、禁放烟花爆竹等冬季高危问题。学校还联合辖区交警录制了交通安全短片，用真实案例警示学生。\n结尾：学校呼吁家校携手，共同守护孩子的寒假安全，让孩子们以饱满状态迎接新学期。',
+                        script:'时长：90秒 风格：动画+实景\n0-15秒：动画学生小明背着书包蹦跳走出校门，字幕“寒假来啦！”\n15-45秒：一系列危险场景（闯红灯、在冰面玩耍、点击不明链接）被禁止符号覆盖，转而展示正确做法（走斑马线、在正规冰场、家长监督下上网）\n45-70秒：小明和妈妈一起制定学习计划表，阅读、运动、做手工的快乐画面\n70-90秒：班主任出镜：“祝同学们寒假快乐，安全记心间！”字幕“平安寒假，静待春暖花开”' }
+                ],
+                2: [                    { id:'s2-1', date:'2月（开学）', title:'开学季·收心指南', formats:['科普视频','图文/海报'], brief:'调整作息，校园安全。',
+                        science:'【心理调适】开学焦虑常见表现：抗拒上学、失眠、腹痛等躯体化症状。应对方法：家长应耐心倾听，用“你好像有点担心”代替“这有什么好怕的”。逐步调整作息，每天提前15分钟入睡和起床。\n【交通安全】过马路走斑马线，一停二看三通过。未满12岁不骑自行车上路。家长骑电动车接送时，大人小孩都必须佩戴安全头盔。\n【校园安全】不带危险物品到校，课间不追逐打闹，上下楼梯靠右行，避免拥挤踩踏。',
+                        idea:'1. 制作动画短片“小明收心记”，以经典学生形象小明为主角，展现他从假期模式切换回学习模式的过程。\n2. 设计“开学能量卡”互动H5，学生选择年级后获得专属收心秘籍和交通安全小贴士，可生成海报分享。\n3. 通过学校公众号推送“家长必读：三要三不要”——要倾听、要鼓励、要调整作息；不要唠叨、不要比较、不要施压。\n4. 开学第一天，校门口布置欢迎拱门，老师为学生发放“新学期心愿卡”，营造仪式感。',
+                        press:'标题：新学期“心”准备，XX学校发布开学收心指南助力学生平稳过渡\n导语：寒假临近尾声，XX学校通过公众号、视频号发布系列“收心指南”，从作息调整、心理调适到交通安全给予全面指导，受到家长广泛好评。\n正文：该校心理教师根据历年经验，总结出“三招破解开学综合征”：一是召开家庭会议，让孩子说出假期收获和新学期愿望；二是调整生物钟，采用15分钟渐进法；三是安全教育，特别强调“一盔一带”。短视频《小明收心记》一经推出，在校群内大量转发。开学当天，学校还为每位学生准备了心愿卡和崭新的文具包。\n结尾：校长表示，收心不仅是孩子的功课，也是家长的必修课，家校协同才能让学生以饱满状态迎接新学期。',
+                        script:'时长：90秒 风格：动画短片\n0-10秒：动画主角小明躺在沙发上玩手机，日历翻到开学倒计时7天\n10-40秒：小明开始每天早睡15分钟，整理书包，妈妈陪他制定计划表，并给与鼓励\n40-70秒：上学路上，小明和同学正确过马路，戴头盔坐电动车，画面对比错误行为（闯红灯、不戴头盔）\n70-90秒：小明精神饱满走进学校，老师微笑迎接，字幕“新学期，我们一起加油！”' }
+                ],
+                3: [
+                    { id:'s3-1', date:'3月5日', title:'学雷锋日·志愿服务', formats:['图文/海报','温情短片'], brief:'学生进社区服务。',
+                        science:'（本活动侧重德育实践）\n【志愿服务意义】通过帮助他人，培养社会责任感和同理心，锻炼沟通协作能力。从身边小事做起，如打扫社区卫生、为老人读报、教老人使用智能手机等。\n【安全须知】外出服务要结伴而行，遵守交通规则；注意劳动工具使用安全，避免受伤；遇到突发情况及时报告老师或社区工作人员。',
+                        idea:'1. 组织学生志愿者走进共建社区，分两组行动：一组清扫公共区域、铲除小广告；另一组走访独居老人，帮助整理家务并教用微信视频通话。\n2. 全程跟拍一组学生志愿者的服务过程，剪辑成3分钟纪实短片，在校园大屏和公众号播放。\n3. 举办“雷锋在我身边”摄影展，展示志愿服务精彩瞬间，并配上学生写的服务感悟。\n4. 在升旗仪式上宣读雷锋日记片段，号召全体学生“日行一善”。',
+                        press:'标题：传承雷锋精神，XX学校学生志愿者走进社区送温暖\n导语：3月5日学雷锋纪念日，XX学校的30名学生志愿者组成服务队，来到共建社区开展义务劳动和助老活动，用实际行动践行雷锋精神。\n正文：学生们分成两组，一组清扫社区公共区域、清理小广告；另一组走访独居老人，帮助他们整理房间、测量血压，并耐心教老人们使用微信视频通话。社区王大妈感动地说：“这些孩子们就像我的孙子孙女一样亲。”服务结束后，社区工作人员为学生们颁发了志愿服务证书。学校德育处表示，此次活动是“学雷锋月”的开端，后续还将开展义卖、环保宣传等系列活动。\n结尾：学校公众号同步推出活动纪实短片，许多家长留言称赞“这样的作业最有价值”。',
+                        script:'时长：80秒 风格：纪实跟拍\n0-15秒：清晨校园，志愿者穿上红马甲，老师叮嘱注意事项\n15-45秒：社区服务实拍：擦宣传栏、捡垃圾、陪老人聊天、教手机操作，穿插老人笑容特写\n45-65秒：学生采访：“帮助别人，我自己也很快乐。”“以后我要多陪陪爷爷奶奶。”\n65-80秒：全体志愿者合影，字幕“雷锋精神，人人可学”' },
+                    { id:'s3-2', date:'3月12日', title:'植树节·绿色校园', formats:['志愿服务'], brief:'一棵成年树每年可吸收18公斤二氧化碳，释放氧气，涵养水源，为鸟类提供栖息地。',
+                        science:'【植树意义】一棵成年树每年可吸收18公斤二氧化碳，释放氧气，涵养水源，为鸟类提供栖息地。树木还可以降低噪音、调节局部气候。\n【本地常见树种】香樟（常绿，驱蚊）、桂花（秋季开花，香气馥郁）、银杏（秋叶金黄，寿命长）等适合校园种植。\n【养护知识】新植树苗需浇透定根水，用支架固定防倒伏；日常浇水见干见湿，避免积水烂根。\n【环保倡议】少用一次性筷子，纸张双面使用，参与垃圾分类，从源头减少资源消耗。',
+                        idea:'1. 每班在校园指定区域认领一棵树苗，亲手栽种并挂上写有班级名称和祝福语的认养牌，承诺定期浇水养护。\n2. 科学老师现场教学，讲解光合作用和树木对生态的意义，将课堂搬到大自然。\n3. 举办“我与小树共成长”主题征文和摄影比赛，学期末评选优秀作品展示。\n4. 发放植物种子盲盒，鼓励学生回家种植并记录生长过程，培养观察力和责任感。',
+                        press:'标题：植绿护绿，我与小树共成长——XX学校开展植树节主题活动\n导语：春回大地，万物勃发。3月12日，XX学校全体师生在校园空地开展义务植树活动，共栽种桂花、银杏等树苗120株，并启动“班级树认养”计划。\n正文：活动开始前，科学老师讲解了植树的意义和养护方法。随后，同学们以班级为单位分工协作，挥锹挖坑、扶苗填土、提桶浇水，干得热火朝天。每个班级都将写有祝福语的认养牌挂在小树上，并合影留念。学校还布置了“观察日记”作业，让学生记录树木从发芽到繁茂的生长变化。\n结尾：校长表示，植树不仅美化校园，更在孩子们心中播下绿色种子，培养了环保意识。',
+                        script:'时长：75秒 风格：活力校园\n0-10秒：航拍校园空地，学生们拿着铁锹、水桶走向植树点\n10-40秒：特写挖坑、扶苗、填土、浇水，师生协作，孩子们的笑脸\n40-60秒：挂上班级认养牌，全班同学在小树旁合影，齐喊“小树快长大”\n60-75秒：采访学生：“我希望它和我一样，长成参天大树。”字幕“绿色校园，你我共建”' }
+                ],
+                4: [                    { id:'s4-1', date:'4月（清明节前）', title:'清明节·缅怀先烈', formats:['科普视频','图文/海报'], brief:'扫墓祭祖、踏青插柳、放风筝。',
+                        science:'【清明习俗】扫墓祭祖、踏青插柳、放风筝。清明节又称踏青节，兼具自然节气与人文节日的双重内涵。\n【革命先烈故事】讲述一位本地烈士的事迹，如：抗日英雄杨靖宇将军在极端恶劣条件下孤身与敌周旋，壮烈殉国时胃里只有草根和棉絮；或本地解放战争中牺牲的无名烈士，用生命换来今天的和平。\n【文明祭扫】倡导以鲜花代替纸钱、网络寄语代替燃放鞭炮，既寄托哀思又保护环境，防止山林火灾。',
+                        idea:'1. 组织全体学生在计算机教室登录“中华英烈网”，为英烈献花、鞠躬、留言，完成线上祭扫。\n2. 邀请老党员或退役老兵到校，为学生们讲述亲身经历的战斗故事，传承红色基因。\n3. 各班召开“清明追思”主题班会，诵读烈士家书（如赵一曼致子书），分享感想。\n4. 制作清明主题手抄报和书法作品，在走廊展出，内容涵盖清明诗词和英烈事迹。',
+                        press:'标题：清明祭英烈，丰碑励童心——XX学校开展线上祭扫及红色教育系列活动\n导语：清明节前夕，XX学校组织全体学生参与“网上祭英烈”活动，并通过老兵讲故事、主题班会等形式，引导青少年铭记历史，缅怀先烈。\n正文：在信息技术课上，同学们登录中华英烈网，学习英雄事迹，并写下真挚的留言。五年级学生写道：“谢谢你们用生命换来今天的和平，我们会好好珍惜。”学校还邀请了参加过对越自卫反击战的老兵张爷爷，讲述战火纷飞年代的感人故事，许多同学红了眼眶。主题班会上，少先队员诵读烈士家书，字字铿锵。\n结尾：德育主任表示，线上祭扫与线下教育相结合，让爱国主义教育入脑入心。',
+                        script:'时长：80秒 风格：庄重深情\n0-15秒：春雨蒙蒙，校园里纪念碑前，少先队员敬队礼\n15-40秒：计算机教室内，学生认真操作网上祭扫界面，献花、留言，特写感人留言\n40-65秒：老兵爷爷讲战斗故事，历史资料画面与现场交叉，学生专注聆听\n65-80秒：全体默哀，字幕”清明祭英烈，吾辈当自强”' },
+                    { id:'s4-2', date:'4月22日', title:'世界地球日·保护地球，从我做起', formats:['科普视频','图文/海报'], brief:'垃圾分类、低碳生活、旧物改造，争做地球小卫士。',
+                        science:'世界地球日始于1970年，是全球最大的民间环保节日。地球面临气候变暖、物种灭绝、塑料污染等严峻挑战。每人每年产生约300公斤垃圾，其中塑料垃圾需要数百年才能降解。保护地球可以从身边小事做起：节约用水用电，减少一次性塑料使用，学会垃圾分类投放，坚持绿色出行。校园里可以做到：自带水杯、纸箱回收、人走灯灭、作业本双面使用。每一个人小小的环保行为，汇聚起来就能守护这颗蓝色星球。',
+                        idea:'1. 举办”旧物新生”环保创意赛：学生用废旧塑料瓶、纸箱、旧衣物制作手工作品或实用物品，评选最佳创意奖，并在校园内展览。\n2. 发起”校园低碳一日挑战”：当天全校尽量不开空调、不使用一次性餐具、关掉不必要的灯一小时，计算节省的碳排放量，让学生直观感受低碳生活。\n3. 各班认领校园一块绿地或花坛，负责日常清洁和养护，挂上写有班级名称的认养牌，培养责任感。\n4. 科学老师带领学生做简易水质检测或空气质量监测小实验，用数据了解身边的环境状况。',
+                        press:'标题：守护蓝色星球，XX学校地球日活动创意满满\n导语：4月22日世界地球日，XX学校以”保护地球，从我做起”为主题，开展了旧物改造、低碳挑战、绿地认养等环保活动，在实践中播下生态文明种子。\n正文：最吸睛的是”旧物新生”创意展，塑料瓶变成了精致花瓶，旧牛仔裤裁剪成时尚环保袋，废旧纸箱搭建出迷你城市模型，孩子们的想象力令人惊叹。当天”低碳一日挑战”中，学校关闭了部分走廊照明，午餐全面使用可重复利用餐具，经计算全天减少碳排放约150千克。此外，每个班级都认领了一块校园绿地，同学们利用课余时间拔草浇水，责任感满满。\n结尾：校长表示，环保不是一句口号，需要融入日常，让每一个孩子都成为地球小卫士。',
+                        script:'时长：80秒 风格：清新活力\n0-15秒：航拍蓝色星球（视频素材），叠化到校园绿树成荫\n15-40秒：旧物改造过程快剪：剪、贴、画，成品展示\n40-60秒：低碳挑战：关灯、自带水杯、清扫绿地，计时碳减排数据弹出\n60-80秒：学生对着镜头说：”保护地球，我能行！”字幕”行动比口号更重要”' },
+                    { id:'s4-3', date:'4月23日', title:'世界读书日·书香校园，阅见未来', formats:['图文/海报','讲座/培训'], brief:'图书漂流、师生共读、作家进校园，让阅读成为习惯。',
+                        science:'世界读书日全称”世界图书与版权日”，1995年由联合国教科文组织设立，旨在推动阅读、出版和版权保护。莎士比亚、塞万提斯等多位文学巨匠均于4月23日辞世，为这一日期增添了文化厚重感。阅读能提升语言能力、培养专注力、拓展视野，是终身学习的基础。研究显示，每天坚持阅读20分钟的学生，词汇量比不阅读的同龄人多出近2万个。良好的阅读习惯应从小培养，家庭和学校共同营造书香氛围。',
+                        idea:'1. 举办”图书漂流”活动：每位学生带一本闲置书到校，贴上漂流卡，在指定区域自由交换，读完后再传递给下一位。\n2. 开展”师生共读半小时”：上午大课间，全校停下手头事务，师生各自拿起一本书静读30分钟，营造仪式感。\n3. 邀请本地作家或语文名师进校园，分享阅读方法和个人读书故事，激发学生阅读热情。\n4. 各年级设置分级阅读挑战：低年级绘本打卡、中年级整本书阅读、高年级撰写书评，完成者可获”阅读之星”徽章。',
+                        press:'标题：书香润校园，阅读伴成长——XX学校世界读书日系列活动精彩纷呈\n导语：4月23日，XX学校以”书香校园·阅见未来”为主题，开展了图书漂流、师生共读、作家进校园等系列活动，让浓郁书香溢满校园。\n正文：上午9时，随着轻柔的铃声响起，全校师生同步进入”静读30分钟”环节，走廊、教室、图书馆，处处是专注阅读的身影。操场一角的”图书漂流站”前，同学们兴致勃勃地交换书籍，一本本旧书在传递中焕发新生。五年级的李同学说：”我换到了一本期待很久的《夏洛的网》，开心极了！”下午的作家讲座更是座无虚席，著名儿童文学作家张老师分享了”如何把生活写成故事”，孩子们踊跃提问，现场气氛热烈。\n结尾：阅读是通往世界的窗口。学校将以此为契机，持续推进”每月一书”计划，让阅读成为学生终身受益的习惯。',
+                        script:'时长：90秒 风格：温暖书香\n0-10秒：清晨阳光洒进图书馆，书架上整齐排列的书籍，镜头缓缓推进\n10-35秒：全校师生静读画面：教室、树荫下、阅览室，安静翻书特写\n35-60秒：图书漂流站热闹场景，学生交换书籍，在漂流卡上留言\n60-80秒：作家讲座，孩子们举手提问，拿到签名书的笑脸\n80-90秒：结尾字幕”读书，遇见更大的世界”' }
+                ],
+                5: [                    { id:'s5-1', date:'5月25日', title:'心理健康日·我爱我', formats:['科普视频','直播','图文/海报'], brief:'缓解焦虑，心理援助。',
+                        science:'【考试焦虑】适度焦虑有利于考场发挥，但过度则会导致失眠、注意力下降、躯体不适。缓解方法：腹式深呼吸（吸气4秒、屏息4秒、呼气6秒）、正念冥想、合理情绪疗法，接受“不完美”。\n【人际关系】同伴压力、父母高期望、同学间矛盾是青少年主要应激源。学会表达感受、寻求帮助是成熟的表现，可拨打学校心理辅导室预约电话或12355青少年心理援助热线。\n【自我接纳】写“优点清单”每天至少记录一件自己做得好的事，培养积极自我认知。运动、艺术表达等也是释放压力的有效途径。',
+                        idea:'1. 心理老师制作“解忧杂货铺”信箱，学生可匿名投递烦恼，由心理老师在广播站或公众号统一回信。\n2. 开展“520我爱我”心理健康游园会，设置“情绪涂鸦墙”“烦恼踩气球”“微笑打卡”等互动摊位。\n3. 校园随机采访：“你最近压力大吗？”剪辑成片在公众号推送，引发共鸣。\n4. 心理老师直播“学会和焦虑做朋友”，在线解答学生匿名提问，并教授正念呼吸法。',
+                        press:'标题：5·25我爱我，XX学校心理健康游园会让学生敞开心扉\n导语：5月25日全国大中学生心理健康日，XX学校心理辅导中心精心策划了“我爱我”主题游园会，通过情绪涂鸦、微笑打卡、烦恼信箱等趣味活动，引导学生关注自身心理健康。\n正文：游园会上，“情绪涂鸦墙”前围满了学生，他们用彩笔自由表达内心世界；“烦恼踩气球”把写有烦恼的纸条塞进气球用力踩爆，释放压力；心理老师还在现场发放“解忧处方笺”，提供情绪调节小技巧。此外，校园电台播放了前期街采视频《最近你焦虑吗？》，真实的心声引发热烈讨论。学校心理辅导室同步开通了匿名树洞邮箱，承诺48小时内回复。\n结尾：心理老师表示，爱自己是一生的功课，希望同学们学会与情绪共处，必要时勇敢求助。',
+                        script:'时长：100秒 风格：街采+活动现场\n0-25秒：校园随机采访：“最近压力大吗？”“考试太多”“担心考不上重点”\n25-55秒：心理老师温柔回应，画面穿插腹式呼吸动画、冥想姿态示意，字卡总结技巧\n55-80秒：游园会现场：涂鸦墙、踩气球、微笑合影，学生们开心大笑\n80-100秒：匿名来信片段读出（“好怕让父母失望”），老师回复：“你已经很努力了。”字幕“你的心事，有人听”' }
+                ],
+                6: [
+                    { id:'s6-1', date:'6月7-9日', title:'高考·加油！', formats:['温情短片','图文/海报'], brief:'送考瞬间，加油祝福。',
+                        science:'（人文加油主题，融入应考提示）\n【考前准备】双证（身份证、准考证）齐全，提前踩点熟悉考场位置，饮食保持清淡如常，避免突然进补。准备透明笔袋装好文具、水杯。\n【心理调节】入场后若紧张，可做握拳放松法（握紧5秒，放松10秒），或深呼吸。考完一科忘一科，不与同学对答案。',
+                        idea:'1. 拍摄励志短片《致即将远航的你》，由高三学生自述备考心路，穿插深夜刷题、父母送水果、班主任最后一课等画面。\n2. 制作“高考加油包”海报，包含所有任课教师的手写寄语，形成九宫格发布。\n3. 送考当天，全体高三教师穿红色上衣在校门口列队，与每位考生击掌、拥抱。\n4. 收集家长写的“一封家书”，择优在校公众号发布，传递温暖力量。',
+                        press:'标题：乘风破浪，决胜高考——XX学校暖心送考为千名学子壮行\n导语：6月7日清晨，XX学校校园内充满温暖与力量，全体高三教师身着红色“战袍”分列校门两侧，与每一名考生击掌、拥抱，送上最真挚的祝福。\n正文：据悉，该校在考前一周推出励志短片《致即将远航的你》，由毕业生自述备考心路，上线后播放量突破5万，许多家长看后落泪。高考首日，学校食堂特意准备了“定胜糕”和粽子，寓意“高中”。送考队伍中，不少家长举起写有“孩子加油”的牌子，场面令人动容。一位班主任说：“带了三年，今天送他们上战场，既紧张又自豪。”\n结尾：校长在最后一场考试后勉励学子：“高考只是人生一站，你们的未来无限广阔。”',
+                        script:'时长：120秒 风格：青春励志\n0-15秒：深夜书桌，台灯，翻卷子声，女生抬头看窗外\n15-50秒：回忆镜头：开学典礼、运动会、被批评、下课铃响，快速剪辑三年时光\n50-80秒：班主任最后一课哽咽：“你们再看看书，我再看看你们。”学生们偷偷抹泪\n80-110秒：送考日，击掌、拥抱、加油呐喊，慢镜头\n110-120秒：考场大门打开，光撒满，字幕“去发光吧，少年！”' },
+                    { id:'s6-2', date:'6月（毕业季）', title:'毕业季·青春不散场', formats:['温情短片','图文/海报'], brief:'毕业典礼，师生寄语。',
+                        science:'（人文主题，侧重情感教育与心智成长）\n【毕业心理调适】离别焦虑是正常的，可通过写信、制作纪念册等方式仪式感地道别。对新环境的憧憬和不安也是成长的必经之路，学校将继续为毕业生提供支持。\n【同窗情谊】真诚的友谊不会因距离而消散，学会以积极的方式表达感谢和祝福。',
+                        idea:'1. 制作时光轴照片墙，收集从入学到毕业的关键照片（军训、运动会、文艺表演、课堂瞬间），在毕业典礼现场大屏展示。\n2. 短片以校服被抛向天空的慢镜头为主视觉，穿插师生寄语和班级合影。\n3. 每位毕业生写一封“给十年后自己的信”，由学校档案室封存，约定十年后回校启封。\n4. 发布毕业纪念H5，上传个人照片可生成专属毕业海报，含校长签名祝福。',
+                        press:'标题：此去星辰大海，归来仍是少年——XX学校2026届毕业典礼温情落幕\n导语：栀子花开，骊歌响起。XX学校2026届毕业典礼在学校体育馆隆重举行，760名毕业生在师长见证下告别母校，踏上人生新征程。\n正文：典礼在年级组教师制作的“时光相册”中拉开序幕，从军训的黝黑到课堂的专注，一张张照片承载了三年回忆。毕业生代表在发言中几度哽咽，感谢老师们“不放弃任何一个差生”。校长在致辞中勉励学生：“分数不是衡量成功的唯一标准，善良和正直才是一生的财富。”最后，全体毕业生将学士帽抛向空中，齐声高呼“我们毕业了”。\n结尾：典礼结束后，毕业生们久久不愿离去，在校园各处合影留念。青春不散场，未来皆可期。',
+                        script:'时长：90秒 风格：青春回忆\n0-15秒：倒计时，校服被抛向天空的慢镜头\n15-45秒：倒叙剪辑三年生活：军训、早读、篮球赛、晚自习，画面明亮温馨\n45-70秒：班主任、任课教师每人一句祝福：”记得常回来看看。””以后没有老师唠叨，要自己照顾好自己。”\n70-85秒：拥抱、签名校服、流泪微笑，班级合影\n85-90秒：字幕”毕业快乐，后会有期”' },
+                    { id:'s6-3', date:'6月6日', title:'全国爱眼日·守护”睛”彩视界', formats:['科普视频','图文/海报'], brief:'近视防控科普，眼保健操比赛，户外活动打卡。',
+                        science:'全国爱眼日设立于1996年，旨在提高全民爱眼护眼意识。我国儿童青少年近视率高达51.9%，呈低龄化、重度化趋势。近视成因包括遗传因素和后天环境，其中长时间近距离用眼、户外活动不足是主要诱因。预防近视最有效的方法是：保证每天2小时以上户外活动，遵循”20-20-20”法则（每近距离用眼20分钟，向20英尺外远眺20秒），保持正确读写姿势（眼离书本一尺，胸离桌沿一拳，手离笔尖一寸），控制电子产品使用时间，均衡饮食。定期检查视力，建立屈光发育档案，早发现早干预。',
+                        idea:'1. 举办全校眼保健操比赛，以班级为单位进行，由校医和体育老师担任评委，纠正穴位不准确问题。\n2. 发起”护眼小达人”户外活动打卡挑战：学生每天记录户外活动时间，连续坚持21天可获得奖章。\n3. 邀请眼科医生或校医进行近视防控讲座，用眼球模型演示近视原理。\n4. 制作”爱眼食谱”手抄报，推荐胡萝卜、蓝莓、鸡蛋等护眼食物。',
+                        press:'标题：守护”睛”彩世界，点亮光明未来——XX学校全国爱眼日活动纪实\n导语：6月6日全国爱眼日，XX学校通过眼保健操比赛、护眼打卡、专家讲座等活动，强化学生爱眼护眼意识。\n正文：在眼保健操比赛中，各班学生坐姿端正，找准穴位，动作整齐划一。最终三（2）班以最高分获得第一名，校医针对普遍存在的揉搓错误进行了现场纠正。学校发起的”21天户外活动打卡”挑战也于当天正式启动，鼓励学生放学后在阳光下运动。此外，眼科专家通过生动的眼球模型演示，让学生直观理解了长时间近距离用眼如何导致眼轴拉长。同学们还将学到的护眼知识制作成手抄报在校园展出。\n结尾：拥有一双明亮的眼睛，才能看见更精彩的世界。让爱眼护眼成为伴随终生的好习惯。',
+                        script:'时长：70秒 风格：轻松明快\n0-10秒：特写学生明亮的眼睛，叠化到校园阳光下奔跑\n10-35秒：眼保健操比赛现场，学生整齐划一按揉穴位，评委巡视评分\n35-55秒：户外活动画面：学生在操场上踢球、跳绳、远眺绿树\n55-70秒：学生在”护眼承诺墙”签名，字幕“守护视界，从我做起”' }
+                ],
+                7: [                    { id:'s7-1', date:'7月（暑假）', title:'暑期社会实践与安全教育', formats:['科普视频','图文/海报'], brief:'不私自下水游泳；不擅自与他人结伴游泳；不在无家长或教师带领的情况下游泳；不到无安全设施、无...',
+                        science:'【防溺水六不】不私自下水游泳；不擅自与他人结伴游泳；不在无家长或教师带领的情况下游泳；不到无安全设施、无救援人员的水域游泳；不到不熟悉的水域游泳；不熟悉水性的学生不擅自下水施救（应呼叫大人或拨打110）。\n【中暑急救】转移至阴凉通风处，解开衣物，用湿毛巾擦拭身体，补充淡盐水或运动饮料。若高热不退、意识模糊，立即送医。\n【社会实践建议】鼓励学生参与社区志愿服务（如垃圾分类宣传、图书馆小管理员）、职业体验（跟随父母工作半天）、环保调研（观察记录身边鸟类或植物）等，并用照片或日记记录过程。',
+                        idea:'1. 印发《暑期社会实践手册》，内容包含安全须知、防溺水动画二维码、实践任务清单和记录模板。\n2. 拍摄防溺水警示短片，由体育老师和水上救援队员共同演示正确施救方法。\n3. 鼓励学生用Vlog或图文形式记录实践过程，开学后评选“最佳实践之星”。\n4. 班主任每周通过班级群发送安全提醒，重点强化防溺水和交通安全。',
+                        press:'标题：快乐暑假，安全不放假——XX学校发布暑期实践与安全指南\n导语：暑假将至，XX学校印发《暑期社会实践手册》，将安全教育与实践作业相结合，指导学生度过一个充实安全的假期。\n正文：手册详细列出防溺水、交通、饮食等安全要点，并设置“社区志愿服务”“家庭劳动打卡”“自然观察”等实践任务，鼓励学生走出家门。学校还制作了防溺水警示短片，要求学生和家长共同观看并签署安全承诺书。此外，学校公众号将每周推送一篇安全提醒，持续强化学生安全意识。\n结尾：校长强调，安全是假期第一课，希望家校紧密配合，确保学生平安返校。',
+                        script:'时长：70秒 风格：警示+引导\n0-15秒：炎热夏日，几名少年欲下水游泳，水面出现红色禁止标志，旁白：“生命只有一次”\n15-40秒：防溺水“六不”动画演示，穿插正确呼救和使用救生圈的画面\n40-60秒：学生参加社区服务、跟父母上班体验、在图书馆认真阅读等积极活动\n60-70秒：字幕“安全暑假，快乐成长”，学校公众号二维码' }
+                ],
+                8: [                    { id:'s8-1', date:'8月（开学前）', title:'开学倒计时·收心与军训准备', formats:['科普视频','图文/海报'], brief:'军训期间体力消耗大，应做好防晒（选择SPF30以上、PA+++的防晒霜，出门前30分钟涂抹...',
+                        science:'【军训健康】军训期间体力消耗大，应做好防晒（选择SPF30以上、PA+++的防晒霜，出门前30分钟涂抹），每2小时补涂一次。随身携带水壶，少量多次补水，以淡盐水为佳。感到头晕、恶心应立即报告教官，到阴凉处休息，不要硬撑。\n【作息调整】从现在起每天提前15分钟入睡和起床，逐步恢复到上学作息。睡前1小时远离电子产品，可听轻音乐或阅读。\n【物品准备】军训前修剪头发，准备舒适的运动鞋（可垫柔软鞋垫）、棉袜，以及少量防暑药品（如藿香正气水，需遵医嘱）。',
+                        idea:'1. 发布“开学倒计时14天”每日提醒海报，每张含一个收心小贴士（如“今天整理书桌了吗？”）。\n2. 制作《军训通关秘籍》推文，包含健康须知、必备物品清单、心理调适方法，并附上校医联系方式。\n3. 线上班会：班主任讲解开学注意事项，播放军训纪录片片段，让新生提前了解军训生活。\n4. 征集暑期社会实践优秀Vlog作品，在学校视频号展播，为开学预热。',
+                        press:'标题：假期余额不足，XX学校温馨提醒开启“收心模式”\n导语：八月过半，XX学校通过公众号发布开学前准备指南，从作息调整、学业复习到军训健康，全方位帮助学生顺利过渡。\n正文：学校建议学生从现在起逐步调整生物钟，检查暑假作业完成情况，并适当预习新课。针对即将参加军训的新生，校医给出了防晒、补水、饮食等具体建议，并提醒身体不适及时告知教官，切勿硬撑。同时，学校展播了暑期实践优秀作品，展现了学生们丰富多彩的假期生活。\n结尾：新学期，新起点，期待同学们以最佳状态回归校园。',
+                        script:'时长：60秒 风格：轻快提醒\n0-15秒：日历快速翻动，定格在开学日期，圈出红圈，轻快音乐\n15-40秒：动画展示调整作息（早睡早起）、整理书包、准备军训物品（防晒霜、水壶），学生和家长一起动手\n40-55秒：学长学姐出镜送上新学期祝福：“军训很累，但很有意义！”“欢迎来到XX学校！”\n55-60秒：字幕“新学期，我们一起出发”，学校LOGO' }
+                ],
+                9: [
+                    { id:'s9-1', date:'9月1日', title:'秋季开学·新生入学', formats:['图文/海报','直播'], brief:'入学仪式，开学第一课。',
+                        science:'（人文主题，附新生适应指导）\n【新生分离焦虑】一年级新生和幼儿园新生可能因与家长分离哭闹。家长应温和坚定地告别，不偷偷溜走，建立固定的告别仪式（如击掌三下）。放学后多倾听孩子的感受，给予正向鼓励。\n【校园安全】不携带尖锐物品到校，课间不追逐打闹，上下楼梯靠右行，体育课充分热身，遵守实验室安全规则。\n【疫情防控】秋季仍是呼吸道疾病高发季，注意手卫生，如有发热咳嗽及时报告。',
+                        idea:'1. 开学当天举办“启智门”迎新仪式，高年级学生列队欢迎，校长在门口为每位新生点朱砂、送祝福卡。\n2. 直播“开学第一课”，由校长主讲安全、礼仪、习惯养成，班主任带领学生参观校园。\n3. 发放“新生入学护照”，设置若干个校园打卡点（如图书馆、医务室、操场），集齐印章可兑换小礼物，帮助新生快速熟悉环境。\n4. 制作欢迎海报，用全体新生笑脸照片拼成校徽图案。',
+                        press:'标题：筑梦启航，XX学校花式迎新为新生打造满满仪式感\n导语：9月1日上午，XX学校迎来近400名活泼可爱的新同学，学校精心策划的“启智门”“成长树”等迎新活动让开学第一天充满惊喜与温馨。\n正文：校门口，高年级学生组成的引导员热情引领新生和家长。走过“启智门”，每位新生都收到了校长亲笔签名的“入学祝福卡”。开学第一课采用直播形式，校长围绕校园安全、行为习惯等方面进行了生动讲解，各班教室同步收看。新生还在家长的陪伴下完成“入学护照”打卡，迅速熟悉了校园环境。\n结尾：一位新生家长表示：“这样的入学仪式让孩子对上学充满期待，我们很放心。”',
+                        script:'时长：75秒 风格：轻松明快\n0-15秒：清晨校园，彩旗飘扬，老师和高年级学生在校门口等候\n15-40秒：新生由家长牵着手走进“启智门”，校长弯腰送上祝福卡，孩子腼腆微笑\n40-65秒：教室内直播第一课，学生们端正坐好，举手互动；新生在校园里打卡盖章\n65-75秒：全体新生在教学楼前合影，齐喊“我是小学生啦！”字幕“你好，新学期！”' },
+                    { id:'s9-2', date:'9月10日', title:'教师节·讲台上的超人', formats:['温情短片','图文/海报'], brief:'记录教师一天。',
+                        science:'（人文主题，融入教师健康提醒）\n【教师常见职业病】慢性咽炎：多饮水，用丹田发声，避免清嗓动作，可含服润喉糖。静脉曲张：避免久站久坐，穿医用弹力袜，休息时抬高下肢。颈椎腰椎病：定时起身活动，做颈部米字操，注意坐姿。\n【教师心理】教师面临教学压力、家长沟通等多重负担，学校应提供心理支持渠道，教师也需学会自我调适。',
+                        idea:'1. 跟拍一位老教师和一位新教师从早6点到晚11点的一天，平行剪辑，展现不同年龄段教师的坚守。\n2. 学生秘密录制祝福视频，每个班级说一句“老师辛苦了”，在教师节当天作为礼物在全校播放。\n3. 设计“讲台上的超人”海报系列，每位老师对应一种超级英雄能力（如“火眼金睛”发现走神学生、“顺风耳”听到窃窃私语），幽默又温暖。\n4. 课间为每位老师送上一杯润喉茶和手写感谢卡。',
+                        press:'标题：春风化雨润桃李，XX学校教师节特别短片致敬“讲台上的超人”\n导语：教师节前夕，XX学校推出纪实短片《讲台上的超人》，真实记录两位不同教龄教师的一天，引发师生家长强烈共鸣。\n正文：短片展示了资深语文教师王老师从清晨6点离家赶校车，到深夜11点还在备课的忙碌一天；同时也拍摄了新入职的李老师面对调皮学生的手足无措和向老教师请教的过程。两条线最终交汇于课堂上的精彩瞬间。学校还在课间组织了“快闪感恩”活动，学生们齐唱《听我说谢谢你》，为老师们送上鲜花和润喉茶。\n结尾：学校负责人表示，每个教师都是平凡岗位上的超人，值得全社会的尊重。',
+                        script:'时长：110秒 风格：双线叙事\n0-20秒：分屏显示，左边老教师关掉清晨6点的闹钟，右边新教师辗转难眠\n20-70秒：各自一天忙碌工作：上课、批改作业、处理学生纠纷、联系家长\n70-95秒：镜头聚焦老教师耐心辅导后进生，新教师在公开课获得掌声\n95-110秒：傍晚教室，学生献上惊喜祝福，两位教师感动落泪，字幕”老师，您辛苦了”' },
+                    { id:'s9-3', date:'9月21日', title:'世界和平日·让和平之花绽放', formats:['图文/海报','温情短片'], brief:'和平教育主题班会，折纸和平鸽，和平宣言朗诵。',
+                        science:'世界和平日由联合国于1981年设立，每年9月21日呼吁全球停火和非暴力。和平不仅意味着没有战争，也包括校园无欺凌、同学间友善相处、在网络世界不传播仇恨。对于学生来说，和平可以从身边小事做起：不参与打架斗殴，看到欺凌行为勇敢报告，尊重不同文化背景的同学，用沟通而不是争吵解决矛盾。和平鸽是和平的象征，源自《圣经》诺亚方舟的故事，鸽子衔回橄榄枝表示洪水退去、大地恢复生机，至今橄榄枝和和平鸽仍是最为广泛认可的和平标志。',
+                        idea:'1. 各班召开”让和平之花绽放”主题班会，观看和平主题短片，讨论如何创建一个没有欺凌的班级。\n2. 全校学生一起折纸和平鸽，并在鸽翼上写下对世界和平的祝愿，拼贴成一面”和平墙”。\n3. 在升旗仪式后进行”和平宣言”集体朗诵，承诺友善待人、拒绝暴力。\n4. 美术课上绘制”我心中的和平”主题画作，优秀作品装裱悬挂在走廊。',
+                        press:'标题：小小和平鸽，大大和平梦——XX学校世界和平日活动温暖举行\n导语：9月21日世界和平日，XX学校以”让和平之花绽放”为主题，通过主题班会、折纸和平鸽、和平宣言等活动，在学生心中播下和平友善的种子。\n正文：在主题班会上，老师通过绘本《和平是什么》引导孩子们理解和平的含义，讨论”如果你的朋友和别人发生矛盾，你会怎么做”。随后，全校学生动手折出上千只纸鸽，有的写着”愿世界没有战争”，有的画上彩虹。这些和平鸽被拼贴在校园中央的巨型展板上，成为一道亮丽风景。升旗仪式上，全体学生齐声朗诵《和平宣言》，承诺从自身做起，与同学和睦相处。\n结尾：德育主任表示，和平教育是学校德育的重要组成部分，要让和平的理念内化于心、外化于行。',
+                        script:'时长：80秒 风格：温暖感人\n0-15秒：蓝天白云，校园一角，孩子仰头微笑\n15-40秒：主题班会上，学生们举手分享对和平的理解，黑板写着”友善相处”\n40-60秒：折纸鸽镜头，小手折、写祝愿，纸鸽铺满桌面，拼贴”和平墙”\n60-80秒：升旗仪式，全校学生朗诵，和平鸽飞扬，字幕”让和平之花绽放”' }
+                ],
+                10: [                    { id:'s10-1', date:'10月1日', title:'国庆节·爱国主义教育', formats:['科普视频','图文/海报'], brief:'五星红旗的设计者曾联松，大五角星代表中国共产党，四颗小星代表工人阶级、农民阶级、小资产阶级...',
+                        science:'【国旗知识】五星红旗的设计者曾联松，大五角星代表中国共产党，四颗小星代表工人阶级、农民阶级、小资产阶级、民族资产阶级，各有一颗小星尖角正对大星中心，象征全国人民团结在党周围。\n【国歌故事】《义勇军进行曲》由田汉作词、聂耳作曲，诞生于抗战烽火中，1949年被确定为代国歌，2004年正式写入宪法，是中华民族精神的象征。\n【国庆阅兵】阅兵是展示国家国防力量的重要仪式，体现了国家的强大和军队的风貌，激发爱国热情。',
+                        idea:'1. 组织“我与国旗合影”创意摄影活动，鼓励学生发挥想象摆出各种造型与国旗同框，评选最佳照片。\n2. 举办“我为祖国唱首歌”班级红歌合唱比赛，每个班级自选一首爱国歌曲，由音乐老师评分。\n3. 国庆长假前举行升旗仪式，进行国旗下讲话，讲述建国历史，全体学生宣誓。\n4. 布置国庆主题手抄报和征文作业，优秀作品在走廊展示。',
+                        press:'标题：礼赞祖国，童心向党——XX学校开展国庆系列庆祝活动\n导语：国庆前夕，XX学校通过主题升旗仪式、创意合影、红歌合唱比赛等形式，激发全体师生的爱国热情。\n正文：清晨，全校师生齐聚操场，注视着五星红旗冉冉升起。随后的“我与国旗合影”活动中，孩子们摆出各种创意造型，表达对祖国的祝福。下午的红歌合唱比赛，《我和我的祖国》《歌唱祖国》等一首首熟悉的旋律响彻校园。学校还展出了学生绘制的“壮丽山河”主题手抄报，色彩绚丽。\n结尾：一位六年级学生说：“我要好好学习，长大后把祖国建设得更强大。”',
+                        script:'时长：80秒 风格：欢快激昂\n0-20秒：升旗仪式，国旗护卫队正步走，五星红旗升起，全体敬礼\n20-50秒：各班级与国旗创意合影，摆出心形、星星等造型，笑脸绽放\n50-70秒：红歌比赛现场，指挥激情挥动手臂，学生放声歌唱\n70-80秒：全体师生挥舞小国旗，齐喊”祖国万岁”，字幕”礼赞中国，筑梦未来”' },
+                    { id:'s10-2', date:'10月4日', title:'世界动物日·爱护我们的朋友', formats:['科普视频','图文/海报'], brief:'动物保护知识科普，观察日记，关爱流浪动物行动。',
+                        science:'世界动物日源自1931年，旨在唤起人们对濒危动物的关注，提倡善待动物、尊重生命。地球上每天有数十个物种灭绝，速度是自然灭绝率的1000倍。我国的大熊猫、金丝猴、华南虎等均为濒危珍稀动物。作为学生，可以从身边做起：不捕捉、不伤害小动物，不购买野生动物制品，遇到受伤的小鸟可联系救助机构，文明养宠不遗弃。校园里可以为小鸟搭建巢箱、种植蜜源植物吸引蝴蝶蜜蜂，用行动保护生物多样性。',
+                        idea:'1. 科学课上开展”我身边的动物朋友”观察活动，学生在校园或小区记录发现的小动物（昆虫、鸟类等），写成自然观察日记。\n2. 举办”我最喜欢的动物”主题绘画或摄影展，通过作品展现动物之美，唤起保护意识。\n3. 联合动物保护组织举办讲座，介绍我国濒危动物现状及保护措施。\n4. 发起”关爱流浪猫狗”行动：在确保安全的前提下，鼓励学生和家长为社区流浪动物提供食水或联系救助站。',
+                        press:'标题：与动物做朋友，XX学校世界动物日主题活动有声有色\n导语：10月4日世界动物日，XX学校通过自然观察、绘画展览、专家讲座等活动，引导学生了解动物、尊重生命，树立生态保护意识。\n正文：科学课上，同学们带着放大镜和观察记录本，在校园花园里寻找蚂蚁、蜗牛和蝴蝶。五年级的赵同学兴奋地说：”原来我们学校有这么多小生命！”在”我最喜欢的动物”绘画展上，大熊猫、金丝猴、藏羚羊跃然纸上，表达了孩子们对濒危动物的关爱。动物保护专家带来的讲座更是让同学们认识到，每一个物种的灭绝都是地球不可挽回的损失。学校还发起了”为流浪猫搭一个家”公益项目，得到许多家庭的响应。\n结尾：每一个生命都值得尊重，爱护动物就是爱护我们共同的家园。',
+                        script:'时长：75秒 风格：清新自然\n0-15秒：校园花草间，蝴蝶飞舞，松鼠跳跃，孩子们屏息观察\n15-40秒：绘画展现场，各种动物画作色彩斑斓，小作者讲解创作理念\n40-60秒：课堂观察活动，学生用放大镜看蚂蚁，记录观察日记特写\n60-75秒：学生对着镜头说：”动物是我们最好的朋友。”字幕”尊重生命，从身边做起”' },
+                    { id:'s10-3', date:'10月10日', title:'世界精神卫生日·给心灵放个假', formats:['科普视频','讲座/培训'], brief:'心理科普讲座、减压活动、心灵树洞，关爱学生心理健康。',
+                        science:'世界精神卫生日由世界卫生组织于1992年设立。我国青少年抑郁检出率约为24.6%，中学生群体尤需关注。当感到持续情绪低落、对原本喜欢的事物失去兴趣、睡眠食欲明显变化时，这可能是心理需要关怀的信号。青少年可通过运动、倾诉、写日记、正念冥想等方式调节情绪。不要将心理问题视为”矫情”或”脆弱”，就像感冒发烧需要吃药一样，心理不适也需要科学应对。学校心理辅导室和12355青少年心理援助热线是可靠的支持资源，勇敢求助是智慧的表现。',
+                        idea:'1. 举办”心灵树洞”活动：学生在彩色便签纸上写下近期烦恼投入树洞箱，再随机抽取他人的一条烦恼，认真写下温暖的回复，形成同伴互助循环。\n2. 心理老师录制”5分钟正念呼吸”引导音频，在午间统一播放，全校师生一起练习。\n3. 组织”压力大作战”趣味运动会：拔河、枕头大战、撕名牌等释放性游戏，让学生在欢笑中宣泄压力。\n4. 发放《情绪急救手册》折页，内含快速平复焦虑、愤怒等情绪的小工具。',
+                        press:'标题：给心灵放个假——XX学校世界精神卫生日活动走心又实用\n导语：10月10日世界精神卫生日，XX学校开展”给心灵放个假”主题活动，通过心灵树洞、正念呼吸、趣味运动会等形式，帮助学生释放压力、关注心理健康。\n正文：最有创意的是”心灵树洞”，学生写下烦恼投入树洞，再抽取他人烦恼写下匿名回复。有学生写道”月考退步了，好难过”，收到的回复是”一次失利不代表什么，我也考砸过，现在重振旗鼓来得及”。这种互助方式让学生感受到自己并不孤单。同时，全校师生在午间跟随心理老师的音频一起练习正念呼吸，许多同学表示”做完后头脑清爽了”。下午的趣味运动会上，拔河、枕头大战等游戏让操场变成了欢乐的海洋。\n结尾：学校心理老师表示，关注内心世界和关注成绩同样重要，学校将持续守护学生心理健康。',
+                        script:'时长：90秒 风格：舒缓温暖\n0-20秒：校园一角，学生独自沉思，字幕”你最近压力大吗？”\n20-45秒：学生在便签上写字投入树洞，再抽取他人便签认真回信，特写暖心留言\n45-70秒：操场上枕头大战、拔河，学生们开怀大笑，慢镜头\n70-90秒：全校闭眼做正念呼吸，字幕”给自己的心灵，放个假”' },
+                    { id:'s10-4', date:'10月16日', title:'世界粮食日·光盘行动，拒绝浪费', formats:['图文/海报','志愿服务'], brief:'光盘打卡挑战、参观食堂、粮食种植体验，珍惜每粒粮食。',
+                        science:'世界粮食日由联合国粮农组织于1979年设立。全球每年约有三分之一的粮食被损失或浪费，而同时仍有8亿多人面临饥饿。我国每年餐桌浪费粮食约3500万吨，相当于2亿人一年的口粮。勤俭节约是中华民族的传统美德，每一位学生都应该从自身做起：在学校按需取餐，不挑食不剩饭；在家里吃多少做多少，剩菜妥善保存。农民从播种到收获，一粒米要经历整地、育苗、插秧、除草、施肥、收割、脱粒等多道工序，凝聚着无数汗水。节约粮食就是尊重劳动、敬畏自然。',
+                        idea:'1. 发起”光盘打卡”行动：每天午餐后，学生向值日老师展示”光盘”，班级统计光盘率，学期末评选”光盘先锋班级”。\n2. 组织学生参观学校食堂后厨，了解食物从采购、清洗、烹饪到上桌的全过程，体会工作人员的辛苦。\n3. 在劳动课上开展”一粒米的旅程”体验：模拟插秧、收割，或用花盆种植一小株水稻，亲历粮食生长的不易。\n4. 制作”全球饥饿地图”展板，对比展示不同地区粮食状况，激发学生珍惜意识。',
+                        press:'标题：光盘行动，不负”食”光——XX学校世界粮食日践行节约\n导语：10月16日世界粮食日，XX学校发起”光盘打卡”行动，并通过参观食堂、农事体验等活动，培养学生珍惜粮食、勤俭节约的优良品德。\n正文：午餐时间，食堂里学生有序取餐，吃完后主动向值日老师展示”光盘”，并在班级打卡表上记录。据统计，启动首日全校光盘率即达到92%，较之前提升15个百分点。五年级学生还在劳动课中亲手体验了水稻脱粒，不少人边干边感叹”一粒米要付出这么多汗水，以后再也不剩饭了”。学校还布置了”家庭光盘”实践作业，号召学生带动家长一起参与。\n结尾：一粥一饭，当思来处不易。节约粮食，从每一个光盘开始。',
+                        script:'时长：75秒 风格：纪实+感人\n0-15秒：餐厅后厨，厨师挥汗炒菜，热气腾腾；田间农民弯腰插秧\n15-40秒：学生排队取餐，吃饭过程，特写”光盘”与笑容，班级打卡表进度条增长\n40-60秒：劳动课上学生脱粒体验，手捧稻谷惊叹，采访：”我以后一定把饭吃干净。”\n60-75秒：字幕”光盘，是对粮食最大的尊重”' }
+                ],
+                11: [                    { id:'s11-1', date:'11月（消防月）', title:'消防安全·逃生演练', formats:['演练/开放日','科普视频'], brief:'全校疏散演练。',
+                        science:'【火场逃生要点】熟悉逃生路线和安全出口位置；用湿毛巾捂口鼻，弯腰低姿前进（烟雾在上层）；若身上着火，就地打滚或用厚重衣物覆盖；不乘电梯，不盲目跳楼。\n【灭火器使用】口诀“提拔握压”——提起灭火器、拔掉保险销、握住喷管前端、压下压把，站在上风口，对准火焰根部喷射。\n【预防为主】宿舍不私拉电线、不使用大功率电器；实验室遵守操作规程；发现火灾隐患及时报告老师。',
+                        idea:'1. 联合当地消防中队开展真实应急疏散演练，警报响起后全校师生在规定时间内撤离到操场，全程摄像记录。\n2. 演练前一周，通过班会课播放消防安全科普视频，讲解灭火器使用和逃生技巧。\n3. 设置烟雾逃生体验帐篷和灭火器实操区，让学生分批体验“火场”黑暗环境和真实灭火。\n4. 演练结束后进行复盘总结，表彰疏散最快、最有序的班级。',
+                        press:'标题：防患于未“燃”，XX学校开展消防疏散演练提升师生应急能力\n导语：随着急促的消防警报声响起，XX学校2800余名师生仅用3分20秒便有序撤离至安全地带。这是该校在全国消防宣传月期间组织的大型消防演练活动。\n正文：演练假设教学楼二楼发生火情，学校立即启动应急预案，各班教师组织学生弯腰捂鼻，沿预定路线迅速撤离。消防员到场后演示了高空救援和灭火器使用方法，并邀请部分学生和老师亲自操作灭火器。活动最后，学生分批进入消防逃生体验帐篷，模拟黑暗浓烟环境，进一步提升了应急反应能力。\n结尾：学校安全办主任表示，每月都会开展不同主题的安全演练，让应急技能成为师生的本能反应。',
+                        script:'时长：80秒 风格：紧张纪实\n0-10秒：消防警报突然响起，教室监控镜头下学生快速反应，老师下达指令\n10-40秒：疏散过程，教师引导，楼梯间有序撤离，计时器字幕跳动\n40-65秒：操场集结，清点人数，模拟灭火、高空救援实拍，消防员演示\n65-80秒：学生采访：”我知道灭火器怎么用了。””虽然有点怕，但学到了真本事。”字幕”安全重于泰山”' },
+                    { id:'s11-2', date:'11月20日', title:'世界儿童日·倾听童声，守护童年', formats:['图文/海报','志愿服务'], brief:'儿童权利宣传、心愿墙、校长面对面，让儿童的声音被听见。',
+                        science:'世界儿童日由联合国于1954年设立，旨在促进儿童保护、福利和教育。1989年11月20日《儿童权利公约》通过，这是第一部保障儿童权利的国际公约，规定了儿童享有生存权、发展权、受保护权和参与权。在我国，6-15周岁儿童享有接受九年义务教育的权利，任何组织和个人不得招用童工。每个儿童都有权表达自己的意见，成年人应当倾听和尊重。在校园里，学生可以通过少先队、班委会、学生议事会等渠道参与学校管理，说出自己的想法。',
+                        idea:'1. 设立”儿童议事会”或”校长面对面”环节：每班推选一名学生代表，收集同学们的建议和心愿，与校长进行面对面交流。\n2. 布置”童心心愿墙”：全校学生用便利贴写下自己的小小愿望和对学校的建议，贴在公共区域，营造”被听见”的氛围。\n3. 开展”我的权利我知道”主题班会，老师用生动的案例讲解儿童四项基本权利。\n4. 组织志愿者走进幼儿园或低年级，进行大手拉小手帮扶活动，关爱更小的儿童。',
+                        press:'标题：倾听每一个声音——XX学校世界儿童日举办”校长面对面”\n导语：11月20日世界儿童日，XX学校举办”倾听童声，守护童年”主题活动，通过儿童议事会、心愿墙、主题班会，让学生真正成为校园的小主人。\n正文：在”校长面对面”环节，来自各年级的20名学生代表将提前收集的班级心声一一提出，从”希望增加课间活动时间”到”建议图书馆多进科幻书”，校长认真记录并逐一回应，承诺将对合理建议进行落实。教学楼大厅的”童心心愿墙”上贴满了五颜六色的便利贴，”希望考试少一点””想和校长一起吃饭”等纯真心愿引来师生驻足。各班还召开了主题班会，让学生了解自己拥有的权利，也懂得尊重他人的权利。\n结尾：蹲下身子，才能看到孩子眼里的世界。倾听，是送给孩子最好的礼物。',
+                        script:'时长：80秒 风格：纯真温暖\n0-15秒：清晨校园，孩子背书包走进校门，天真的笑脸特写\n15-40秒：”校长面对面”现场，学生代表认真发言，校长微笑记录\n40-60秒：心愿墙上五彩便利贴随风飘动，同学围观，读出有趣心愿\n60-80秒：大孩子和幼儿园小朋友牵手做游戏，字幕”每一个童年，都值得被守护”' }
+                ],
+                12: [                    { id:'s12-1', date:'12月4日', title:'宪法日·法治教育', formats:['科普视频','图文/海报'], brief:'宪法是国家的根本法，具有最高法律效力。',
+                        science:'【宪法地位】宪法是国家的根本法，具有最高法律效力。一切法律、法规都不得与宪法相抵触。12月4日是国家宪法日。\n【公民基本权利】包括平等权、人身自由权、受教育权、言论自由等。了解权利的同时也要履行遵守法律、尊重他人权利的义务。\n【校园欺凌】欺凌包括肢体冲突、语言辱骂、社交孤立、网络暴力等。遭遇欺凌时，应保持镇定，明确告诉对方停止，并立即向老师、家长报告，不要独自承受。旁观者也应勇敢站出来或报告老师。',
+                        idea:'1. 开展“宪法晨读”活动，全体班级在早自习时间同步朗读宪法序言及部分条款，营造尊宪氛围。\n2. 邀请法治副校长（辖区民警或检察官）到校做法治讲座，结合真实案例讲解校园欺凌的危害和法律后果。\n3. 制作宪法知识宣传展板，以漫画形式解读公民权利和义务，放置在走廊供学生课间学习。\n4. 举办“我是宪法小卫士”手抄报和演讲比赛，增强学生参与感。',
+                        press:'标题：弘扬宪法精神，共建法治校园——XX学校开展宪法日系列教育活动\n导语：在第十个国家宪法日到来之际，XX学校举行宪法晨读、法治讲座、主题班会等活动，让宪法信仰植根于学生心田。\n正文：早晨8点，全校师生在教室同步朗读宪法序言及部分条款，朗朗书声传遍校园。随后，辖区派出所民警作为法治副校长，以“拒绝校园欺凌”为主题上了一堂生动的法治课，通过真实案例剖析了欺凌行为的严重后果。课间，学生们自发在“宪法伴我成长”横幅上签名承诺。学校还举办了宪法知识手抄报展，优秀作品将在学校公众号展播。\n结尾：学校负责人表示，法治教育要从娃娃抓起，培养知法、守法、用法的小公民。',
+                        script:'时长：70秒 风格：严肃活泼\n0-15秒：清晨教室，学生起立，手持宪法读本，声音洪亮朗读\n15-40秒：切换各班晨读画面，穿插宪法条文字幕特写\n40-60秒：民警在讲台上授课，学生积极提问互动，情景剧模拟拒绝欺凌\n60-70秒：学生在横幅上签名，全体合影，字幕”宪法在我心中”' },
+                    { id:'s12-2', date:'12月3日', title:'国际残疾人日·让爱无碍，共享阳光', formats:['志愿服务','图文/海报'], brief:'关爱残疾人体验活动，黑暗体验、轮椅体验，培养同理心。',
+                        science:'国际残疾人日由联合国于1992年设立，旨在促进对残疾人权利的理解和尊重。全球有超过10亿人（约占总人口15%）患有某种形式的残疾。我国有约8500万残疾人，他们在教育、就业、出行等方面仍面临诸多障碍。残疾不仅仅是身体上的局限，社会环境的不友好同样是障碍。无障碍设施如盲道、坡道、电梯语音提示等，是为了让每个人都能平等地参与社会生活。学生们可以通过换位体验理解残疾人的不易，同时也要做到：不占用盲道、主动为残疾人提供力所能及的帮助、用平等的眼光看待他们。',
+                        idea:'1. 开展”换位体验”活动：设置”黑暗体验区”（蒙眼走盲道）、”单手穿衣挑战”、”轮椅体验”（使用轮椅通过坡道）等，让学生切身感受残疾人的日常困难。\n2. 与特教学校或社区残障人士联动，开展融合体育游戏或文艺交流，在互动中建立理解和友谊。\n3. 召开”理解与尊重”主题班会，分享体验感受，讨论如何在校园和生活中为残疾人提供便利。\n4. 发起”我为无障碍校园献一策”金点子征集，鼓励学生观察校园环境并提出改进建议。',
+                        press:'标题：换位体验，让爱无碍——XX学校国际残疾人日活动触动心灵\n导语：12月3日国际残疾人日，XX学校组织了一场特殊的”换位体验”活动，通过黑暗体验、轮椅挑战等，让学生们切身体会残疾人生活的不易，培养同理心和助残意识。\n正文：在黑暗体验区，学生蒙上眼睛拄着盲杖尝试走完一段设有障碍的路线，不少人在原地打转，摘下眼罩后感慨”看不见太可怕了”。轮椅体验区，几名男生尝试坐轮椅绕过路障，发现平时轻易跨过的台阶成了巨大阻碍。体验后，各班召开班会，同学们踊跃分享感受，三年级的小王说：”以后我再也不在盲道上停自行车了。”学校还收到了50多条无障碍校园改进建议。\n结尾：真正的障碍不是身体的残缺，而是缺乏理解和包容。让每一个生命都被温柔以待。',
+                        script:'时长：85秒 风格：感人深省\n0-15秒：学生蒙上眼睛，小心翼翼迈步，前方是模拟盲道\n15-40秒：黑暗体验、轮椅挑战、单手穿衣，学生努力克服困难，表情专注\n40-65秒：班会分享，学生真诚发言：”我们应该多帮助他们。”与特教学生一起做游戏的融合画面\n65-85秒：阳光洒满校园，所有学生手牵手，字幕”让爱无碍，共享阳光”' }
+                ]
+            }
+        },
+        police: {
+            name: '公安/交警', icon: 'fa-shield-halved',
+            months: {
+                1: [                    { id:'p1-1', date:'1月10日', title:'警察节·忠诚守护', formats:['温情短片','图文/海报'], brief:'记录一线民警故事。',
+                        science:'（本片旨在展现警察职业精神，附带安全防范知识）\n【110报警常识】报警时保持冷静，说清时间、地点、事情经过、嫌疑人特征等。紧急情况可直接拨打110，非紧急警务可拨打派出所电话。110是公共资源，请勿骚扰占用。\n【冬季防盗】睡前检查门窗是否锁好，低楼层可加装防盗网，家中不存放大量现金及贵重物品。',
+                        idea:'1. 拍摄短片《全家福里的缺席者》，选取双警家庭、警医家庭等，记录他们因值班错过团聚的瞬间，展现奉献精神。\n2. 推出“警察故事”系列海报，每张附带一个真实警情小故事（如帮助走失儿童、破获盗窃案），展示工作日常。\n3. 线上发起#谢谢你110#话题，鼓励市民留言分享与警察的温暖故事，精选送出警熊公仔。\n4. 警察节当天开放部分警营，邀请市民参观警用装备，体验仿真射击，拉近警民距离。',
+                        press:'标题：致敬平安守护者——XX公安局举办警察节系列庆祝活动\n导语：2026年1月10日是第五个中国人民警察节，XX公安局开展“忠诚守护”主题宣传活动，通过温情短片、警营开放日等形式，展现新时代公安形象。\n正文：节日当天，公安局新媒体账号推出纪实短片《全家福里的缺席者》，记录了刑警老张二十年来第一个在家过的警察节，也记录了他的妻子（同为警察）仍在岗执勤的画面，让人动容。同时，市区各派出所同步开放，市民近距离参观了警用无人机、防暴盾牌等装备，并在民警指导下试穿了防刺服。线上话题#谢谢你110#收到上千条市民留言，一位网友写道：“看到你们巡逻的背影，就觉得安心。”\n结尾：公安局宣传科负责人表示，警察节的设立让民警更有荣誉感，也让警民关系更加融洽。',
+                        script:'时长：100秒 风格：温情纪实\n0-20秒：除夕夜，妻子在家准备年夜饭，丈夫接到紧急任务匆匆出门，女儿在窗边张望\n20-55秒：交叉剪辑丈夫出警现场、妻子独自与孩子吃年夜饭，电话视频短暂问候\n55-80秒：镜头展示丈夫（警察）在值班室看着全家福照片微笑，字幕“这张全家福，他又缺席了”\n80-100秒：民警接受采访：“虽然不能回家，但守护万家灯火，就是我的团圆。”' }
+                ],
+                2: [                    { id:'p2-1', date:'2月（春运）', title:'春运·温暖回家路', formats:['温情短片','直播'], brief:'交警坚守岗位。',
+                        science:'【交通安全】春运期间车流量大，请提前规划路线，错峰出行。切忌疲劳驾驶，连续开车4小时必须休息20分钟以上。遇雨雪冰冻天气，减速慢行，保持安全车距。\n【防盗防骗】车站、服务区等人流密集处，贵重物品随身携带，警惕“丢包诈骗”“低价车票”等骗局。\n【高速行车】发生事故或故障，牢记“车靠边、人撤离、即报警”，在车后方150米外设置警告标志。',
+                        idea:'1. 交警直播春运路况，并穿插暖心服务画面：帮助受困车辆推车、为长途司机送姜茶。\n2. 短片《荧光绿的温度》拍摄风雪中执勤交警，特写冻红的脸颊和结冰的帽檐。\n3. 设计“春运安全提示”动图表情包，如“勿疲劳驾驶”“安全带=生命带”，在微信群和朋友圈传播。\n4. 联合交通广播实时播报拥堵路段及绕行建议，设立便民服务点提供热水和急救药品。',
+                        press:'标题：荧光绿守护回家路——XX交警春运期间坚守一线保畅通\n导语：2026年春运期间，XX交警支队全员上岗，在全市主要高速出入口及国省道设立24小时执勤点，确保群众出行安全顺畅。\n正文：短片《荧光绿的温度》在短视频平台获赞超20万，画面记录了民警在零下10度的严寒中帮助受困车辆推车、为长途司机送姜茶的真实场景。同时，交警指挥中心开启不间断路况直播，实时播报积雪路段和拥堵点，引导车辆分流。据统计，春运期间交警累计帮助群众脱困267次，查处占用应急车道等违法行为近千起。\n结尾：返程高峰来临，交警提醒广大驾驶员切勿疲劳驾驶，平安才是回家最近的路。',
+                        script:'时长：70秒 风格：纪实+采访\n0-15秒：航拍高速车流，交警在风雪中指挥交通，呼吸白气\n15-40秒：近景推车、递热水，司机摇下车窗道谢，画外音采访：“我家也有等我的孩子，所以希望每个人都平安到家。”\n40-55秒：直播画面截图，指挥中心大屏数据跳动\n55-70秒：字幕“荧光绿，永远在您回家的路上”' }
+                ],
+                3: [                    { id:'p3-1', date:'3月（最后一周周一）', title:'全国中小学生安全教育日·平安校园行', formats:['科普视频','图文/海报'], brief:'告诉孩子：陌生人给零食或求帮助（如“我找不到路，你能带我去吗？”），要果断拒绝并远离；熟记...',
+                        science:'【防拐骗】告诉孩子：陌生人给零食或求帮助（如“我找不到路，你能带我去吗？”），要果断拒绝并远离；熟记父母电话和110；遇到强行拉扯，大声呼救“他不是我爸爸/妈妈”。\n【交通安全】过马路时“一停二看三通过”，乘坐电动车、摩托车必须佩戴安全头盔。未满12岁不得骑自行车上路。\n【校园欺凌】区分玩笑与欺凌：被反复、恶意地推搡、嘲笑、排挤就是欺凌。遇到此类情况要马上告诉老师或家长，不要以暴制暴。',
+                        idea:'1. 民警走进校园，扮演“坏人”模拟诱拐场景，让学生亲身体验，之后进行分析教育，印象更深刻。\n2. 播放趣味卡通交通安全宣传片，发放交通安全跳棋等文创小礼品，寓教于乐。\n3. 开设“警察叔叔信箱”，让学生匿名反映身边的安全隐患或困扰，由民警和学校共同回复。\n4. 评选“安全小卫士”，对积极参加互动、掌握安全知识的学生给予表扬。',
+                        press:'标题：安全“童”行，守护成长——XX公安进校园开展安全教育日活动\n导语：3月最后一周是全国中小学生安全教育日，XX公安局民警走进XX学校，通过情景模拟、知识问答等方式，为孩子们上了一堂生动的安全教育课。\n正文：在防拐骗演练中，一名便衣民警用零食和玩具试图“诱拐”学生，大部分孩子都能警惕拒绝。随后交警叔叔演示了安全过马路规范，并教孩子们认识交通标志。活动现场发放了200余份安全知识漫画册，孩子们爱不释手。学校还设置了“警察叔叔信箱”，鼓励学生说出自己的安全小秘密。\n结尾：警方提醒，安全教育需家校警三方联动，共同守护孩子平安。',
+                        script:'时长：80秒 风格：情景模拟+教学\n0-15秒：民警与校方沟通活动方案，准备道具\n15-45秒：防拐骗模拟场景，学生反应各异，有的被“骗”走，有的果断拒绝，民警随后纠正讲解\n45-65秒：交警带领学生过模拟斑马线，教授手势，赠送安全小黄帽\n65-80秒：学生获得“安全小卫士”奖状，与民警击掌合影' }
+                ],
+                4: [                    { id:'p4-1', date:'3月（最后一周周一）', title:'全民国家安全教育日·反恐反邪', formats:['科普视频','图文/海报'], brief:'根据《国家安全法》，国家安全包括政治、国土、军事、经济、文化、社会、科技、网络、生态、资源...',
+                        science:'【国家安全】根据《国家安全法》，国家安全包括政治、国土、军事、经济、文化、社会、科技、网络、生态、资源、核、海外利益、生物、太空、极地、深海等16个领域。公民有维护国家安全的义务，发现可疑线索应拨打12339举报。\n【反恐常识】在公共场所发现无主包裹或可疑爆炸物时，应立即远离，不触碰、不围观，迅速报警。遇到刀斧砍杀等暴恐事件，遵循“跑、躲、报”三字诀。\n【反邪教】邪教组织通常具有教主崇拜、精神控制、秘密结社、危害社会等特征。做到不听、不信、不传，发现邪教宣传品及时上交或销毁。',
+                        idea:'1. 制作“国家安全知多少”H5有奖答题，题目涵盖政治安全、反间谍、网络安全等，满分者可抽奖获纪念品。\n2. 在商圈广场设置宣传展板，特警装备展示，民警现场讲解并发放宣传册。\n3. 微信公众号推送反恐演练纪实短片，展示特警快速处置“暴恐事件”的过程。\n4. 联合社区开展反邪教讲座，通过真实案例揭露邪教骗局。',
+                        press:'标题：维护国家安全，你我都是主角——XX公安开展全民国家安全教育日活动\n导语：4月15日，XX公安局在市中心广场举办国家安全教育主题展览，向市民普及《国家安全法》《反恐怖主义法》等法律法规。\n正文：活动现场，民警详细讲解了危害国家安全的行为及举报方式。一块块展板展示了近年来破获的间谍案和暴恐案，令人警醒。特警队员还展示了排爆机器人、无人机等高科技装备。线上推出的“国家安全知多少”有奖答题吸引了近万人参与，有效扩大了宣传覆盖面。\n结尾：国家安全无小事，公安机关号召广大市民提高警惕，共同筑牢安全防线。',
+                        script:'时长：65秒 风格：严肃警示\n0-15秒：国徽庄严，国旗飘扬，字幕“国家安全，人人有责”\n15-40秒：动画展示政治、经济、网络等安全领域，穿插民警讲解画面\n40-55秒：特警快速反应演练，制服“暴徒”，无人机侦查\n55-65秒：市民扫码答题，民警发宣传单，字幕“维护国家安全，从我做起”' }
+                ],
+                5: [                    { id:'p5-1', date:'5月（反诈月）', title:'反诈·天下无骗', formats:['科普视频','直播'], brief:'拆解刷单、冒充公检法。',
+                        science:'【刷单诈骗】以“高薪兼职”为诱饵，前几单小额返现获取信任，后要求连单大额转账，随后以各种理由拒绝返还本金和佣金并失联。牢记：所有刷单都是诈骗。\n【冒充公检法】骗子冒充警察、检察官，声称你涉嫌洗钱等犯罪，要求将资金转入“安全账户”配合调查。公检法不会电话办案，更不存在安全账户。\n【投资理财诈骗】网络投资理财“大师”带你发财？前期小额收益，投入大额后平台无法提现。理财请认准正规金融机构。',
+                        idea:'1. 拍摄搞笑反转短剧《骗子说真话》：骗子在催眠状态下道出所有诈骗话术和套路，剧情反转，传播力强。\n2. 民警直播连麦，现场揭穿典型诈骗话术，演示如何识别钓鱼网站。\n3. 制作“反诈成语新解”系列海报，如“刷单是‘钱途无量’的陷阱”“网上美女可能是‘抠脚大汉’”，幽默好记。\n4. 联合社区网格员、志愿者开展扫楼式入户宣传，帮群众下载国家反诈中心APP，开启来电预警。',
+                        press:'标题：天下无骗，你我共防——XX公安反诈宣传月系列活动亮点纷呈\n导语：5月是反诈宣传月，XX公安局创新形式，推出系列反诈短剧、线上直播、入户宣传，努力营造“全民反诈”浓厚氛围。\n正文：其中一则短剧《骗子说真话》因新颖设定走红网络：剧中骗子被催眠后吐露了所有诈骗话术，网友直呼“比宣传单管用”。同时，刑侦支队民警每周五晚8点准时直播，现场演示“冒充公检法”全流程并拆解，平均在线观看人数超5万。社区民警还联合网格员上门帮助老年人安装反诈APP。宣传月期间，全市电诈发案率同比下降15%。\n结尾：警方提醒，96110来电一定要接，那是反诈预警劝阻专线。',
+                        script:'时长：80秒 风格：搞笑短剧\n0-15秒：骗子A教新入伙骗子B话术：“只要垫付99元，佣金30元马上到账。”\n15-40秒：受骗者竟是便衣警察，将计就计，骗子头目被按在地上，台词：“这就是传说中的送上门的业绩？”\n40-60秒：民警出镜科普：“剧本可以编写，钱款无法追回，牢记不听不信不转账。”\n60-80秒：演示下载国家反诈中心APP并开启预警，字幕“让骗子，无计可施”' }
+                ],
+                6: [                    { id:'p6-1', date:'6月26日', title:'国际禁毒日·青春不毒行', formats:['科普视频','温情短片'], brief:'新型毒品伪装，缉毒警察背影。',
+                        science:'【新型毒品】注意伪装成“奶茶”“邮票”“跳跳糖”“巧克力”的毒品，成瘾性强、危害极大。陌生人给的饮料和零食，尤其是离开视线后的饮品，千万不要碰。\n【法律后果】吸毒可被行政拘留、强制隔离戒毒；贩卖毒品50克以上海洛因或冰毒，最高可判处死刑；容留他人吸毒也构成犯罪。\n【拒绝技巧】学会说“不，我不碰这个”“我爸妈在等我回家”“我对这个过敏”。遇到诱惑，找借口离开，并及时告知可信赖的成年人。',
+                        idea:'1. 拍摄缉毒警察背影纪录片，因身份保密，讲述卧底抓捕经历时面部模糊处理，声音变声，突出无名英雄形象。\n2. 联合学校开展“青春不毒行”宣誓及签名活动，学生集体宣誓。\n3. 制作新型毒品辨识海报，展示真实吸毒前后对比照片，视觉冲击力强。\n4. 邀请戒毒成功学员（打码处理）现身说法直播，讲述毒品如何毁掉人生及戒毒之难。',
+                        press:'标题：珍爱生命，青春不“毒”行——XX公安国际禁毒日宣传教育进校园\n导语：6月26日国际禁毒日，XX公安局禁毒支队走进XX学校，开展“青春不毒行”主题宣传教育活动，通过缉毒警察故事、仿真毒品展示，让学生们深刻认识毒品危害。\n正文：活动中，一位匿名缉毒警察的背影出现在大屏幕上，他用变声讲述了自己卧底抓捕的经历，不少学生湿润了眼眶。现场还展示了20余种仿真毒品模型，让学生近距离辨识，并传授拒绝诱惑的实用技巧。全体师生在“珍爱生命，拒绝毒品”横幅上庄严签名。\n结尾：禁毒支队长表示，青少年好奇心强，容易被伪装毒品迷惑，需要社会、学校、家庭共同构筑防毒堤坝。',
+                        script:'时长：90秒 风格：凝重纪实\n0-15秒：黑暗房间，缉毒警察背对镜头开始讲述，马赛克覆盖，声音处理，旁白：“我们之所以看不见黑暗，是因为有人把它挡在身后。”\n15-45秒：穿插抓捕画面（模拟）、吸毒者溃烂皮肤照片与病历，黑白与彩色对比\n45-70秒：校园宣誓现场，学生举起右拳，声音洪亮，神情庄严\n70-90秒：背影警察最后说：“希望你们永远不要知道我的名字。”字幕“向无名英雄致敬”' }
+                ],
+                7: [                    { id:'p7-1', date:'7月（夏季）', title:'夏季治安打击整治·守护平安', formats:['科普视频','图文/海报'], brief:'家长要加强对孩子的监管，不到无安全保障的水域游泳。',
+                        science:'【防溺水】家长要加强对孩子的监管，不到无安全保障的水域游泳。发现有人溺水，应大声呼救并寻找救生工具，不盲目下水施救。\n【防性侵】家长应教会孩子保护背心和短裤覆盖的隐私部位，任何人都无权触碰。遇到侵害要大声拒绝，并立即告诉家长或报警。\n【防盗窃】夏季开窗通风，离家或睡觉前务必锁好门窗。车辆停放时不要将皮包等贵重物品留在车内可见位置，尽量停进有监控的停车场。',
+                        idea:'1. 开展夏季夜巡启动仪式，全警出动，邀请媒体跟拍，展示打击犯罪的决心。\n2. 制作“夏季安全防范要点”长图，在小区业主群广泛转发，内容涵盖防盗、防溺水、防性侵。\n3. 民警走进夜市、烧烤摊，使用便携喇叭提醒“饮酒适量，文明就餐，遇事拨打110”，并发放警民联系卡。\n4. 在重点水域设置警示牌，使用无人机对野泳人员进行空中喊话劝离。',
+                        press:'标题：夏季治安攻势凌厉，XX公安“百日行动”护民安宁\n导语：针对夏季治安特点，XX公安局启动“守护平安·百日行动”，加强夜间巡逻防控，严打突出犯罪，全力维护社会稳定。\n正文：行动以来，全局每日投入巡防警力500人次，重点加强对夜市、商圈、水域周边的巡逻。同时，各派出所社区民警深入社区开展防溺水、防盗宣传，发放宣传扇2万把，无人机在空中循环喊话。6月份刑事案件发案率同比下降12%，治安案件下降8%。不少市民表示，晚上出门吃夜宵总能看到警灯闪烁，特别有安全感。\n结尾：公安局长表示，将始终保持高压态势，让群众感受到安全就在身边。',
+                        script:'时长：70秒 风格：纪实快剪\n0-15秒：晚霞下，警车列队出发，警灯闪烁，步伐整齐\n15-40秒：夜市巡逻，检查消防；水域边无人机喊话，民警劝离游泳者\n40-60秒：民警给乘凉老人发宣传扇，讲解防骗知识，老人竖起大拇指\n60-70秒：深夜，警车仍在街头穿梭，字幕“警灯闪烁，平安夏夜”' }
+                ],
+                8: [                    { id:'p8-1', date:'8月（开学前）', title:'开学季前·校园安全大检查', formats:['科普视频','图文/海报'], brief:'一键报警装置必须保持畅通，每月至少测试一次；保安员需持证上岗，熟练使用防暴盾牌、钢叉等器械...',
+                        science:'【校园安防】一键报警装置必须保持畅通，每月至少测试一次；保安员需持证上岗，熟练使用防暴盾牌、钢叉等器械。\n【校车安全】校车轮胎花纹深度、安全带、灭火器、安全锤必须达标，驾驶员应通过背景审查，无酒驾、吸毒等不良记录。\n【周边环境】校园周边200米内不得有网吧、游戏厅等营业场所，流动摊贩应规范管理。',
+                        idea:'1. 治安支队联合教育局对全市中小学幼儿园开展地毯式安全隐患排查，检查门禁、监控、消防等设施。\n2. 发布“校园安全红黑榜”，表扬管理规范的学校，通报问题严重的学校并限期整改。\n3. 对学校保安员进行防暴恐应急处突培训，模拟刀斧砍杀场景进行对抗演练。\n4. 制作校园安全宣传海报并张贴在各校门口，公布民警护学岗信息。',
+                        press:'标题：护航开学季，XX公安提前“体检”校园安全\n导语：秋季开学在即，XX公安局治安支队联合教育部门对全市中小学、幼儿园进行安全大检查，消除隐患，筑牢校园安全墙。\n正文：检查重点包括一键报警系统是否畅通、防冲撞设施是否到位、保安员是否持证上岗等。共发现安全隐患35处，如个别学校监控存储时间不足、防暴器械老化等，均已当场或限期整改。此外，警方还对校车进行了逐一“体检”，确保车况良好，对全体校车司机进行了背景审查。\n结尾：警方表示，开学后将继续落实“护学岗”制度，在上放学高峰期安排警力执勤，保障师生安全。',
+                        script:'时长：55秒 风格：严肃严谨\n0-15秒：民警走进学校，测试一键报警，与安保室对话\n15-35秒：检查防暴盾牌、钢叉、监控录像，指出隐患\n35-45秒：校车检查，民警趴在车底查看底盘、轮胎，核对司机证件\n45-55秒：民警与校长签字确认，校门口挂上“警校共建平安校园”牌匾，字幕“平安开学，我们在行动”' }
+                ],
+                9: [                    { id:'p9-1', date:'9月', title:'开学第一课·交通安全进校园', formats:['直播'], brief:'有信号灯的走斑马线，看红绿灯；没有信号灯的要“一停二看三通过”，先看左后看右，确认安全再通...',
+                        science:'【过马路】有信号灯的走斑马线，看红绿灯；没有信号灯的要“一停二看三通过”，先看左后看右，确认安全再通过。不在马路上追逐打闹。\n【乘车安全】12岁以下儿童应坐后排，4岁以下使用安全座椅或增高垫。下车时从右侧开门，注意观察后方来车。\n【骑行年龄】12周岁方可骑自行车上路，16周岁可骑电动自行车，均需佩戴安全头盔。不逆行、不并排骑行、不脱把。',
+                        idea:'1. 交警走进新生开学典礼，现场演示交通指挥手势，邀请学生上台模仿。\n2. 直播“开学第一课”，通过互动问答普及交通安全知识，答对者赠送儿童安全头盔。\n3. 在学校门口设立“交通安全模拟区”，画有微型道路，学生可驾驶玩具车体验信号灯和标志。\n4. 发放《致家长的一封信》，强调接送孩子时即停即走，骑电动车大人小孩都必须戴头盔。',
+                        press:'标题：交通知识进校园，守护平安上学路——XX交警开讲“开学第一课”\n导语：9月1日，XX交警大队宣传民警走进辖区小学，通过现场教学、互动游戏等形式，为孩子们上了交通安全第一课。\n正文：活动中，交警用卡通图板讲解红绿灯和斑马线规则，并带领孩子们学习停止、直行等手势。在有奖问答环节，学生们踊跃抢答，多名小朋友获得了安全头盔。同时，护学岗民警在学校周边疏导交通，确保报到日道路畅通。民警还向家长发放了一封信，强调佩戴头盔的重要性。\n结尾：交警呼吁家长以身作则，遵守交规，为孩子树立榜样，共同铺就平安上学路。',
+                        script:'时长：75秒 风格：活泼教学\n0-15秒：学校门口，交警与孩子击掌问好，护学岗执勤\n15-45秒：交警演示手势，孩子们跟着比划，有人动作夸张引发笑声\n45-65秒：互动问答，孩子答对后戴上新头盔，敬礼感谢\n65-75秒：放学时交警护送孩子过马路，字幕“大手拉小手，安全一起走”' }
+                ],
+                10: [                    { id:'p10-1', date:'10月1-7日', title:'国庆安保·坚守岗位护平安', formats:['科普视频','图文/海报'], brief:'自驾长途前检查车辆油水电及轮胎，合理规划路线，避开高峰。',
+                        science:'【出行安全】自驾长途前检查车辆油水电及轮胎，合理规划路线，避开高峰。在景区游玩时注意保管好随身财物，照看好老人和小孩，避免走失。\n【防踩踏】在人多拥挤的场所保持距离，顺着人流方向走，不要逆行。若陷入拥挤人群，双手握拳架在胸前，形成呼吸空间。万一摔倒，应侧身蜷曲，护住头颈胸。\n【求助方式】遇紧急情况拨打110，或向就近执勤民警、景区工作人员求助。教会儿童记住父母手机号。',
+                        idea:'1. 拍摄“国庆我在岗”系列微纪录片，记录110指挥中心、街面巡逻、景区执勤等各警种假期工作实况。\n2. 发布“最美警色”海报，展示民警在国旗下、人群中坚守的瞬间，配文“我以警心致初心”。\n3. 联合交通广播实时播报高速、景区路况，提供分流建议，并连线执勤民警介绍现场情况。\n4. 在热门商圈和景区设立“移动警务站”，提供咨询、失物招领、紧急医疗等便民服务。',
+                        press:'标题：用“警察蓝”守护“中国红”——XX公安全力护航国庆假期平安\n导语：国庆长假，XX公安局启动高等级勤务，日均投入警力2500人次，加强社会面巡逻管控，确保全市社会治安秩序良好。\n正文：在各大商圈、景区，随处可见全副武装的特警和执勤民警。交警部门全员上路，疏导拥堵，处理事故。据统计，假期全市总警情同比下降8%，未发生重大刑事治安案件。同时，民警还帮助找回走失儿童12名，救助突发疾病游客5人。一部手机失主拿到手机后，给民警送来了感谢信。\n结尾：一位外地游客说：“看到街上到处是警灯闪烁，心里特别踏实。”这是对人民警察最好的褒奖。',
+                        script:'时长：80秒 风格：大气激昂\n0-15秒：城市航拍，国旗飘扬，警车编队巡逻，音乐昂扬\n15-45秒：特警站岗、交警指挥、派出所窗口服务、景区巡逻，快切各种执勤场景\n45-60秒：民警帮助找回走失儿童，孩子扑进母亲怀抱，母亲向民警鞠躬\n60-80秒：夜色中警灯闪烁，民警在岗位吃盒饭，字幕“我在，平安在”' }
+                ],
+                11: [                    { id:'p11-1', date:'11月（消防宣传月）', title:'消防宣传月·消除火灾隐患', formats:['科普视频','图文/海报'], brief:'小商店、小餐饮等“九小场所”严禁违规住人，疏散通道必须畅通，灭火器要放在易取位置，员工会使...',
+                        science:'【九小场所检查】小商店、小餐饮等“九小场所”严禁违规住人，疏散通道必须畅通，灭火器要放在易取位置，员工会使用。电线要穿管保护，严禁撕拉乱接。\n【电动车火灾】电动车停楼道充电起火仅需90秒即可产生大量毒烟，堵塞逃生通道。严禁进楼入户、“飞线”充电，应在集中充电桩充电。\n【初期火灾扑救】遇到火灾，第一时间拨打119，讲清地址、起火物、有无人员被困。小火可用灭火器扑灭，但要确保自身安全，火势蔓延无法控制时立即撤离。',
+                        idea:'1. 派出所民警联合消防大队对辖区沿街商铺进行拉网式消防检查，现场整改隐患。\n2. 制作“以案说防”警示海报，采用真实火灾现场图片（处理后），张贴在小区单元门和电梯内。\n3. 组织物业、商户、居民开展油盆灭火演练，消防员手把手教大家正确使用灭火器。\n4. 利用警车车载大喇叭，在社区巡回播放冬季防火提示，提醒注意用电、用气安全。',
+                        press:'标题：防风险、除隐患——XX公安开展“消防宣传月”专项整治\n导语：11月是消防宣传月，XX公安局各派出所结合辖区实际，全面排查火灾隐患，开展消防演练，提升群众消防安全意识。\n正文：社区民警重点检查了沿街商铺、出租屋的用火用电用气情况，现场整改私拉乱接电线、违规住人等隐患30余处，并对5家隐患严重场所进行了临时查封。消防大队与派出所联合在多个小区举办了灭火实操培训，居民亲身体验油盆灭火，学习了逃生绳结打法。活动中发放消防宣传资料2000余份。\n结尾：警方提醒，冬季是火灾高发期，务必做到“三清三关”（清楼道、清阳台、清厨房，关火源、关电源、关气源）。',
+                        script:'时长：65秒 风格：纪实检查\n0-15秒：民警与消防员走进商铺，检查灭火器压力、电线情况\n15-35秒：指出隐患：电瓶车室内充电、楼梯间堆满杂物，当场责令整改，民警讲解危害\n35-55秒：演练现场，民警拔销、压把，指导群众成功灭火，掌声响起\n55-65秒：字幕“消除火灾隐患，共建平安家园”，消防安全提示热线' }
+                ],
+                12: [                    { id:'p12-1', date:'12月2日', title:'交通安全日·文明出行', formats:['科普视频','直播'], brief:'一盔一带，拒绝酒驾。',
+                        science:'【一盔一带】正确佩戴安全头盔可使摩托车、电动自行车驾乘人员事故死亡率降低40%以上；安全带可使汽车前排驾乘人员死亡率降低50%以上。购买头盔要认准3C认证。\n【酒驾标准】血液酒精含量≥20mg/100ml为酒驾，≥80mg/100ml为醉驾，醉驾一律入刑，吊销驾驶证，五年内不得重新取得。酒驾的成本包括法律成本、经济成本、家庭成本。\n【分心驾驶】开车时接打手机、回微信，低头3秒等于盲开50米，极易酿成事故。儿童乘车应使用安全座椅，不得坐副驾驶。',
+                        idea:'1. 拍摄西瓜头盔实验：两个西瓜从同一高度坠落，不戴头盔的摔得粉碎，戴头盔的完好，直观展示头盔的保护作用。\n2. 交警直播查酒驾，通过呼气式酒精测试仪演示，并现场解读酒驾的法律后果，网友可实时互动提问。\n3. 设计“安全距离”海报，用视觉图表展示不同速度下刹车距离与反应距离的关系，强调保持车距。\n4. 联合驾校、企业开展VR酒驾体验活动，让市民戴上VR眼镜模拟酒后驾驶，感受危险。',
+                        press:'标题：守法规知礼让，安全文明出行——122全国交通安全日XX交警在行动\n导语：12月2日，XX交警支队围绕“守法规知礼让”主题，在全市设立5个宣传点，通过趣味实验、VR体验、直播互动等方式，全面提升市民交通安全意识。\n正文：最吸引眼球的当属“西瓜头盔实验”，交警用两个西瓜模拟有头盔和无头盔时撞击地面的后果，令围观群众惊呼。同时，查酒驾直播在线观看达10万人次，主持交警现场解读醉驾代价。多个驾校学员体验了VR酒驾，纷纷表示“太可怕了，绝对不敢酒驾”。民警还向环卫工人、外卖骑手赠送了反光臂带和3C头盔。\n结尾：交警提醒，冬季雨雪天气增多，请广大驾驶员减速慢行，保持安全车距。',
+                        script:'时长：75秒 风格：实验+现场\n0-15秒：特写头盔，快节奏音乐，文字：“一盔一带，到底有多重要？”\n15-35秒：西瓜实验，无头盔西瓜落地粉碎，戴头盔西瓜完好，交警拿起来展示讲解\n35-55秒：查酒驾直播画面，司机吹气，数值显示，酒驾司机懊悔低头\n55-75秒：VR体验者发出惊叫，摘下眼镜直说“太晕了”，字幕“安全带=生命带，喝酒不开车”' }
+                ]
+            }
+        },
+        fire: {
+            name: '消防/应急', icon: 'fa-fire-extinguisher',
+            months: {
+                1: [                    { id:'f1-1', date:'1月（春节）', title:'春节防火·平安过年', formats:['科普视频','图文/海报'], brief:'三清三关，烟花爆竹安全。',
+                        science:'【三清三关】清楼道：不堆放杂物，保持逃生通道畅通；清阳台：清理纸箱塑料等可燃物；清厨房：油垢定期清洗。关火源：燃气灶用完即关；关电源：离家关闭非必要电器；关气源：液化气罐阀门拧紧。\n【电动车禁入楼】电动车停楼道充电，一旦起火，90秒内毒烟充满楼道，极易造成人员伤亡。请在室外集中充电桩充电。\n【烟花爆竹安全】购买合格产品，远离可燃物燃放，儿童必须在成人陪同下进行。禁放区严禁燃放，遵守当地规定。',
+                        idea:'1. 实景模拟拍摄错误行为引发火灾的过程：电动车楼道充电短路起火、阳台堆杂物被烟头引燃，用监控视角呈现，极具冲击力。\n2. 制作“三清三关”对照检查清单冰箱贴，向居民发放，方便日常对照。\n3. 消防员走进社区“敲门入户”，帮助独居老人排查家中隐患，免费安装烟感报警器。\n4. 推出消防安全答题H5，答题满分可抽取消防车模型、灭火器造型存钱罐等文创。',
+                        press:'标题：消防安全不打烊——XX消防春节防火专项行动守护万家平安\n导语：春节期间，XX消防救援支队开展“平安过年”专项行动，通过线上科普、入户宣传、实战演练，全力确保节日消防安全。\n正文：支队制作了系列警示视频，其中还原了电动车楼道充电起火的模拟场景，从冒烟到猛烈燃烧仅用3分钟，极具冲击力。消防员还走进老旧小区，手把手教居民“三清三关”，并帮助排查隐患。节日期间，全市消防救援站保持24小时战备，共接警出动43起，火灾起数同比下降22%。\n结尾：消防部门呼吁，年后返工时务必关闭家中非必要电源，切勿让儿童接触火种。',
+                        script:'时长：65秒 风格：警示实验\n0-10秒：实景居民楼，工作人员模拟错误行为：楼道停电动车、阳台堆纸箱\n10-30秒：电动车充电短路，火花冒出，计时器快速跳动，浓烟弥漫全楼，楼道监控视角\n30-50秒：消防员现场讲解正确做法：“三清三关”动画图示，清、关镜头切换\n50-65秒：消防员敬礼：“春节我在岗，平安不打烊。”' }
+                ],
+                2: [                    { id:'f2-1', date:'2月（元宵节）', title:'元宵节消防安保与节后复工检查', formats:['直播','民俗体验'], brief:'大型灯会现场的临时用电必须由专业人员敷设，电线穿管保护，灯具与可燃物保持安全距离。',
+                        science:'【灯会安全】大型灯会现场的临时用电必须由专业人员敷设，电线穿管保护，灯具与可燃物保持安全距离。严禁在灯会现场燃放孔明灯。\n【复工检查】企业复工复产前，须对消防设施（消火栓、报警器、喷淋）进行全面测试，疏散通道和安全出口必须保持畅通。新员工上岗前应进行消防安全培训。\n【家庭防火】煮元宵汤圆时，人不要离开厨房，防止溢锅熄灭燃气灶导致泄漏。',
+                        idea:'1. 元宵节当晚，消防员在灯会现场前置备勤，携带灭火器巡逻，无人机在空中巡查，实时监测热源。\n2. 制作“企业复工消防安全自查表”长图，列出自查项目清单，通过行业微信群精准推送。\n3. 拍摄“复工安全第一课”短视频，由消防员讲解开工前必须检查的消防事项，在企业内部宣传屏播放。\n4. 联合媒体直播消防员对复工企业的检查过程，让更多企业对照自查。',
+                        press:'标题：元宵灯火映平安，消防护航不停歇——XX消防圆满完成元宵节安保与复工指导\n导语：元宵节期间，XX消防救援支队前置备勤，在灯会现场及重点区域设置流动巡逻点，并在节后迅速转入企业复工复产消防安全指导。\n正文：针对人员密集的灯会现场，消防员提前介入检查电气线路，并携带灭火器不间断巡逻。节后第一天，支队即通过线上直播，为辖区企业讲解开工消防注意事项，演示消防设施自检方法，累计500余家企业在线观看。同时，消防监督员深入工业园区，实地指导企业整改隐患。\n结尾：支队提醒，节后上班务必检查消防设施，确保安全复工。',
+                        script:'时长：80秒 风格：纪实+培训\n0-20秒：灯会现场，消防员穿梭于人潮中，无人机夜视画面\n20-45秒：检查配电箱、灭火器，与摊主交流叮嘱\n45-70秒：场景切换至工厂，消防员演示启动消防泵、测试报警器，讲解步骤\n70-80秒：字幕“消防安全，永远在线”' }
+                ],
+                3: [                    { id:'f3-1', date:'3月', title:'春季防火·校园消防安全课', formats:['讲座/培训'], brief:'听到警报声，立即停止活动，听从老师指挥，用湿毛巾捂口鼻，弯腰低姿前行，不推挤、不返身取物品...',
+                        science:'【校园火灾逃生】听到警报声，立即停止活动，听从老师指挥，用湿毛巾捂口鼻，弯腰低姿前行，不推挤、不返身取物品。沿疏散指示标志向安全出口移动，到操场集合清点人数。\n【宿舍防火】不私接电源线，不使用“热得快”、电热毯等大功率电器。手机充电器用完拔下，台灯不要靠近蚊帐、书本。蜡烛、蚊香等明火坚决不用。\n【实验室安全】酒精灯等明火需在老师指导下使用，易燃试剂远离火源，实验结束后关闭电源和气体阀门。',
+                        idea:'1. 消防车开进校园，展示液压破拆工具、防火服等装备，学生分批参观并试穿战斗服。\n2. 组织全校消防疏散演练，设定起火点，模拟浓烟环境，计时考核，结束后复盘讲评。\n3. 消防员现场演示油锅起火、煤气罐着火处置方法，并邀请老师学生体验灭火器灭油盆火。\n4. 布置《家庭消防安全作业》，让学生回家与家长一起查找隐患、绘制逃生路线图。',
+                        press:'标题：消防车进校园，安全知识“活”起来——XX消防春季校园行\n导语：3月春风暖，XX消防救援支队走进多所中小学，开展“消防安全第一课”活动，通过疏散演练和互动体验，让师生掌握逃生技能。\n正文：随着警报声响起，全校师生仅用2分30秒便有序撤离到操场。随后，消防员讲解灭火器“提、拔、握、压”四字诀，并邀请学生代表现场灭火。最受欢迎的是消防服试穿环节，孩子们排起长队，体验了一把“负重前行”的感觉。学校还布置了家庭消防作业，达到“教育一个孩子，带动一个家庭”的效果。\n结尾：支队宣传员表示，让消防安全的种子在校园生根发芽，是全社会共同的责任。',
+                        script:'时长：85秒 风格：活泼互动\n0-20秒：消防车驶入校门，孩子们兴奋挥手，围住消防员\n20-50秒：疏散演练，师生弯腰捂鼻快速奔跑，计时牌显示时间\n50-70秒：学生试穿消防服、登上消防车，体验高压水枪，尖叫欢笑\n70-85秒：合影留念，学生齐喊“谢谢消防员叔叔”，字幕“安全种子，从小播下”' }
+                ],
+                4: [                    { id:'f4-1', date:'4月（清明节前）', title:'清明防火·文明祭扫', formats:['科普视频','图文/海报'], brief:'清明期间森林火灾90%以上由祭祀用火、乱扔烟头等引起。',
+                        science:'【山林火灾危害】清明期间森林火灾90%以上由祭祀用火、乱扔烟头等引起。山火蔓延速度快，扑救困难，严重威胁人民生命财产和生态安全。\n【文明祭扫方式】提倡以鲜花、植树、悬挂丝带、网络寄语等方式寄托哀思，代替焚香烧纸、燃放鞭炮。若需烧纸，应选择空旷地带，携带铁桶和水，彻底熄灭余烬后再离开。\n【遇山火自救】如遭遇山火，应逆风向逃生，用湿布捂住口鼻，避开山谷等危险地带。若被火包围，寻找已被烧过的空地（火烧迹地）作为避难处。',
+                        idea:'1. 制作“清明防火”公益动画，模拟上坟烧纸引燃枯草并迅速蔓延成山火的过程，警示后果。\n2. 在公墓、林区入口设立宣传点，消防员和志愿者用鲜花替换市民手中的纸钱和鞭炮，倡导文明新风。\n3. 消防员驻守重点墓区，携带灭火工具和无人机巡查，随时准备扑灭火种。\n4. 通过移动、联通、电信向全市手机用户发送清明防火提示短信。',
+                        press:'标题：鲜花寄哀思，防火记心间——XX消防全力构筑清明“防火墙”\n导语：清明节期间，XX消防救援支队全员备战，在重点墓区、山林入口设置前置备勤点，严防祭祀用火引发火灾。\n正文：在龙山公墓，消防员向前来祭扫的市民免费发放鲜花，替换带来的纸钱和鞭炮，得到市民的理解与配合。同时，一架无人机在墓区上空盘旋，实时监测火情，消防员携风力灭火机徒步巡查。清明假期，全市未发生因祭祀导致的森林火灾，“鲜花祭扫”逐渐成为新风尚。\n结尾：消防部门呼吁，文明祭扫，让清明更“清明”。',
+                        script:'时长：75秒 风格：动画警示+实景\n0-15秒：动画模拟纸钱引燃枯草，风助火势，大火吞噬树木，动物逃离\n15-40秒：公墓入口，消防员用鲜花换下纸钱，市民微笑接受，献花鞠躬\n40-60秒：无人机高空视角，消防员巡山，打出“严禁烟火”旗帜\n60-75秒：字幕“文明祭扫，护林防火”' }
+                ],
+                5: [                    { id:'f5-1', date:'5月12日', title:'防灾减灾日·提升基层能力', formats:['演练/开放日','科普视频'], brief:'地震、火灾综合演练。',
+                        science:'【地震避险】发生地震时，若在室内，遵循“伏地、遮挡、手抓牢”原则，躲在结实桌子下或内墙墙角，保护头颈部，远离玻璃窗和吊灯。震后有序撤离，切勿乘坐电梯。\n【火灾逃生】熟悉场所安全出口，遇火灾用湿毛巾捂口鼻，低姿前进。若门已烫手，说明门外火势大，应退回室内堵门缝，到窗口呼救。\n【应急包配置】建议每个家庭配备应急包，内含：矿泉水（每人每天3升，至少3天量）、压缩干粮、手电筒、备用电池、急救包、口哨、重要证件复印件、现金等。',
+                        idea:'1. 消防站开放日，邀请市民走进红门，体验烟雾逃生帐篷、地震模拟平台、高空缓降等，身临其境学习避险。\n2. 拍摄第一视角逃生视频，将摄像头固定在体验者额前，记录地震、火灾逃生过程，沉浸感强。\n3. 发放《家庭应急包配置清单》冰箱贴，并现场展示标准应急包内容，讲解每件物品的作用。\n4. 联合学校、社区开展综合应急演练，模拟地震后引发火灾，检验基层响应能力。',
+                        press:'标题：防灾减灾全民参与——XX消防开放日让市民“零距离”体验应急避险\n导语：在第14个全国防灾减灾日，XX消防救援支队开放所有消防站，邀请市民走进红门，通过烟雾逃生、地震模拟、装备体验等活动，提升基层应急能力。\n正文：烟雾逃生帐篷是当天最受欢迎的项目，市民在漆黑和浓烟中体验弯腰捂鼻前进，深刻感受到平时消防演练的重要性。在地震模拟平台上，体验者被晃得站立不稳，学会“伏地遮挡”动作。同时，消防员展示了20种破拆、救生器材，并发放了3000份《家庭应急包配置清单》。\n结尾：消防宣传员强调，每个家庭都应备有应急包，并定期检查更新物品，宁可备而不用，不可用时无备。',
+                        script:'时长：85秒 风格：第一视角体验\n0-15秒：摄像头固定在体验者额前，走进地震体验车，剧烈晃动，体验者紧紧抓住扶手，画面抖动\n15-40秒：进入烟雾帐篷，视线几乎为零，只能看到逃生指示条微光，体验者弯腰摸索前行\n40-65秒：消防员讲解示范应急包物品，逐一展示用途，体验者认真记录\n65-85秒：体验者感悟采访：“经历过才知道，这些知识真的能救命。”字幕“宁可千日无震，不可一日不防”' }
+                ],
+                6: [                    { id:'f6-1', date:'6月（安全生产月）', title:'安全生产月·我在行动', formats:['图文/海报','演练/开放日'], brief:'企业消防演练。',
+                        science:'【安全隐患排查】常见隐患：电气线路老化破损、消防通道堵塞、危化品混存、特种作业无证上岗。企业应建立隐患排查台账，限期整改销号。\n【灭火器检查】看压力表指针是否在绿区（正常范围），瓶体有无锈蚀变形，软管有无龟裂，插销铅封是否完好。干粉灭火器出厂满5年后需送检。\n【疏散指示】安全出口标识必须保持常亮，应急照明灯能正常切换。疏散门应向外开启，不得上锁。',
+                        idea:'1. 发起“安全隐患随手拍”活动，鼓励企业员工拍摄身边的消防隐患，经核实后督促整改，对举报人发放奖励。\n2. 走进工业园区开展灭火器实操技能竞赛，一线员工轮流上阵，用时最短、操作最规范者获奖。\n3. 制作“查找隐患”互动漫画，场景为办公室或车间，让读者“找茬”，找出图中的安全隐患。\n4. 联合应急管理局发布安全生产创意标语征集，优秀标语制成横幅在企业悬挂。',
+                        press:'标题：人人讲安全，个个会应急——XX消防安全生产月活动深入企业\n导语：安全生产月期间，XX消防救援支队联合应急管理局走进50家企业，通过隐患随手拍、灭火竞赛、应急演练等形式，推动企业落实安全生产责任。\n正文：其中“安全隐患随手拍”活动共收到员工投稿600余条，经消防员核实后，企业对其中80余处隐患完成了整改，并向投稿人发放了奖励。高新区一家电子厂负责人表示，以前觉得消防是“应付检查”，现在意识到是“保命工程”。支队还组织了一场别开生面的灭火器操作大赛，生产一线员工踊跃参加。\n结尾：安全是一条不可逾越的红线，必须警钟长鸣，常抓不懈。',
+                        script:'时长：60秒 风格：快节奏检查\n0-15秒：快速剪辑消防栓被遮挡、电线私拉乱接、安全出口锁闭等真实隐患画面\n15-35秒：消防员示范正确检查灭火器（提、看、摇），并演示消火栓快速连接水带、出水\n35-50秒：员工们轮番上阵实操，干粉喷出，成功灭火，欢呼声响起\n50-60秒：字幕“安全，从我做起”' }
+                ],
+                7: [                    { id:'f7-1', date:'7月（夏季）', title:'夏季防火·用电用气安全', formats:['科普视频','图文/海报'], brief:'电器火灾、燃气爆炸预防。',
+                        science:'【空调防火】空调连续运行时间不宜超过24小时，应定时关机休息；定期清洗滤网，防止电机负载过热。空调外机周围不堆放杂物。\n【燃气泄漏处置】闻到臭鸡蛋味（加臭剂），立即关闭阀门，开窗通风，切勿开关电器（包括灯、排风扇、门铃），到室外安全处拨打燃气公司或119电话。\n【插线板负载】大功率电器（空调、烤箱、电磁炉）必须单独使用墙插。普通插线板额定功率通常为2500瓦，同时接入多台电器极易过载发热引发火灾。',
+                        idea:'1. 使用红外热像仪拍摄插线板同时接入多个高功率电器后的发热过程，直观显示温度从30℃飙升到150℃以上，视觉震撼。\n2. 制作“燃气泄漏怎么办”情景短视频，由消防员演示正确操作和错误操作（模拟，不实际产生危险）的对比。\n3. 社区摆摊设点，用燃气灶模型演示熄火保护装置原理，发放《夏季安全用气用电手册》。\n4. 联合物业在业主群每日发送夏季安全提示，推送红外热像仪检测小视频。',
+                        press:'标题：高温“烤”验，安全不松懈——XX消防夏季防火宣传直击家庭隐患\n导语：连日高温，空调、电扇等电器持续高负荷运转。XX消防救援支队开展夏季专项宣传，重点针对老旧小区和出租房进行用电用气安全排查。\n正文：活动中，消防员利用红外热像仪检测居民家中插线板温度，发现多处因使用大功率电器导致插线板严重发热的隐患。宣传人员现场演示了燃气泄漏的正确处理步骤，并免费为独居老人更换老化燃气软管。同时，支队发布了夏季用电安全科普动画，全网播放量突破30万。不少居民主动邀请消防员到家中检查。\n结尾：消防部门建议，夏季应避免多个大功率电器共用一个插线板，养成“人走断电”的好习惯。',
+                        script:'时长：70秒 风格：实验+演示\n0-15秒：红外热像仪画面，普通插线板从黄色渐变为刺眼红色，温度数值飙升，旁白：“危险正在逼近”\n15-35秒：消防员讲解：“这个插线板同时接了空调和烤箱，很快就会起火。”画面切换至模拟燃烧实验，插线板冒烟起火\n35-55秒：燃气泄漏演示：喷壶检测到气泡，正确操作开窗、关阀，跑到室外打电话\n55-70秒：字幕“高温天气，更需绷紧安全弦”' }
+                ],
+                8: [                    { id:'f8-1', date:'8月（汛期）', title:'防汛抗洪·水上救援演练', formats:['直播','义诊/体验','演练/开放日'], brief:'蓝色（12小时雨量50mm以上）、黄色（6小时50mm）、橙色（3小时50mm）、红色（3...',
+                        science:'【暴雨预警信号】蓝色（12小时雨量50mm以上）、黄色（6小时50mm）、橙色（3小时50mm）、红色（3小时100mm），等级越高风险越大，应减少外出，远离河道和低洼地带。\n【洪水自救】接到洪水预警或发现水位上涨，迅速向高处（如山坡、高层建筑）转移，避免涉水行走，防止跌入下水道或触电。如被洪水围困，利用哨子、手电筒或鲜艳衣物发出求救信号。\n【车内逃生】车辆被淹时，水压可能导致车门无法打开，应立即用安全锤敲击侧窗四角，破窗逃生。平时可将安全锤放在触手可及处。',
+                        idea:'1. 举办大规模水域救援实战演练，设置被困孤岛、落水人员等模拟场景，展示抛投器、橡皮艇、水上机器人等装备应用。\n2. 制作防汛避险科普动画，用可爱卡通形象讲解不同暴雨预警的应对措施，在楼宇电视、电梯广告屏播放。\n3. 在历年易涝点预置救援力量，联合社区工作人员安装挡水板和沙袋，直播防汛准备工作。\n4. 发放防汛知识折页，内附家庭防汛物资清单和紧急避难所地图。',
+                        press:'标题：以练为战，守护安澜——XX消防开展防汛抢险实战演练\n导语：8月正值主汛期，XX消防救援支队在XX湖举行大规模水域救援实战演练，锤炼队伍应急响应能力。\n正文：演练模拟强降雨导致河水暴涨、群众被困孤岛，消防员利用抛投器将绳索打到对岸，搭建绳桥，再由橡皮艇快速靠近将人员转移。还演示了翻舟自救、潜水搜救、水上机器人快速救援等科目。演练过程通过抖音和视频号直播，累计观众达20万人次，网友纷纷点赞“救援尖兵”。\n结尾：消防部门提醒，雨天出行避开低洼地带和积水路段，遇险及时拨打119。',
+                        script:'时长：90秒 风格：紧张有序\n0-20秒：乌云密布，暴雨倾盆（音效），警报声响起，消防员快速跑向消防车\n20-55秒：冲锋舟破浪前进，抛投绳索，架设绳桥，转移“被困群众”\n55-75秒：翻舟自救：橡皮艇被急流打翻，消防员迅速合力将艇翻转，爬上继续前进\n75-90秒：演练结束，所有参演人员列队敬礼，字幕“闻汛而动，向水而行”' }
+                ],
+                9: [                    { id:'f9-1', date:'9月（开学）', title:'开学第一课·消防安全进军训', formats:['科普视频','图文/海报'], brief:'不私拉乱接电线，不使用热得快、电热毯等大功率电器；手机充电器用后拔掉；台灯不要靠近蚊帐、书...',
+                        science:'【宿舍防火】不私拉乱接电线，不使用热得快、电热毯等大功率电器；手机充电器用后拔掉；台灯不要靠近蚊帐、书本；不使用明火蚊香。\n【实验室安全】熟悉实验室灭火器位置和类型（如二氧化碳灭火器适用于精密仪器）；酒精灯使用规范：不能互相点燃，熄灭时用灯帽盖灭，切勿吹灭。\n【逃生技能】熟记宿舍和教学楼的疏散路线及安全出口，参加学校组织的逃生演练，做到不慌乱、有序撤离。',
+                        idea:'1. 将消防培训纳入新生军训必修课，高一、大一新生全部参与，课程不少于4课时。\n2. 设置消防技能闯关赛：灭火器灭油盆火、穿消防服竞速、水带保龄球、烟雾帐篷逃生，最后按用时排名。\n3. 消防员演示液压扩张器夹乒乓球、无齿锯切割铁丝等精细操作，展现专业技能，增强学生对消防员的敬佩感。\n4. 评选“消防技能标兵班”，颁发锦旗和证书，并在校运会开幕式上展示。',
+                        press:'标题：军训季学消防，筑牢校园“防火墙”——XX消防为万名新生上安全课\n导语：9月，各学校陆续开展新生军训，XX消防救援支队以此为契机，将消防安全教育融入军训课程，让新生上好“开学消防第一课”。\n正文：在XX中学，高一新生们在消防员指导下，分组进行灭火器灭火、烟雾帐篷逃生等实操训练。消防趣味运动会更是将现场氛围推向高潮，水带连接、穿消防服竞速等项目让同学们大呼过瘾。消防员还展示了液压扩张器夹乒乓球等绝活，引来阵阵掌声。\n结尾：支队表示，消防安全教育要从新生抓起，培养终身受用的安全素养。',
+                        script:'时长：80秒 风格：青春热血\n0-15秒：军训方阵，消防车驶入操场，学生欢呼鼓掌\n15-50秒：学生分组进行灭火器实操，烟雾帐篷里弯腰前行，水带连接比赛你追我赶\n50-70秒：消防员演示精细操作，学生瞪大眼睛惊叹，评选出“消防标兵班”颁奖\n70-80秒：全体新生与消防车合影，字幕“消防安全，有我一份”' }
+                ],
+                10: [                    { id:'f10-1', date:'10月（国庆）', title:'国庆消防安保·重点场所驻防', formats:['科普视频','图文/海报'], brief:'进入大型商场、影院、景区时，先观察安全出口位置和疏散指示图。',
+                        science:'【公共场所防火】进入大型商场、影院、景区时，先观察安全出口位置和疏散指示图。不携带易燃易爆品，不在禁烟区吸烟。遇火灾听从工作人员引导。\n【高层建筑逃生】不乘电梯，利用疏散楼梯向下逃生。若下行路线被火封堵，可向上到避难层或屋顶等待救援。若无法出去，选择有窗户房间固守待援，用湿布堵塞门缝。\n【家庭出游】离家前关闭水电燃气，清空阳台杂物，检查门窗是否关闭。入住酒店查看客房逃生路线图。',
+                        idea:'1. 国庆节前对全市大型商业综合体、影院进行消防安全“体检”，重点检查疏散通道、消防设施，并进行隐患曝光。\n2. 在热门景区设置消防宣传车，车身大屏循环播放防火提示，消防员向游客发放宣传册和印有消防知识的小扇子。\n3. 制作“十一出行消防安全清单”长图，内容涵盖离家检查、酒店入住、景区游玩等环节，图文并茂。\n4. 消防员在核心商圈和景区24小时驻点执勤，携带背负式灭火装置巡逻，确保一旦发生火情能够第一时间处置。',
+                        press:'标题：国庆我在岗，平安不打烊——XX消防全力保障假期消防安全\n导语：国庆长假，XX消防救援支队全体指战员坚守岗位，在大型商圈、旅游景区等重点区域设立前置备勤点，确保市民和游客度过一个安全的假期。\n正文：节前，支队对全市23家大型商业综合体进行了地毯式排查，发现并整改隐患150处。节日期间，每日派出12辆消防宣传车在景区循环宣传，发放消防安全手册3万份，并在重点区域设置消防咨询台。消防员还帮助游客处理轻微擦伤等求助200余次。\n结尾：正是因为这群“火焰蓝”的默默守护，我们的假期才更安心。',
+                        script:'时长：70秒 风格：纪实报道\n0-15秒：清晨，消防员在商场内检查消火栓、测试防火卷帘\n15-40秒：景区里消防宣传车旁，游客带孩子参观消防器材，消防员耐心讲解\n40-60秒：夜晚，消防车在商圈街头驻守，消防员简单吃盒饭，目光注视人流\n60-70秒：字幕“万家灯火时，我们在守望”' }
+                ],
+                11: [                    { id:'f11-1', date:'11月9日', title:'119消防日·致敬火焰蓝', formats:['温情短片','演练/开放日','科普视频'], brief:'消防员生活纪实，大型演练。',
+                        science:'（本次活动侧重职业形象与家庭消防）\n【家庭逃生计划】每个家庭都应绘制一张逃生路线图，标明每个房间到安全出口的路径，约定一个户外集合地点。每半年至少组织一次家庭逃生演练，确保所有家庭成员都能快速撤离。\n【独立式烟感报警器】能在火灾初起阶段探测到烟雾并发出85分贝以上警报声，为逃生争取宝贵时间。建议每个卧室、客厅安装一个，定期测试并更换电池。\n【灭火器配备】建议家中厨房配备一个小型干粉灭火器或灭火毯，并让家庭成员学会使用。',
+                        idea:'1. 拍摄微纪录片《逆行者说》，采访老中青三代消防员，讲述他们面对火场的真实感受和对职业的理解。\n2. 举办大型综合消防演练并开放市民观摩，设置高层灭火、化工装置堵漏等实战科目，展示云梯车、消防机器人等高精尖装备。\n3. 发布系列致敬海报“火焰蓝，最美的颜色”，配上消防员手写体“请放心，有我在”。\n4. 全市消防宣传车组成车队巡游，车载电子屏滚动播放消防公益广告，同时发放烟感报警器。',
+                        press:'标题：全民消防，生命至上——XX消防119宣传活动震撼上演\n导语：11月9日是全国消防日，XX消防救援支队举行大型消防演练暨公众开放活动，千名市民现场观摩了高层建筑灭火、化工装置堵漏等科目，并观看了微纪录片《逆行者说》首映。\n正文：演练模拟了某高层住宅发生火灾，消防云梯车、高喷车、灭火机器人悉数登场，仅10分钟就控制了火势。随后播放的纪录片《逆行者说》展现了消防员不为人知的细腻情感，有队员讲述“最怕给父母打电话时说我在火场”，现场许多市民流下眼泪。活动现场还设置咨询台，发放独立烟感报警器300个。\n结尾：消防支队负责人表示，消防救援不仅需要专业力量，更需要全社会的火灾风险意识。',
+                        script:'时长：120秒 风格：纪录片\n0-20秒：急促警铃，消防员45秒着装登车，消防车呼啸冲出车库\n20-60秒：穿插火场救援、交通事故破拆、营救小动物等真实画面，队员旁白：“有人问我怕不怕，我说怕，但更怕救不了人。”\n60-100秒：休息室，队员与家人视频，小孩叫“爸爸”，硬汉偷偷抹去眼角泪花\n100-120秒：演练现场，水炮打出一道道彩虹，全体队员敬礼，字幕“致敬火焰蓝”' }
+                ],
+                12: [                    { id:'f12-1', date:'12月（冬季）', title:'冬季取暖·警惕“小火亡人”', formats:['科普视频','图文/海报'], brief:'电热毯、小太阳、炭火安全。',
+                        science:'【电热毯安全】睡前打开电热毯预热，上床后关闭电源，不可折叠使用以免损坏发热丝，使用年限一般不超过6年。儿童、生活不能自理者不宜使用。\n【小太阳取暖器】功率大、表面温度高，应与床单、沙发等可燃物保持至少1米距离，严禁覆盖衣物烘烤，人离开时务必关闭电源。\n【炭火取暖】绝对不能在密闭房间内使用炭火盆，以防一氧化碳中毒。睡前必须将炭火移至室外，确认熄灭。室内安装一氧化碳报警器。\n【一氧化碳中毒急救】迅速将中毒者移至通风处，解开衣领，保持侧卧，注意保暖，立即拨打120。',
+                        idea:'1. 拍摄对比实验：将一件棉衣覆盖在小太阳上，计时器记录从冒烟到起火的时间（通常3-5分钟），直观展示危险性。\n2. 制作“冬季取暖风险地图”海报，针对电热毯、小太阳、炭火、暖手宝等不同取暖设备，标明安全距离和禁止事项。\n3. 针对城中村、棚户区、老旧小区，消防员联合社区开展入户宣传，为独居老人检查取暖设备，免费安装一氧化碳报警器。\n4. 短视频展示一氧化碳中毒的常见原因和急救步骤，通过情景剧呈现。',
+                        press:'标题：温暖过冬，安全先行——XX消防冬季防火宣传聚焦“小火亡人”\n导语：冬季是“小火亡人”事故高发期，XX消防救援支队近期开展专项宣传，通过实验视频、入户排查，向市民普及电热毯、小太阳等取暖设备的安全使用知识。\n正文：实验显示，一件棉衣覆盖在小太阳上仅3分钟便开始冒烟，5分钟后出现明火。这一视频在抖音发布后迅速引发广泛关注。消防员联合社区网格员，重点走访了500余户独居老人和困难家庭，帮助检查取暖设备，并免费安装一氧化碳报警器160个。消防员还教授了简单的一氧化碳中毒急救方法。\n结尾：消防部门提醒，使用煤炉、炭火取暖一定要保证通风，发现头晕、恶心立即开窗并就医。',
+                        script:'时长：65秒 风格：计时实验\n0-5秒：字幕“小太阳取暖器有多危险？”倒计时秒表开始\n5-25秒：棉被覆盖在小太阳上，3分钟冒烟、5分钟火苗窜出，火焰瞬间包裹\n25-45秒：消防员讲解正确使用：距离1米，上面不搭任何东西，电热毯睡前关\n45-65秒：消防员入户为老人安装一氧化碳报警器，演示使用方法，老人感谢。字幕“一次疏忽，可能就是一生的遗憾”' }
+                ]
+            }
+        },
+        culture: {
+            name: '文旅/博物馆', icon: 'fa-landmark',
+            months: {
+                1: [
+                    { id:'c1-1', date:'12月31日-1月1日', title:'跨年/元旦·跨年倒计时烟花秀与新年许愿', formats:['沉浸式云游','直播'], brief:'线上直播跨年烟花，线下景区倒计时，设置新年许愿墙，开启新岁美好篇章。',
+                        science:'元旦，即公历1月1日，是世界多数国家的”新年”。我国古代元旦指农历正月初一，辛亥革命后改用公历，将1月1日定为元旦。跨年倒计时习俗起源于20世纪初的纽约时代广场，如今已成为全球迎接新年的方式。烟花的历史可追溯至唐代，最初为驱邪避祟，后演变为喜庆象征。在文旅场景中，跨年烟花秀已成为吸引游客的标志性活动，通过声光电的震撼结合，营造辞旧迎新的仪式感。参与倒计时、许下新年愿望，有助于增强人们对未来的积极期待，也是景区打造品牌影响力的绝佳时机。',
+                        idea:'1. 在景区地标建筑或广场搭建360度跨年舞台，邀请乐队和DJ进行暖场表演，营造热烈氛围。\n2. 现场设置大型许愿墙或”时光胶囊”邮筒，游客可将写满心愿的卡片投入，景区次年元旦随机抽取实现部分心愿并直播揭晓。\n3. 与直播平台合作，通过无人机拍摄烟花秀全景，主持人带领线上观众一起倒数，弹幕许愿形成互动。\n4. 推出”跨年夜+元旦首日”联票优惠，包含夜场烟花观赏、新年第一缕阳光观景点、新年祈福早餐等组合产品，延长游客停留时间。',
+                        press:'标题：万人倒计时，璀璨烟花点亮夜空——XX景区2026跨年盛典圆满落幕\n导语：2025年12月31日夜，XX景区迎来数万游客共同跨年，一场集音乐、灯光、烟花于一体的跨年盛典将节日氛围推向高潮，线上线下参与人次突破百万。\n正文：当晚，景区地标建筑被灯光装点得美轮美奂，知名乐队轮番登场，全场气氛不断升温。临近零点，现场大屏开始10秒倒计时，数万人齐声高喊。零点整，五彩烟花腾空而起，在夜空中绽放出”2026”字样和新年祝福，欢呼声响彻云霄。线上直播同样火爆，弹幕刷满”新年快乐”。景区还设置了巨型许愿墙，游客纷纷写下对新年的期盼。\n结尾：景区负责人表示，跨年盛典已成为城市文旅的一张名片，今后将继续创新形式，为市民和游客带来更多美好回忆。',
+                        script:'时长：80秒 风格：震撼热烈\n0-10秒：夜幕降临，景区灯光璀璨，人潮涌动，快节奏音乐\n10-40秒：舞台表演：乐队演奏、观众挥舞荧光棒，穿插无人机航拍人群\n40-60秒：倒计时开始，万人齐喊”10、9、8……”，气氛推向顶点\n60-75秒：零点烟花绽放，特写各种造型烟花，游客仰望欢呼，情侣拥抱\n75-80秒：字幕”你好2026！新年快乐”，景区LOGO' },
+                    { id:'c1-2', date:'腊月二十三/二十四', title:'小年·民俗体验，预热春节市场', formats:['民俗体验','图文/海报'], brief:'祭灶、扫尘、写春联、剪窗花、包饺子，沉浸式体验传统年俗，为春节假期预热造势。',
+                        science:'小年被视为”忙年”的开始，北方多在腊月二十三，南方多在腊月二十四。小年主要习俗是祭灶，传说灶王爷此日上天向玉皇大帝禀报家人善恶，人们备糖瓜、糕点为灶王爷送行，祈求”上天言好事，下界保平安”。扫尘意为”除陈布新”，寓意扫去旧年晦气，迎接新春。剪窗花、写春联则寄托了对美好生活的向往。在文旅场景中，将这些传统民俗转化为可参与的体验活动，能让游客尤其是年轻人近距离感受中国年的文化魅力，提前点燃春节出游热情，带动周边产品消费。',
+                        idea:'1. 在景区仿古街区或非遗体验馆举办”小年民俗集市”，设置祭灶表演、窗花剪纸、春联书写、灯笼绘制等多个互动摊位。\n2. 邀请非遗传承人现场展示糖画、面塑、皮影等，游客可购买或亲手制作。\n3. 推出”小年福袋”盲盒，内含景区春节优惠券、特色年货小样、手写福字等，线上线下同步发售。\n4. 通过社交媒体发起#我的小年仪式感#话题，鼓励游客分享参与活动的照片视频，抽取春节家庭套票，实现预热传播。',
+                        press:'标题：小年到了，年味浓了——XX景区民俗体验活动热闹开场\n导语：腊月二十三，XX景区”民俗迎春”小年活动拉开帷幕。祭灶、扫尘、剪窗花、写春联等传统民俗体验，吸引了众多市民前来感受原汁原味的中国年。\n正文：景区古街上，大红灯笼高挂，年味扑面。在祭灶体验区，工作人员身着古装演绎祭灶仪式，并向游客讲解”糖瓜粘”的寓意。窗花剪纸摊前围满了孩子，在非遗传承人的指导下，剪出可爱的生肖图案。书法家现场挥毫泼墨，为游客免费书写春联。景区还准备了热气腾腾的饺子供游客品尝。一位带着孩子的妈妈说：”这些传统习俗孩子平时很少见，今天特意带他来体验，很有意义。”\n结尾：景区负责人表示，小年活动是春节黄金周的序曲，接下来还将推出庙会、灯会等系列年俗活动，欢迎广大游客来景区过大年。',
+                        script:'时长：75秒 风格：喜庆传统\n0-10秒：古街全景，红灯笼摇曳，孩子们拿着糖葫芦奔跑\n10-35秒：特写祭灶仪式（糖瓜摆放）、窗花剪纸（红纸变图案）、书法家写春联\n35-55秒：游客亲手包饺子、吃饺子，热气腾腾，满足笑容\n55-70秒：糖画、面塑等非遗展示，孩子举着糖画惊喜\n70-75秒：工作人员齐声”新年快乐”，字幕”小年纳福，春节不远”' }
+                ],
+                2: [
+                    { id:'c2-1', date:'除夕至正月初六', title:'春节黄金周·大型庙会、灯会', formats:['民俗体验','沉浸式云游','直播'], brief:'非遗展演、杂技马戏、花灯巡游、美食市集，打造最具年味的春节文旅盛宴。',
+                        science:'春节是中华民族最隆重的传统节日，起源于殷商时期年头岁尾的祭神祭祖活动。庙会又称”庙市”，已有上千年历史，是融民间信仰、商贸、娱乐于一体的综合性民俗活动。灯会则始于汉朝，兴于唐宋，元宵赏灯最为鼎盛。如今，春节庙会灯会已成为城市文旅的核心产品，通过舞龙舞狮、杂技马戏、非遗绝活等表演，配合主题花灯展、特色美食和手作体验，营造喜庆祥和的节日气氛。对游客而言，逛庙会、赏花灯是寻找年味的重要方式；对景区而言，则是展示文化底蕴、拉动消费的黄金窗口。',
+                        idea:'1. 以”盛世中国年”为主题，规划白天庙会+夜晚灯会双模式。白天设置非遗演出区（舞龙舞狮、高跷、皮影戏）、传统游戏区（套圈、投壶）、美食街；夜晚亮起大型主题灯组，安排花车巡游和打铁花表演。\n2. 引入智能导览和AR互动，游客扫描灯组可观看动画故事或生成专属拜年视频，提升科技感和传播性。\n3. 推出”年卡”或”套票”，一次购票可在春节期间无限次入园，并赠送文创红包、祈福牌等。\n4. 每日定时直播庙会盛况，主持人与线上观众互动猜灯谜、抽奖送文创，实现线上引流。',
+                        press:'标题：逛庙会赏花灯品年味，XX景区春节黄金周接待游客超50万人次\n导语：春节假期，XX景区”盛世中国年”庙会灯会活动人气爆棚，七天累计接待游客53.2万人次，同比增长20%。璀璨花灯、精彩非遗、舌尖美食，让市民游客尽享浓郁年味。\n正文：景区内，长达百米的”龙凤呈祥”主题灯组成为打卡热点。白天，舞龙舞狮、杂技马戏表演赢得阵阵喝彩；夜晚，非遗绝技”打铁花”将夜空点缀得火树银花，美不胜收。美食街汇集了上百种特色小吃，糖人、糖葫芦摊位前排起长队。景区还推出了AR扫福互动，游客通过手机就能与虚拟年兽合影，趣味十足。线上直播累计观看超200万人次。\n结尾：景区表示，将持续挖掘传统年俗文化，让庙会灯会成为市民过年的”必选项”。',
+                        script:'时长：90秒 风格：热烈喜庆\n0-15秒：航拍景区全景，红色灯笼海洋，密集人流，鞭炮声（音效）\n15-45秒：舞龙舞狮、高跷表演、杂技顶碗，快切精彩画面；美食街烟火气，炸串、糖葫芦特写\n45-70秒：夜幕降临，花灯点亮，龙凤灯组璀璨夺目；打铁花表演，铁水泼洒如金雨\n70-90秒：游客在灯组前自拍、孩子骑在父亲肩上，字幕”盛世中国年，欢聚在XX”' },
+                    { id:'c2-2', date:'2月14日', title:'情人节·浪漫打卡，为爱出发', formats:['旅游攻略','图文/海报'], brief:'景区打造浪漫告白地、情侣打卡路线，推出情人节限定套餐，共度甜蜜时光。',
+                        science:'情人节源于西方基督教纪念圣瓦伦丁的节日，如今已成为全球表达爱意的浪漫节日。情侣出游共度情人节已成为一种流行趋势，玫瑰花、巧克力、浪漫晚餐是标配。在文旅场景中，景区可通过营造浪漫氛围、设计情侣互动环节吸引年轻客群，如心形花环拱门、爱情锁桥、情侣专属拍照点等。这不仅提升了景区的情感价值，也带动了周边餐饮、住宿、纪念品的消费，形成”甜蜜经济”。',
+                        idea:'1. 在景区湖边或山顶打造”永恒之约”打卡点，设置巨型发光心形装置、玫瑰花廊，情侣可在背景音乐下拍摄专属写真。\n2. 推出”为爱奔跑”情侣定向打卡活动：在园区设若干个浪漫任务点（如”背对背拥抱””写一封三行情书””制作巧克力”），完成全部任务可获情侣纪念证书及巧克力礼盒。\n3. 景区内咖啡厅或餐厅推出情人节限定套餐，情侣用餐享受免服务费、赠送玫瑰花等福利。\n4. 与花店、甜品店联动，凭景区门票可享受折扣，互相导流，并在社交媒体发起#爱在XX景区#照片征集，最佳照片赠送景区年卡。',
+                        press:'标题：浪漫满分！XX景区情人节活动让爱意升温\n导语：2月14日，XX景区化身为甜蜜之境，心形装置、玫瑰花廊、情侣定向赛等活动吸引了数千对情侣前来打卡，共同度过一个浪漫而难忘的情人节。\n正文：景区湖畔的”永恒之约”爱心发光装置成为热门拍照点，情侣们排起长队等待合影。在”为爱奔跑”定向赛中，情侣手牵手完成任务，笑声不断。最令人感动的是”三行情书”环节，一位男士当众为女友写下”你是我平凡日子里的最亮的光”，女友感动落泪。当晚景区餐厅的情人节套餐预订一空，烛光晚餐氛围极佳。一位参与者表示：”今年情人节过得很特别，比单纯吃饭看电影有意思多了。”\n结尾：景区负责人表示，未来将继续策划更多符合年轻人口味的节庆活动，让景区成为传递爱的地方。',
+                        script:'时长：65秒 风格：甜蜜浪漫\n0-15秒：航拍湖边心形发光装置，一对情侣牵手走向花廊，轻音乐\n15-40秒：情侣打卡：背对背拥抱、写情书、制作巧克力，特写甜蜜互动\n40-55秒：烛光晚餐，碰杯，男生为女生戴上花环，相视而笑\n55-65秒：情侣们一起放飞心形气球，字幕”爱在XX，心之所向”' }
+                ],
+                3: [                    { id:'c3-1', date:'3月8日', title:'三八妇女节·女神节专属宠爱', formats:['旅游攻略','图文/海报'], brief:'女性游客免票或半价，闺蜜游特惠套餐，花艺沙龙，致敬每一位闪耀的她。',
+                        science:'三八妇女节全称”联合国妇女权益和国际和平日”，是纪念妇女权利运动、庆祝妇女在经济、政治和社会等领域做出的重要贡献的节日。在文旅行业，妇女节是春季重要的营销节点，核心客群为女性及闺蜜团。推出女性专属优惠和体验活动，不仅能体现对女性的尊重与关怀，也能有效拉动淡季客流。景区可结合春色，打造花海打卡、手作工坊等受女性喜爱的项目，营造”宠爱自己”的氛围。',
+                        idea:'1. 妇女节当天，女性游客享门票半价或免票入园，前100名入场可获赠一枝康乃馨。\n2. 推出”闺蜜游”特惠套票，含双人下午茶、花艺手工课或香薰蜡烛制作体验。\n3. 在景区花海或草坪举办”女神花艺沙龙”，邀请花艺师现场教学，作品可带走。\n4. 设置”她力量”主题照片墙，展示古今中外杰出女性事迹，鼓励游客写下自己的宣言，形成互动传播。',
+                        press:'标题：做自己的女神，XX景区妇女节宠爱加倍\n导语：3月8日，XX景区推出”女神节”专属福利，女性免票入园、闺蜜特惠套餐、花艺沙龙等活动，让近万名女性游客在春色中度过了一个充满仪式感的节日。\n正文：一大早，景区门口就排起长队，工作人员为每位入园女士送上一枝康乃馨。景区内的郁金香花海正值盛开期，成了最佳拍照背景。下午的花艺沙龙上，几十位女士在老师指导下制作出精美的花篮，李女士笑着说：”平时忙工作忙孩子，今天专门和闺蜜出来放松，感觉特别好。”闺蜜游套餐同样热销，双人下午茶和香薰蜡烛体验广受好评。”她力量”照片墙前，许多女性游客留下了自己的宣言”做自己的太阳”。\n结尾：景区负责人表示，女性是社会的中坚力量，希望每一位女神都能在这里收获快乐与美好。',
+                        script:'时长：70秒 风格：温馨优雅\n0-15秒：景区大门口，女士们接过康乃馨，微笑道谢，阳光洒下\n15-40秒：花海漫步、闺蜜自拍，花艺沙龙上精心剪枝插花，特写成品\n40-60秒：双人下午茶，甜品和茶具精致，碰杯欢笑声\n60-70秒：照片墙前，女性游客写下宣言，字幕”致敬每一个发光的你”' }
+                ],
+                4: [                    { id:'c4-1', date:'4月全月', title:'春日趣玩·踏青·风筝·采茶节', formats:['旅游攻略','直播','民俗体验'], brief:'踏青赏花、风筝DIY与放飞、茶园采茶制茶体验，一站式春日踏青，适合亲子及茶文化爱好者。',
+                        science:'踏青是清明前后的传统民俗，古称探春、寻春，人们结伴到郊外散步游玩，感受春意盎然。风筝由中国古代劳动人民发明于东周春秋时期，已有2000多年历史，最初用于传递信息和军事侦察，后演变为民间娱乐和艺术。采茶更是春季最重要的农事活动之一，明前茶贵如金，茶叶的采摘、杀青、揉捻、干燥等工艺蕴含深厚文化。将这些元素结合，打造集自然观光、互动体验、文化传承于一体的春日主题活动，既符合季节性出游需求，又能带动茶文化传播和农产品销售。',
+                        idea:'1. 在景区大草坪设置”风筝集市”，售卖传统风筝及DIY材料包，邀请非遗风筝艺人现场扎制巨型风筝并放飞表演。游客可亲手绘制专属风筝并参加放飞比赛。\n2. 联合周边茶园推出”一日茶农”体验：游客在茶农指导下采摘鲜叶，参观制茶车间，体验炒茶、揉捻，最后品鉴自己参与制作的新茶。\n3. 策划”春日野餐节”，划定野餐区域，出租野餐垫和帐篷，搭配景区咖啡厅推出的春季限定花式茶饮和糕点。\n4. 直播”采茶姑娘”在茶园的实景，展示从采摘到冲泡的全过程，并上架新茶产品链接，实现”边看边买”。',
+                        press:'标题：踏青赏花放纸鸢，采茶品茗醉春光——XX景区春日趣玩节开幕\n导语：四月春光正好，XX景区推出”春日趣玩节”，踏青、放风筝、采茶三大主题吸引了众多家庭游客。风筝大师放飞、茶园体验等特色活动成为周末出游热门选择。\n正文：在景区大草坪上空，百米长的巨龙风筝迎风飞舞，引来阵阵欢呼。孩子们在家长陪伴下，用画笔在空白风筝上涂鸦，然后兴奋地奔跑放飞。旁边的茶园里，游客戴斗笠、背竹篓，化身采茶人，跟着师傅学习”一芽一叶”采摘技巧，并亲手炒制出香喷喷的绿茶。一位来自市区的游客说：”孩子第一次见到茶叶是怎么做的，玩得特别开心。”景区的野餐区也座无虚席，赏花品茶十分惬意。\n结尾：景区负责人介绍，春日趣玩节将持续到四月底，并推出平日特惠票，欢迎市民错峰出游。',
+                        script:'时长：85秒 风格：清新自然\n0-15秒：航拍景区大片花海、翠绿茶园，春风拂过\n15-40秒：风筝集市：巨龙风筝升空，孩子画风筝、奔跑放线，慢镜头\n40-65秒：茶园体验：游客戴斗笠采茶，鲜叶特写，炒茶冒热气，品茶满意点头\n65-85秒：野餐区家庭欢聚，水果蛋糕，小女孩吹泡泡，字幕”把春天带回家”' }
+                ],
+                5: [
+                    { id:'c5-1', date:'5月18日', title:'国际博物馆日·博物馆的力量', formats:['沉浸式云游','文物故事','直播'], brief:'线上云游博物馆，讲述镇馆之宝故事。',
+                        science:'【博物馆日由来】1977年国际博物馆协会发起，将每年5月18日定为国际博物馆日，旨在促进博物馆与公众的互动，发挥博物馆的社会教育功能。\n【镇馆之宝】选取三件代表性文物详细讲述其历史背景、发现经过和艺术价值。如：商代青铜方鼎（铸造工艺、铭文含义）、汉代玉璧（礼仪用途、纹饰寓意）、宋代书画（作者生平、流传故事）。\n【文物保护】文物需要恒温恒湿环境，避免紫外线照射，观众参观时严禁使用闪光灯。修复工作需遵循”修旧如旧”原则，最小干预。',
+                        idea:'1. 制作360°全景云游，将博物馆常设展厅数字化，嵌入文物热点点击查看图文音频介绍，让观众足不出户”逛”展。\n2. 推出”文物会说话”系列短视频，每集一件文物，拟人化自述，如青铜鼎说：”我来自三千年前的厨房，是古人用来煮肉的。”生动有趣。\n3. 直播连麦考古专家，带领观众走进平时不对外开放的文物库房和修复室，揭秘文物背后的故事及修复过程。\n4. 线上有奖问答，设置10道博物馆相关题目，答对7道以上可参与抽奖，奖品为博物馆文创帆布袋或文物书签。',
+                        press:'标题：足不出户，云赏珍宝——XX博物馆5·18国际博物馆日云端活动精彩纷呈\n导语：5月18日国际博物馆日，XX博物馆推出”云游博物馆”系列线上活动，包括360°全景展厅、文物故事短视频、专家直播，当日线上访问量突破12万人次。\n正文：全新制作的全景云游覆盖博物馆全部常设展厅，点击文物即可弹出高清图片及语音解说。其中，”文物会说话”系列短视频以第一人称讲述，如青花瓷瓶自述”我身上的缠枝莲，寓意吉祥连绵”，网友直呼”原来文物也有趣”。下午的专家直播更是带领观众深入文物修复室，揭秘青铜器除锈、书画揭裱等难得一见的幕后工作。\n结尾：馆长表示，数字化让博物馆突破了物理边界，未来将持续用科技赋能文化传播。',
+                        script:'时长：90秒 风格：古风科技融合\n0-20秒：无人机航拍博物馆建筑，晨曦光线，古琴背景乐，叠化到虚拟展厅入口\n20-60秒：360°旋转虚拟展厅，点击文物弹出高清图与文字介绍，穿插专家讲解实拍\n60-80秒：修复室直播，专家手持细小毛笔修复书画，讲解修复原则\n80-90秒：字幕”博物馆的力量，跨越时空”，LOGO及公众号二维码' },
+                    { id:'c5-2', date:'5月19日', title:'中国旅游日·文旅惠民', formats:['旅游攻略','直播','图文/海报'], brief:'发布旅游惠民政策，推荐精品路线。',
+                        science:'【旅游日由来】1613年5月19日，明代旅行家徐霞客开始游历名山大川，写下《徐霞客游记》。2011年，国务院将5月19日定为”中国旅游日”，旨在倡导全民旅游、文明旅游。\n【精品路线】推介本地1-2日游路线：第一天上午游古镇（看明清建筑+非遗表演），中午品尝老字号小吃，下午博物馆，晚上逛夜市；第二天自然风景区登山/游湖，呼吸负氧离子。\n【文明旅游】不乱刻乱画、不攀折花木、不乱扔垃圾、排队礼让，尊重当地风俗习惯。随身携带环保垃圾袋。',
+                        idea:'1. 制作手绘风格”一日游攻略图”，串联本地景点、特色美食、公共交通信息，画风清新，适合收藏。\n2. 美女/帅哥主播带领直播景区实况，边走边介绍，实时回答弹幕问题，如”这里现在人多吗？””穿什么鞋合适？”\n3. 中国旅游日当天，市属A级景区推出门票半价或免票惠民政策，在公众号发布预约链接。\n4. 发起#发现身边的美#短视频挑战赛，鼓励市民拍摄身边的小众美景，带话题发布，点赞前10名送景区年卡。',
+                        press:'标题：中国旅游日，畅游XX——文旅惠民活动吸引万名游客打卡\n导语：5月19日中国旅游日，XX文旅局联合各大景区推出半价门票、精品线路、直播云游等惠民措施，全市A级景区当日接待游客超8万人次，同比增长30%。\n正文：根据前期发布的”一日游攻略图”，许多游客按图索骥，上午游览古镇，中午品尝非遗美食，下午到博物馆参观，行程丰富又不紧张。文旅局官方抖音号全天直播景区实况，在线观看人数峰值达5万，主播与观众互动热烈。各景区还开展了”文明旅游”签名活动，向游客发放环保垃圾袋。\n结尾：文旅局负责人表示，将不断提升旅游服务品质，让市民”在家门口也能看见好风景”。',
+                        script:'时长：75秒 风格：轻松快剪\n0-15秒：航拍城市地标，叠加快节奏音乐，字幕”5.19中国旅游日”\n15-45秒：快速切换各景区美景（湖光山色、古建筑）、美食特写（糖画、糕点）、游客开心合影\n45-65秒：直播画面，主播走在景区小道上，展示门票半价优惠码\n65-75秒：字幕”美景就在身边，出发吧”，文旅局LOGO' },
+                    { id:'c5-3', date:'5月1-5日', title:'劳动节·五月嘉年华·音乐美食狂欢', formats:['旅游攻略','直播'], brief:'大型音乐节、美食市集、游乐嘉年华，开启假日狂欢模式。',
+                        science:'五一国际劳动节是全世界劳动人民的共同节日，我国自1949年起将5月1日定为法定假日。五一小长假是文旅市场的黄金档期，气候宜人，游客出行意愿强烈。音乐节作为年轻人喜爱的沉浸式文化体验，集音乐、美食、社交于一体，能极大提升景区吸引力。美食市集则能汇聚地方特色，满足味蕾。游乐嘉年华项目适合不同年龄层，延长游客停留时间。景区举办此类综合嘉年华，能有效拉动餐饮、住宿、文创等二次消费，形成”可逛、可玩、可吃”的全天候度假场景。',
+                        idea:'1. 邀请知名独立乐队和本地音乐人，在景区草坪搭建两个舞台，每天下午到晚上轮番演出，涵盖摇滚、民谣、电子等多元风格。\n2. 设置”环球美食街”，招揽各地特色小吃摊和精酿啤酒吧，搭配创意市集售卖手作文创、复古服饰等。\n3. 推出”乐园畅玩卡”，含碰碰车、旋转木马、儿童充气城堡等亲子游乐项目，按次或通票形式运营。\n4. 在景区入口设置嘉年华护照，游客集齐指定摊位印章可兑换限定徽章或消费折扣券，增加游园趣味性。',
+                        press:'标题：音乐、美食、狂欢！XX景区五一嘉年华接待游客突破20万人次\n导语：刚刚结束的五一假期，XX景区”五月嘉年华”活动火爆全城，五天累计入园游客达21.5万人次。音乐节、美食市集和游乐项目成为吸客利器，景区日营业额创历史新高。\n正文：音乐节现场气氛热烈，当压轴乐队唱响经典曲目时，台下数千乐迷齐声合唱，将氛围推向高潮。美食街上，炭烤生蚝、冰淇淋华夫饼等摊位前排起长龙。带孩子出游的张先生一家表示：”孩子玩了一整天碰碰车和蹦床都不肯走，大人听音乐吃美食，全家都很尽兴。”景区推出的”嘉年华护照”活动也备受欢迎，近2万本护照被领完。\n结尾：景区负责人表示，通过举办此类大型活动，不仅提升了知名度，也检验了景区接待能力。接下来将为端午、暑期准备更多精彩内容。',
+                        script:'时长：85秒 风格：热血活力\n0-15秒：航拍景区全景，人山人海，主舞台灯光闪耀\n15-45秒：乐队表演，乐迷挥手跳跃，特写吉他solo，音效节拍强劲\n45-65秒：美食街烟火气：烤肉滋滋作响、拉丝芝士、冰镇饮料，游客大快朵颐\n65-80秒：游乐区：碰碰车碰撞、旋转木马灯光流转、孩子开心尖叫\n80-85秒：傍晚烟花绽放，字幕”五月狂欢，尽在XX”' },
+                    { id:'c5-4', date:'5月20日', title:'520情人节·为爱告白，甜蜜打卡', formats:['旅游攻略','图文/海报'], brief:'情侣专属打卡路线、浪漫晚餐、同心锁、爱情邮局，表白日高甜策划。',
+                        science:'”520”因谐音”我爱你”而在网络时代成为中国人自创的情人节。这一天，表白、求婚、登记结婚的情侣络绎不绝。对于文旅景区而言，”520”是继2月14日后又一个情侣出游小高峰，且时间在五月，气候宜人，非常适合户外浪漫活动。景区可通过打造”告白场景”、设计情侣游戏、提供专属服务等，满足情侣们秀恩爱、晒幸福的需求，形成高传播率的社交媒体内容，为暑期市场预热。',
+                        idea:'1. 打造”爱情打卡环线”，沿途设置”告白电话亭”（录下爱的宣言自动生成音频明信片）、”彩虹阶梯”、”爱心锁墙”等互动装置。\n2. 举办”水下告白”或”热气球告白”特色活动：潜水员在水中展开”嫁给我”横幅，或情侣乘坐热气球在半空中说出爱，极具仪式感。\n3. 景区餐厅推出”520定制晚宴”，包含心形牛排、甜品等，并由小提琴手桌边演奏，营造浪漫氛围。\n4. 开设”爱情邮局”，情侣可购买专属明信片，盖上520纪念邮戳，寄给一年后的彼此，景区负责一年后统一寄出。',
+                        press:'标题：520甜蜜暴击！XX景区成告白圣地，多对情侣浪漫求婚\n导语：5月20日，XX景区迎来”甜蜜风暴”，告白电话亭、爱心锁墙、热气球告白等活动让整个景区弥漫着浪漫气息。当日有多对情侣在景区内求婚成功。\n正文：在”告白电话亭”里，李女士收到了男友录制的30秒告白音频，感动得热泪盈眶。最受瞩目的是热气球告白环节，一位男士在升空后掏出戒指单膝跪地，女朋友惊喜掩面点头。景区爱心锁墙上，上千把刻着名字和日期的同心锁在阳光下闪闪发光。餐厅的浪漫晚宴同样一座难求。景区还在”爱情邮局”帮助游客寄出520明信片，这份浪漫将延续到一年后。\n结尾：一位求婚成功的男士表示：”在这里求婚太完美了，谢谢景区为我们创造了如此难忘的回忆。”',
+                        script:'时长：75秒 风格：甜蜜浪漫\n0-15秒：景区入口处，巨型爱心花环，情侣手牵手漫步，音乐轻快\n15-40秒：告白电话亭：女生听音频感动落泪，拥抱；热气球上，男士跪地求婚，女生点头\n40-60秒：情侣在爱心锁墙扣锁，在彩虹阶梯自拍，特写甜蜜互动\n60-75秒：烛光晚餐碰杯，小提琴演奏，情侣微笑依偎，字幕”爱要大声说出来”' }
+                ],
+                6: [
+                    { id:'c6-1', date:'6月（第二个周六）', title:'文化和自然遗产日·非遗传承', formats:['民俗体验','文物故事','直播'], brief:'展示非遗技艺，体验传统手工艺。',
+                        science:'【文化遗产分类】物质文化遗产（文物、建筑群、遗址）与非物质文化遗产（口头传统、表演艺术、社会实践、手工艺等）。我国已有43个项目列入联合国教科文组织非遗名录，居世界第一。\n【本地非遗】介绍3项本地非遗：如剪纸（历史、题材、技法）、泥塑（原料、制作步骤、代表性作品）、地方戏曲（起源、角色、经典唱段），展示实物或视频片段。\n【传承人故事】讲述一位非遗传承人数十年坚守技艺的故事，比如从学徒到省级大师的经历，面临失传的困境及创新传承的努力。',
+                        idea:'1. 邀请非遗传承人现场展示技艺（如剪纸、捏面人、画糖画），在文化馆或商场中庭设体验区，市民可亲手尝试。\n2. 直播传承人制作全过程，观众可在线提问，传承人边做边讲解要领，弹幕互动。\n3. 开发”非遗地图”微信小程序，标注全市非遗项目的位置、传承人信息及体验点，一键导航。\n4. 与学校合作，邀请中小学生担任”小小非遗讲解员”，在活动现场为观众讲解，培养传承意识。',
+                        press:'标题：让非遗”活”起来——文化和自然遗产日XX市非遗体验活动受热捧\n导语：在文化和自然遗产日到来之际，XX市文化馆举办”非遗在身边”体验活动，十余位非遗传承人现场展示技艺，吸引数千市民参与。\n正文：活动现场，剪纸传承人巧手翻飞，一幅”喜迎端午”作品赢得满堂彩；捏面人摊位前小朋友排起长队，不一会儿孙悟空、小猪佩奇便跃然手上。线上直播同步开启，传承人边做边讲解。馆方还推出了”XX非遗地图”小程序，收录全市32个非遗项目的地点及简介，方便市民探寻。小小讲解员的生动介绍也获得一致好评。\n结尾：市文化馆负责人说，非遗需要见人见物见生活，让大家亲手触摸，才能真正传承。',
+                        script:'时长：80秒 风格：纪实+采访\n0-20秒：特写传承人苍老的双手剪出精美窗花，慢动作，碎屑飞舞\n20-45秒：快剪体验区：小朋友捏面人、年轻人学唱地方戏，欢声笑语\n45-65秒：直播界面，网友弹幕”太好看了””求开线上课”，传承人微笑回应\n65-80秒：采访传承人：”只要有人愿意学，我就会一直教下去。”字幕”传承，从了解开始”' },
+                    { id:'c6-2', date:'6月1日', title:'儿童节·亲子嘉年华，萌宠乐翻天', formats:['旅游攻略','图文/海报'], brief:'儿童免票入场，亲子游乐、萌宠互动、手作体验，给孩子一个快乐的六一。',
+                        science:'国际儿童节定于每年6月1日，是为保障儿童权利、反对虐待儿童而设立的节日。在文旅领域，儿童节是家庭出游的重要节点。景区的亲子友好度直接影响家庭游客的选择。除常规游乐设施外，萌宠互动、自然教育、手作工坊等项目越来越受亲子家庭欢迎。儿童节期间推出免票或半价政策，配合精心设计的亲子活动，能吸引大量家庭游客，带动餐饮和周边商品消费，同时传递景区关爱儿童成长的良好社会形象。',
+                        idea:'1. 六一当天，12岁以下儿童凭有效证件免门票，随行家长享8折优惠。\n2. 设置”萌宠乐园”区域，引入羊驼、小矮马、兔子等温顺动物，儿童可在工作人员指导下投喂、抚摸、拍照。\n3. 举办”小小手艺人”体验课，包括彩绘T恤、多肉盆栽种植、动物饼干烘焙等，完成作品可带走。\n4. 巡场小丑表演、泡泡秀等街头演出增加欢乐气氛，每位入园儿童可领取一个动物气球。',
+                        press:'标题：欢声笑语庆六一，XX景区亲子嘉年华童趣满满\n导语：6月1日，XX景区变身儿童乐园，萌宠互动、手作工坊、小丑巡游等活动让近万个亲子家庭度过了一个欢乐的儿童节。\n正文：萌宠乐园里，孩子们围着羊驼和小兔子，小心翼翼地递上胡萝卜条，奶声奶气地喊着”小马乖”。手作区同样人气火爆，一个个白色T恤在孩子们手中变成了独一无二的彩绘作品，多肉盆栽也被精心装扮。小丑精彩的气球表演引来阵阵掌声，泡泡秀让孩子们追逐嬉戏。家长王女士表示：”平时很少有机会让孩子这样接触小动物，今天他玩得特别开心，我们也很放松。”\n结尾：景区负责人表示，亲子市场是景区重要的客源，未来将继续完善亲子设施和项目，让每一个家庭都能在这里留下美好回忆。',
+                        script:'时长：75秒 风格：童趣可爱\n0-15秒：景区入口，孩子们拿着气球，蹦跳入场，轻快儿歌\n15-40秒：萌宠乐园：孩子抚摸羊驼、喂兔子，纯真笑容特写\n40-60秒：手作区：画T恤、种多肉、做饼干，孩子认真而满足\n60-75秒：小丑编气球、泡泡秀，孩子们追逐彩色泡泡，字幕”六一快乐，童心未泯”' },
+                    { id:'c6-3', date:'端午假期', title:'端午节·龙舟竞渡，粽香传情', formats:['民俗体验','直播'], brief:'赛龙舟、包粽子、做香囊、挂艾草，沉浸式体验端午传统文化，亲子家庭首选。',
+                        science:'端午节为农历五月初五，是我国首个入选世界非物质文化遗产的节日。起源说法众多，以纪念爱国诗人屈原流传最广。主要习俗有赛龙舟、吃粽子、挂艾草菖蒲、佩香囊、饮雄黄酒等。龙舟竞渡体现团队协作与拼搏精神；粽子包裹的不仅是美味，更是家国情怀；艾草菖蒲和香囊则有驱蚊辟邪、祈求安康之意。在文旅场景中，端午民俗体验可让游客深入感受传统文化魅力，尤其适合亲子家庭。通过包粽子大赛、旱地龙舟等互动，增强参与感和传播力。',
+                        idea:'1. 在景区湖面举办龙舟竞渡表演，邀请专业队伍展示，并设置旱地龙舟体验区供游客参与，竞赛获胜者获粽子礼盒。\n2. 设立”端午民俗文化街”，划分包粽子教学区（由老字号粽子师傅教做传统粽）、香囊DIY区（提供艾草、薰衣草等药材和布料）、五彩绳编织区。\n3. 景区入口为游客点雄黄、系五彩绳，寓意祈福纳吉；限量赠送艾草束。\n4. 举办”端午诗会”，邀请游客朗诵屈原诗词，参与即送文创书签；同时直播龙舟赛和包粽子盛况，让线上观众云过端午。',
+                        press:'标题：龙舟竞渡粽飘香，XX景区端午民俗活动人气旺\n导语：端午小长假，XX景区推出”龙舟竞渡·粽香传情”系列活动，吸引数万游客前来体验传统端午习俗。包粽子、赛龙舟、做香囊等活动现场排起长队。\n正文：湖面上，几艘龙舟在鼓声中破浪前行，岸上观众呐喊助威，气氛热烈。旱地龙舟区笑声不断，孩子们跨在充气龙舟上比拼速度。在民俗文化街，游客围坐在长桌前，在师傅指导下裹粽叶、缠线绳，亲手包出三角粽、长粽，煮熟后香气扑鼻。香囊DIY区，妈妈们带着孩子将艾草和薰衣草塞进布袋，缝制成精美香囊。景区入口处，工作人员为每位游客系上五彩绳，送上端午祝福。\n结尾：游客刘先生表示：”在这里过端午特别有仪式感，孩子学到了很多传统文化知识，比单纯旅游有意义多了。”',
+                        script:'时长：85秒 风格：传统节日氛围\n0-15秒：航拍湖面龙舟破浪，鼓声阵阵，岸上人山人海\n15-40秒：旱地龙舟比赛，孩子奋力向前，大人加油；包粽子过程，粽叶折角、填入糯米、细线缠绕\n40-65秒：香囊制作，特写药材、缝制，妈妈给孩子挂上香囊；系五彩绳镜头\n65-85秒：游客吃着自己包的粽子，满脸满足，字幕”端午安康，粽香传情”' }
+                ],
+                7: [
+                    { id:'c7-1', date:'7月全月', title:'暑假旅游专题·毕业旅行季·青春不散场', formats:['旅游攻略','沉浸式云游','直播'], brief:'面向毕业生推出专属旅行路线、集体露营、星空晚会，打造青春纪念册。',
+                        science:'毕业旅行起源于欧洲的”大旅行”（Grand Tour），是学生从校园步入社会的过渡期仪式。在中国，随着消费升级，毕业旅行已成为许多学生告别青春、增进友谊的重要方式。7月正值暑期旅游旺季，景区可针对高中、大学毕业生群体，设计富有纪念意义的旅行产品。研究显示，年轻人更看重旅行中的社交分享、独特体验和情感共鸣，而非单纯的观光。因此，打造”可拍照、可互动、可珍藏”的毕业季IP，能够有效吸引这一高传播力客群，并通过社交媒体形成裂变效应。',
+                        idea:'1. 推出”青春不散场”毕业旅行套餐，包含景区门票、特色住宿（星空帐篷/青旅床位）、毕业纪念T恤及电子相册。凭准考证或学生证享受专属优惠。\n2. 每晚在露营基地举办”星空音乐会”，邀请校园乐队弹唱，设置开放式麦克风，毕业生可上台告别感言或唱歌。\n3. 设置”时光胶囊”活动：毕业生写下给十年后自己的信，景区代为封存，并赠送一枚专属金属书签作为凭证。\n4. 联合摄影工作室推出毕业跟拍服务，在景区地标、花海等设置最佳拍摄点，提供学士服租赁和拍照道具，产出高质量社交内容。',
+                        press:'标题：青春启航，XX景区毕业旅行季打造专属回忆\n导语：高考落幕，暑假来临，XX景区面向全国毕业生推出”青春不散场”毕业旅行季活动。星空露营、音乐派对、时光胶囊等特色体验，吸引众多学子前来为青春画上句号。\n正文：在景区的星空露营地，数十顶帐篷错落有致，毕业生们围着篝火弹吉他唱歌，不少人在”告别感言”环节红了眼眶，拥抱好友久久不愿松开。景区设置的”时光胶囊”邮筒前也排起长队，同学们认真写下对未来的期许，交由景区封存保管，约定十年后开启。此外，景区花海和玻璃栈道成为毕业照热门取景点，不少班级集体身着学士服在此定格青春。据统计，7月首周已有超过5000名毕业生入园。\n结尾：景区负责人表示，青春是一次远行，愿每一位毕业生都能在这里留下最美的回忆，然后勇敢地奔赴山海。',
+                        script:'时长：85秒 风格：青春文艺\n0-15秒：火车站/校门口，一群毕业生拖着行李箱出发，叠化到景区门口，打出横幅”我们毕业啦”\n15-45秒：白天游玩画面：花海奔跑、玻璃栈道牵手、搭帐篷比赛；夜晚篝火点燃，吉他弹唱，围坐谈笑\n45-70秒：学生在信纸上认真书写，投入时光胶囊邮筒，特写信封上”致十年后的我”\n70-85秒：全体毕业生跳跃将学士帽抛向空中，慢镜头，字幕”青春不散场，未来皆可期”' },
+                    { id:'c7-2', date:'7月-8月', title:'暑期夏令营·博物少年·探索之旅', formats:['旅游攻略','讲座/培训'], brief:'自然探索、非遗手作、科学实验等主题夏令营，寓教于乐，让孩子沉浸式学习。',
+                        science:'夏令营起源于19世纪的美国，最初旨在通过户外活动强健青少年体魄，现已发展为集科学、艺术、体育、生存技能等多元主题的教育旅行形式。暑期是儿童和青少年课外实践的高峰期，家长对”玩中学”的需求日益增长。文旅景区或博物馆具备独特的自然资源和人文底蕴，非常适合开展科普夏令营：如观察昆虫植物、体验传统手工艺、进行水质检测实验等。通过专业导师带领，孩子们在集体生活中培养独立性、合作力和探究精神，景区则延长了游客停留时间，提升了口碑。',
+                        idea:'1. 开设三天两夜”博物少年”夏令营，围绕景区特色设计课程：如”植物拓染””夜观昆虫””古法造纸””天文观星”等。\n2. 聘请自然教育导师和非遗传承人担任营长，每组配备一名生活老师负责安全与生活照料，在景区官方渠道开放报名。\n3. 结营时举办”小小成果展”，展示营员的拓染作品、自然笔记、手作等，邀请家长参观并颁发证书。\n4. 推出”早鸟价”和”两人同行”优惠，吸引家长组团报名；通过公众号发布每日夏令营花絮，形成持续传播。',
+                        press:'标题：博物馆里过暑假，XX景区”博物少年”夏令营火热开营\n导语：这个暑假，XX景区推出”博物少年”主题夏令营，植物拓染、夜观昆虫、古法造纸等课程让孩子们在山水间探索自然，成为今夏最热门的研学产品之一。\n正文：第一期夏令营开营当天，30名小营员在导师带领下走进森林，用锤子和布料将树叶的纹路拓印成画。晚上大家打着手电筒寻找蟋蟀、观察蜘蛛结网，惊叹声此起彼伏。最受欢迎的是造纸课，孩子们亲手用树皮纸浆制作出一张张花草纸，爱不释手。结营仪式上，家长们看到孩子独立完成的作品和自信的笑容，纷纷点赞。夏令营第一期名额上线三天即被抢光。\n结尾：景区负责人表示，研学旅行是文旅融合的重要方向，景区将继续开发优质课程，为孩子们打开认识世界的另一扇窗。',
+                        script:'时长：80秒 风格：自然探索\n0-15秒：清晨森林阳光穿透树叶，孩子们背着小背包排队出发\n15-45秒：快剪植物拓染（敲击树叶）、夜观昆虫（手电光下发现天牛）、造纸（搅动纸浆、揭纸）\n45-65秒：孩子展示作品，眼睛发亮；生活老师为满头大汗的孩子擦汗\n65-80秒：结营大合影，孩子举着证书欢呼，字幕”探索自然，快乐成长”' }
+                ],
+                8: [                    { id:'c8-1', date:'七夕（农历七月初七）', title:'七夕节·鹊桥相会·浪漫之夜', formats:['旅游攻略','民俗体验'], brief:'打造沉浸式”鹊桥”打卡点，情侣穿汉服夜游，放河灯许愿，营造东方浪漫。',
+                        science:'七夕节起源于汉代，最早是女子向织女星乞求智慧和巧艺的”乞巧节”，后因牛郎织女的爱情传说逐渐演变为中国的情人节。2006年被列入首批国家级非物质文化遗产。相比西方情人节，七夕更具含蓄深沉的东方浪漫色彩，讲究”金风玉露一相逢，便胜却人间无数”的意境。在文旅场景中，可围绕”鹊桥””银河””乞巧””同心结”等元素，打造古风浪漫场景，让游客在体验传统文化的同时，感受独特的东方爱情美学。',
+                        idea:'1. 在景区湖面搭建发光”鹊桥”装置，两岸布满萤火虫灯，营造牛郎织女相会的梦幻场景。情侣可身着汉服（景区提供租赁）携手过桥，由专业摄影师跟拍。\n2. 开展”乞巧”体验：女子在穿针台前比赛”月下穿针”，寓意心灵手巧；情侣可共编同心结或制作红豆手串。\n3. 举办”放河灯”仪式：情侣将写有愿望的荷花灯放入溪流，星星点点随水漂流，场面唯美。\n4. 景区餐厅推出”七夕·长相守”双人套餐，含牛郎织女主题甜点和一壶桂花酒，用餐赠送手写情诗书签。',
+                        press:'标题：鹊桥相会，星河共渡——XX景区七夕古风浪漫之夜惊艳全城\n导语：七夕之夜，XX景区化身为东方爱情圣地，发光鹊桥、萤火虫灯、汉服游园、放河灯等活动让数千名游客沉浸式感受了千年浪漫。\n正文：湖畔的发光鹊桥成为当晚最热门打卡点，数十对情侣身着汉服漫步桥上，摄影师按下快门定格深情凝望的瞬间。”乞巧”穿针台前，女孩们屏气凝神，努力将丝线穿过七根针孔，为心上人祈求祝福。夜色渐深，游客们将写满心愿的荷花灯放入溪中，点点灯光随水波缓缓远去，场面静谧而动人。餐厅的七夕限定套餐同样一座难求，主厨特制的”比翼双飞”甜品广受好评。\n结尾：一对新婚夫妇表示：”在这样美的鹊桥上许下终身之约，比任何仪式都更让人难忘。”景区负责人表示，将继续挖掘传统节日的浪漫基因，让七夕成为景区经典IP。',
+                        script:'时长：80秒 风格：古风唯美\n0-15秒：暮色降临，湖面发光鹊桥亮起，萤火虫灯闪烁，悠扬古筝\n15-45秒：穿汉服情侣携手过桥，回眸微笑；女子穿针引线，特写针孔中穿过丝线\n45-65秒：情侣共编同心结，紧握双手；将荷花灯放入水中，河灯点点倒映水面\n65-80秒：烛光晚餐，碰杯，情侣额头相抵，字幕”七夕，只愿君心似我心”' }
+                ],
+                9: [
+                    { id:'c9-1', date:'9月10日', title:'教师节·桃李芬芳·感恩师恩', formats:['旅游攻略','图文/海报'], brief:'教师凭教师证免票或半价入园，开设教师专属休息区，赠送感恩小礼。',
+                        science:'1985年，第六届全国人大常委会第九次会议确定每年9月10日为教师节，旨在弘扬尊师重教的传统美德。教师群体是暑期后错峰出游的重要力量，且具有较高文化素养，对文旅体验品质要求较高。景区针对教师推出免票或专属优惠，一方面体现社会责任和人文关怀，另一方面也有效拉动九月份淡季客流。结合教师职业特点，设计放松身心、健康关怀类的体验项目，如茶道品鉴、书法体验、养生讲座等，更能赢得教师好感，形成良好口碑传播。',
+                        idea:'1. 9月10日当天，教师凭本人教师资格证可免门票入园，随行家属享半价优惠。\n2. 在景区静谧处设立”教师专属休憩区”，提供免费茶饮、水果和肩颈按摩服务，让老师们放下疲惫。\n3. 举办”写给老师的三行诗”征集活动，游客在留言板上写下对恩师的感谢，景区评选优秀作品在公众号展示并赠送文创。\n4. 联合书店或文创店推出”书香伴师行”礼包，凭教师证享受购书、文创产品8折优惠。',
+                        press:'标题：致敬筑梦人，XX景区教师节专属礼遇温情上线\n导语：9月10日教师节，XX景区推出”桃李芬芳，感恩师恩”特别活动，全国教师凭教师资格证免门票，并享受多项专属暖心服务。\n正文：一大早，景区门口就迎来了不少结伴出游的教师。在教师专属休憩区，按摩椅和免费花茶让刚退休的张老师连声称赞：”教了一辈子书，今天被景区宠成了学生。”许多年轻游客在留言板上写下对老师的祝福，有人写道：”谢谢您当年没有放弃我。”景区茶室举办的茶道品鉴课也吸引了众多教师参与，茶香袅袅中放松身心。景区餐厅还特意准备了”桃李满天下”创意甜点，赠送给用餐的教师。\n结尾：景区负责人表示，教师是灵魂的工程师，希望通过微薄之举，让老师们感受到社会的尊重与温暖。',
+                        script:'时长：65秒 风格：温馨感恩\n0-15秒：景区门口”教师节快乐”横幅，教师持证入园，工作人员微笑递上康乃馨\n15-40秒：休憩区：教师品茶、按肩，舒适放松；留言板上贴满便利贴，特写”老师您辛苦了”\n40-55秒：教师们参与书法、茶道体验，微笑交流\n55-65秒：一群教师合影，齐声”教师节快乐”，字幕”桃李满天下，恩师永铭记”' },
+                    { id:'c9-2', date:'中秋节（农历八月十五）', title:'中秋节·月满中秋·提灯夜游', formats:['民俗体验','直播'], brief:'赏月晚会、亲子月饼DIY、提灯游园、拜月仪式，传承中秋团圆文化。',
+                        science:'中秋节始于唐朝初年，盛行于宋朝，至明清时已成为与春节齐名的中国传统节日之一。祭月、赏月、拜月、吃月饼、饮桂花酒等习俗流传至今，寄托着人们”但愿人长久，千里共婵娟”的美好愿望。月饼最初是祭月的供品，后演变为团圆的象征。提灯夜游和猜灯谜也是中秋的经典活动。在文旅场景中，中秋活动需突出”团圆””明月””思念”的情感内核，通过古典仪式和互动体验，让游客在月光下感受亲情与诗意，尤其适合家庭游客和情侣。',
+                        idea:'1. 举办”月满中秋”赏月晚会：在景区湖畔草坪搭建舞台，设置古筝、洞箫等民乐演奏，举行传统拜月仪式，现场分发切好的巨型月饼供游客品尝。\n2. 开设亲子月饼DIY工坊，由面点师指导制作冰皮月饼或广式月饼，每份材料可做4个，包装精美可带走。\n3. 赠送手提花灯（或付费购买），夜幕降临后组织”提灯夜游”，沿景区步道欣赏中秋主题灯组，终点设置猜灯谜区，猜中兑换小礼品。\n4. 通过直播向未能到场的观众展示圆月升起的瞬间，同时连线不能回家的游子，实现”千里共婵娟”的情感共鸣。',
+                        press:'标题：月满中秋夜，提灯游园时——XX景区中秋活动团圆氛围浓\n导语：中秋佳节，XX景区推出”月满中秋·提灯夜游”系列活动，赏月晚会、月饼DIY、拜月仪式等内容让近万名游客在诗意月光中共度团圆夜。\n正文：傍晚时分，湖畔草坪坐满游客，随着一轮圆月缓缓升起，古筝与洞箫合奏悠扬响起，一场庄重的拜月仪式将人们带入古人的中秋意境。月饼DIY工坊里，孩子们在家长帮助下揉面、包馅、压模，做出印有”团圆”字样的月饼，欢声笑语不断。夜色渐浓，游客手提各色花灯在园区漫步，猜灯谜的摊位前围满开动脑筋的大人小孩。景区直播镜头中，一轮圆月与景区地标交相辉映，直播间里不少无法回家的网友留言”想家了”。\n结尾：一位带着父母来的游客说：”在城市很久没有看到这么圆的月亮了，一家人一起提灯散步，感觉特别温馨。”景区负责人表示，中秋活动旨在让游客重拾传统节日的仪式感与温情。',
+                        script:'时长：85秒 风格：古典温馨\n0-15秒：圆月特写，叠化到景区湖面倒映月亮，古筝音乐起\n15-45秒：拜月仪式：身着汉服的女子行礼，摆放月饼水果；月饼DIY：孩子兴奋压模，成品展示\n45-65秒：游客手提花灯沿路行走，花灯摇曳，猜灯谜摊位笑声\n65-85秒：一家人坐在草坪上赏月吃月饼，孩童依偎在母亲怀里，字幕”但愿人长久，千里共婵娟”' }
+                ],
+                10: [                    { id:'c10-1', date:'10月1-7日', title:'国庆黄金周·畅游中国', formats:['旅游攻略','直播','沉浸式云游'], brief:'国庆假期旅游全攻略，云游热门景区。',
+                        science:'【国庆旅游大数据】历年热门景区TOP10及拥堵时段预测，建议错峰出行（如假期中后段客流减少）。今年预计本地周边游、乡村游持续火爆。\n【预约指南】主要景区已实行分时预约制，通过公众号或小程序提前1-7天预约，放票时间一般为零点。热门时段（上午10点）容易约满，建议选择下午或平日上午。\n【红色旅游】推荐本地红色景点：革命纪念馆（展出珍贵文物和历史照片）、烈士陵园（苍松翠柏，庄严肃穆）、战役遗址（可模拟走一段长征路），并讲述背后感人故事。',
+                        idea:'1. 制作”国庆去哪玩”H5，通过几个问题（偏好自然还是人文、亲子还是情侣、1日还是2日）智能推荐最适合的本地旅游线路。\n2. 每天直播一家景区的实时客流情况，提供拥堵指数参考，介绍小众打卡点分流。\n3. 推出”云游红色记忆”全景专题，将红色教育基地数字化，配专业讲解，方便不便出行的老人和青少年线上参观。\n4. 发布国庆安全文明旅游提示系列海报，提醒游客遵守防疫规定、注意登山和涉水安全。',
+                        press:'标题：国庆黄金周XX文旅活动精彩纷呈，线上线下共享节日盛宴\n导语：国庆假期，XX文旅系统推出线上线下文旅活动共计120余场，涵盖文艺演出、非遗展示、旅游惠民等，让市民和游客度过一个丰富多彩的黄金周。\n正文：市博物馆国庆期间不打烊，并开通”云游红色记忆”线上展厅，浏览量超15万。文旅局官方账号每天进行景区实况直播，为游客提供拥堵指数参考。新上线的”国庆去哪玩”H5因智能推荐路线成为爆款，累计使用人次超8万。各景区严格落实预约制度，旅游秩序井然，游客满意度达98%。\n结尾：据统计，国庆假期全市共接待游客260万人次，实现旅游综合收入22亿元，恢复到疫情前同期水平。',
+                        script:'时长：70秒 风格：大气航拍\n0-20秒：航拍祖国大好河山，长城、故宫、黄山、桂林等快速剪接，壮阔音乐\n20-45秒：穿插本地景区游客笑脸，国旗飘扬，红色景点庄严，孩子向烈士纪念碑敬礼\n45-65秒：直播画面，主持人现场播报客流，推荐小众路线，展示预约二维码\n65-70秒：字幕”七天长假，畅游中国，平安归来”' }
+                ],
+                11: [                    { id:'c11-1', date:'11月11日', title:'双十一旅游年卡·宠粉狂欢·畅游全年', formats:['图文/海报','直播'], brief:'推出景区超值年卡限量发售，直播间专属折扣，锁定忠实客群，提前回笼资金。',
+                        science:'双十一源自电商促销节，如今已扩展为全行业的消费狂欢。对于文旅景区而言，双十一同样是推广年卡、季卡、预售产品的黄金时机。旅游年卡不仅能提前锁定客流、回笼资金，还能提高游客重游率和忠诚度。通过限时折扣、限量秒杀等方式，营造稀缺感和紧迫感，激发消费冲动。同时，年卡用户也是景区的”自来水”，会带动更多亲友入园。推出年卡时需明确权益：不限次入园、停车优惠、消费折扣等，让消费者感觉物超所值。',
+                        idea:'1. 推出”双十一宠粉年卡”，原价399元，双十一当天仅需199元，限量5000张，售完即止。年卡权益包含：全年不限次入园、免费停车、景区内消费9折、生日当月赠送文创礼品。\n2. 在抖音或视频号开设直播专场，主持人详细介绍年卡权益并进行多轮秒杀，每小时放出一批特价年卡，穿插景区风光慢直播和往期活动精彩集锦。\n3. 设置”老带新”裂变机制：已购年卡用户分享专属海报，每成功邀请一位好友购买，可获得景区文创或10元无门槛消费券。\n4. 在公众号提前一周预热，发布”算一笔账”对比图文：单次门票60元，来4次就回本，一年来10次净省200元，直观划算。',
+                        press:'标题：双十一宠粉狂欢！XX景区年卡低至199元，限量秒杀\n导语：双十一当天，XX景区推出限量5000张超值旅游年卡，原价399元直降至199元，引发抢购热潮，当天上午即售出3000余张。\n正文：上午10点，抖音直播间刚一开播就涌入近万人，主持人刚喊出”上链接”，100张秒杀年卡瞬间被抢空。不少网友在弹幕刷屏”终于等到年卡了”。景区同步推出的”老带新”活动也备受欢迎，老用户分享海报后，不少亲友跟单购买。年卡权益十分丰厚，包含全年免门票、免费停车和消费折扣等，许多市民表示”这个价格去两次就回本了，果断入手”。除线上外，景区售票窗口同样排起了购卡长队。\n结尾：景区负责人表示，推出年卡是为了让更多市民把景区当成”后花园”，常来逛逛，后续还会为年卡会员策划专属活动。',
+                        script:'时长：60秒 风格：快节奏促销\n0-10秒：快切景区春夏秋冬四季美景，叠加大字”199元，畅游一整年”，心跳音效\n10-30秒：主持人直播画面：”还剩最后200张！三、二、一，上链接！” 倒计时抢购，弹幕飞速滚动\n30-45秒：展示年卡权益图文：全年免票、停车免费、消费折扣；老用户使用年卡入园的快乐画面\n45-60秒：结尾字幕”限量5000张，错过再等一年”，LOGO' }
+                ],
+                12: [
+                    { id:'c12-1', date:'12月21日（冬至日）', title:'冬至·饺子汤圆，温情暖冬', formats:['民俗体验','志愿服务'], brief:'千人饺子宴、汤圆DIY、暖心慰问环卫工人，让传统节气充满人情味。',
+                        science:'冬至是二十四节气中最早被制订的一个，也是全年白昼最短、黑夜最长的一天。古人认为”冬至一阳生”，是阴阳转化的关键节气，从周代起就有”冬至大如年”的说法。北方地区冬至吃饺子，传说是为纪念医圣张仲景的”祛寒娇耳汤”，寓意不冻耳朵；南方则吃汤圆，象征团圆。在文旅场景中，冬至活动需突出”温暖””亲情””传统习俗”等元素，通过美食制作、互动游戏和公益慰问，让市民和游客在寒冷冬日感受到浓浓暖意。',
+                        idea:'1. 举办”千人饺子宴”：在景区广场搭起长桌，游客可凭门票免费领取一碗现煮的饺子或汤圆，围坐共食，感受传统节气氛围。\n2. 设置”我是面点师”体验区：由面点师现场教授擀皮、包饺子或搓汤圆，亲子家庭参与度最高，现包现煮。\n3. 联合社区和环卫公司，邀请周边环卫工人免门票入园，并送上一份饺子礼盒，传递城市温暖。\n4. 推出”冬至限定伴手礼”：景区文创店售卖以饺子汤圆为主题的冰箱贴、围巾等，吸引游客购买留念。',
+                        press:'标题：冬至大如年，温暖在心间——XX景区饺子宴温情开席\n导语：冬至当天，XX景区摆起千人饺子宴，游客免费品尝热气腾腾的饺子和汤圆，共同度过了一个温暖的冬至。\n正文：上午十点，景区广场长桌上饺子铺得满满当当，游客有序领取，热气升腾。天南地北的游客围坐在一起，边吃边聊，有人分享家乡的冬至习俗，其乐融融。面点体验区里，孩子在师傅指导下擀出歪歪扭扭的饺子皮，逗得家长哈哈大笑。最暖心的是，景区邀请附近的环卫工人免票入园，并送上一份速冻饺子礼盒。一位环卫大叔说：”平时忙没时间包，这份礼物太实在了。”\n结尾：景区负责人表示，冬至不仅是节气，更是传递温情的日子，希望一碗饺子能驱散冬日的寒意，让每个人心里暖暖的。',
+                        script:'时长：70秒 风格：温暖烟火气\n0-15秒：晨雾中景区挂起红灯笼，大锅里热气翻滚，饺子浮起\n15-40秒：游客排队领饺子，围坐长桌边吃边聊；面点区家长孩子一起包饺子，面粉沾在鼻尖上\n40-60秒：工作人员给环卫工人送上饺子礼盒，大叔腼腆微笑\n60-70秒：全景大家举碗，字幕”冬至暖，心里甜”' },
+                    { id:'c12-2', date:'12月24-25日', title:'圣诞节·圣诞集市·梦幻平安夜', formats:['旅游攻略','直播','图文/海报'], brief:'欧式圣诞集市、亮灯仪式、人工飘雪、唱诗班表演，打造纯正圣诞浪漫。',
+                        science:'圣诞节是纪念耶稣诞生的西方传统节日，如今已成为全球性的浪漫节日。圣诞集市起源于德国，最初是为准备过冬物品，现已发展为集美食、手工艺品、娱乐于一体的嘉年华。在中国文旅场景中，圣诞活动以营造浪漫氛围、吸引年轻客群为主要目标。通过圣诞树亮灯、人工飘雪、唱诗班表演等元素，打造适合情侣约会、好友聚会的冬日梦幻场景。需注意在活动中融入中国传统元素，避免过度宗教色彩，突出”温暖””分享””仪式感”等普世价值。',
+                        idea:'1. 搭建”梦幻圣诞集市”，木质小屋售卖热红酒、姜饼人、圣诞饰品和手作文创，播放圣诞音乐营造浓厚氛围。\n2. 傍晚举行”圣诞树亮灯仪式”：伴随倒计时，一棵十几米高的圣诞树被点亮，同时人工造雪机飘下雪花，游客在雪中欢呼。\n3. 邀请本地唱诗班或合唱团现场演唱圣诞颂歌，穿插魔术、杂耍街头表演，增加欢乐互动。\n4. 设置”圣诞邮局”，游客可购买圣诞明信片，盖上专属纪念邮戳，投递到复古邮筒中（景区负责邮寄），给远方亲友寄去节日祝福。',
+                        press:'标题：飘雪啦！XX景区圣诞集市梦幻开启，亮灯仪式惊艳全场\n导语：12月24日平安夜，XX景区圣诞集市热闹开市。圣诞树亮灯、人工飘雪、唱诗班表演等活动，让万余名游客在漫天”雪花”中度过了一个浪漫温暖的圣诞夜。\n正文：傍晚六点整，随着全场倒计时，巨型圣诞树瞬间被彩灯点亮，同时人工造雪机启动，漫天雪花飘洒而下，游客们纷纷举起手机记录这浪漫一幕，情侣们情不自禁在雪中相拥。圣诞集市上，热红酒和烤姜饼的香气弥漫，木质小屋里琳琅满目的圣诞饰品吸引游客驻足挑选。唱诗班的悠扬歌声回荡在广场上，为节日增添了一份庄重与祥和。景区内圣诞邮局前也排起长队，不少游客写下祝福寄给远方的家人和朋友。\n结尾：一位游客说：”在南方难得看到雪，今天在这里满足了所有对圣诞的幻想。”景区负责人表示，圣诞活动是年末的压轴大戏，接下来还将推出跨年盛典。',
+                        script:'时长：80秒 风格：梦幻浪漫\n0-15秒：航拍圣诞集市灯火辉煌，圣诞树傲立中央，音乐盒旋律\n15-45秒：亮灯倒计时，全场高喊，圣诞树瞬间点亮，飘雪洒下，人们仰头伸手接雪，情侣亲吻\n45-65秒：集市内：热红酒冒热气，姜饼人特写，孩子们看魔术表演瞪大眼睛\n65-80秒：唱诗班歌唱，游客在圣诞邮局写明信片投邮筒，字幕”Merry Christmas，温暖相拥”' }
+                ]
+            }
+        },
+        community: {
+            name: '社区/街道办', icon: 'fa-house-chimney',
+            months: {
+                1: [                    { id:'co1-1', date:'1月（腊八节）', title:'腊八节·暖暖邻里情', formats:['民俗体验','邻里故事'], brief:'喝腊八粥起源于宋代，由大米、小米、红豆、绿豆、花生、红枣、莲子、桂圆等多种食材熬制，寓意丰...',
+                        science:'【腊八习俗】喝腊八粥起源于宋代，由大米、小米、红豆、绿豆、花生、红枣、莲子、桂圆等多种食材熬制，寓意丰收和吉祥。在北方还有泡腊八蒜的习俗。\n【冬季养生】腊八粥易于消化吸收，健脾暖胃，尤其适合老年人和儿童。可根据体质加减材料，如糖尿病人少放糖，胃寒者多加姜丝。\n【邻里互助】社区举办腊八节活动，不仅可以弘扬传统文化，更能增进邻里感情，让独居老人感受到社区温暖，构建和谐社区。',
+                        idea:'1. 社区志愿者提前一晚准备食材，凌晨开始用大锅熬制多锅腊八粥，在社区广场设点免费发放。\n2. 组织小分队，将热腾腾的腊八粥和“福”字挂历送到行动不便的独居老人、残疾人家中，陪他们聊天。\n3. 制作图文推送，记录熬粥、派粥、送粥的温暖瞬间，邀请居民在评论区分享自己的腊八记忆。\n4. 联合社区卫生服务站，在派粥点旁设立临时健康咨询台，为老年人免费量血压。',
+                        press:'标题：腊八粥香暖寒冬，邻里互助传温情——XX社区腊八节活动受点赞\n导语：1月7日清晨，XX社区工作人员和志愿者将一碗碗热腾腾的腊八粥送到独居老人和环卫工人手中，用行动诠释“远亲不如近邻”。\n正文：凌晨5点，社区食堂里志愿者们就开始忙碌，糯米、红豆、红枣等十几种食材在大锅里翻腾。上午8点，社区广场的派粥点前已经排起长队。同时，志愿者小分队走进十余位独居老人家中，送上粥和挂历。老人李奶奶拉着志愿者的手说：“每年都想着我们，心里暖和和的。”社区还邀请了书法爱好者现场写春联赠送。\n结尾：社区书记表示，一碗腊八粥不仅暖胃更暖心，以后每年都会坚持举办。',
+                        script:'时长：70秒 风格：温馨纪实\n0-15秒：晨雾中，社区食堂灯火通明，志愿者淘米、切枣，蒸汽升腾\n15-40秒：热粥出锅，大勺搅动；派粥点居民有序排队，手捧热粥，笑眼盈盈\n40-60秒：志愿者敲门送粥，老人惊喜，拉着志愿者的手，连声道谢\n60-70秒：全体志愿者与老人们合影，字幕“腊八粥香，情暖社区”' }
+                ],
+                2: [                    { id:'co2-1', date:'2月（元宵节）', title:'元宵节·欢乐猜灯谜', formats:['民俗体验'], brief:'农历正月十五为元宵节，又称上元节。',
+                        science:'【元宵习俗】农历正月十五为元宵节，又称上元节。吃元宵（汤圆）象征团圆美满；赏花灯、猜灯谜是传统民俗活动，既启迪智慧又热闹有趣。\n【食品安全】糯米制品黏性大，不易消化，老年人及儿童应适量食用，细嚼慢咽。购买速冻汤圆注意查看生产日期及冷链。\n【邻里关系】社区共同开展活动，可拉近不同楼栋居民的距离，促进邻里和谐，营造温馨的社区大家庭氛围。',
+                        idea:'1. 在社区活动室或小广场悬挂红灯笼，每盏灯下系一条灯谜，内容涵盖生活常识、党史知识、成语等，猜中即可兑换汤圆或小礼品。\n2. 邀请会做汤圆的居民现场教授包汤圆，亲子家庭齐动手，体验传统手艺，包好的汤圆可现场煮食或带回家。\n3. 制作电子海报和预告推文，提前发布活动时间、地点和内容，并在居民群里接龙报名。\n4. 录制活动精彩片段，剪辑成短视频发社区公众号和抖音，扩大影响力。',
+                        press:'标题：灯谜汤圆闹元宵，XX社区节日氛围浓\n导语：元宵佳节，XX社区举办“欢乐猜灯谜，邻里包汤圆”活动，百余名居民欢聚一堂，共度团圆时刻。\n正文：活动现场，百余条灯谜下人头攒动，老少居民或凝神思考，或相互讨论，猜中者喜提小奖品。旁边的包汤圆区域更是热闹，在社区志愿者的指导下，孩子们搓出一个个圆滚滚的汤圆，脸上沾满面粉，惹人疼爱。最后，大家围坐一起品尝自己包的汤圆，其乐融融。\n结尾：居民王阿姨说：“这样的活动让年味更浓，邻居们也更亲近了。”',
+                        script:'时长：65秒 风格：喜庆热闹\n0-15秒：活动室红灯笼高挂，居民陆续入场，小朋友兴奋跑动\n15-45秒：居民抬头看灯谜，挠头思考；包汤圆特写，大手握小手一起搓\n45-60秒：热气腾腾的汤圆出锅，大家品尝，互相拜个晚年\n60-65秒：全体居民举碗合影，字幕“元宵快乐，团团圆圆”' }
+                ],
+                3: [
+                    { id:'co3-1', date:'3月5日', title:'学雷锋日·志愿服务暖社区', formats:['志愿服务','图文/海报','温情短片'], brief:'组织志愿者进社区义诊、打扫、关爱老人。',
+                        science:'（人文实践）志愿服务有利于培养社会责任感，增强社区凝聚力。服务内容包括打扫公共区域、为老年人提供陪伴、法律咨询、健康义诊等。参与者需注意安全，听从组织安排。',
+                        idea:'1. 整合社区资源，招募有理发、医疗、维修等技能的居民组成志愿服务队，在社区广场设立便民服务点。\n2. 安排志愿者上门为高龄、独居老人打扫卫生、陪聊解闷，了解生活需求并记录反馈。\n3. 拍摄志愿服务照片，制作“身边雷锋”宣传栏，弘扬正能量。\n4. 与共建单位合作，提供免费法律咨询和金融防骗知识普及。',
+                        press:'略（同前文学校篇志愿活动类似） **视频脚本：** 略',
+                        script:'' },
+                    { id:'co3-2', date:'3月12日', title:'植树节·共建绿色家园', formats:['志愿服务','图文/海报'], brief:'组织居民植树、认养绿植。',
+                        science:'【植树意义】一棵树每年吸收18公斤二氧化碳，释放氧气；树林可防风固沙、减少噪音。社区绿化能提升居住品质，有益居民身心健康。\n【本地常见树种】社区适合种植桂花、樱花、红叶李等观赏树种，既美化环境又易于养护。\n【家庭养护】居民可在阳台种植绿萝、吊兰等观叶植物，或辣椒、番茄等盆栽蔬菜，既能净化空气，又能收获乐趣。',
+                        idea:'1. 组织亲子家庭在社区绿地种植树苗，挂上认养牌，写上孩子名字和寄语，培养爱护植物的意识。\n2. 发放《家庭绿植养护手册》及种子盲盒（如向日葵、含羞草），鼓励居民在阳台种植。\n3. 请园林专家现场讲解修剪、施肥知识，解答居民养护疑问。\n4. 拍摄植树前后对比照片，展示社区绿化变化。',
+                        press:'略 **视频脚本：** 略',
+                        script:'' }
+                ],
+                4: [                    { id:'co4-1', date:'4月（爱国卫生月）', title:'爱国卫生月·清洁家园', formats:['志愿服务'], brief:'春季是蚊虫繁殖期，清除积水、翻盆倒罐能有效减少蚊虫；灭鼠要堵洞、投饵；蟑螂喜潮湿，保持厨房...',
+                        science:'【病媒生物防制】春季是蚊虫繁殖期，清除积水、翻盆倒罐能有效减少蚊虫；灭鼠要堵洞、投饵；蟑螂喜潮湿，保持厨房卫生间干燥。\n【垃圾分类】可回收物（纸、塑料、玻璃、金属）应投入蓝色桶，厨余垃圾（剩饭菜、果皮）投入绿色桶，有害垃圾（电池、药品）投入红色桶，其他垃圾投入灰色桶。正确分类能减少环境污染，促进资源回收。\n【春季传染病】开窗通风，勤洗手，注意饮食卫生，可有效预防流感、诺如病毒等。',
+                        idea:'1. 组织党员、志愿者开展“周末大扫除”，集中清理楼道堆物、绿化带垃圾，铲除小广告。\n2. 设置垃圾分类互动游戏：模拟投放、大转盘答题，以废旧电池兑换绿植。\n3. 发放灭鼠贴、蟑螂药，由社区网格员讲解正确使用方法。\n4. 拍摄环境整治前后对比照片，做成推文，让居民直观感受变化。',
+                        press:'略 **视频脚本：** 略',
+                        script:'' }
+                ],
+                5: [                    { id:'co5-1', date:'5月（母亲节）', title:'母亲节·感恩母亲，温暖社区', formats:['志愿服务','邻里故事'], brief:'骨质疏松是老年女性常见问题，预防应多摄入奶制品、豆制品，适当晒太阳，防跌倒。',
+                        science:'【老年女性健康】骨质疏松是老年女性常见问题，预防应多摄入奶制品、豆制品，适当晒太阳，防跌倒。定期检查骨密度。\n【亲子关系】和谐亲子沟通需要倾听、共情与尊重。母亲节是表达感恩的好时机，一句“妈妈辛苦了”胜过千言万语。',
+                        idea:'1. 为社区70岁以上母亲免费拍摄艺术照，并装裱赠送，留下最美笑容。\n2. 举办亲子花束制作活动，由花艺师指导孩子制作康乃馨花束献给妈妈。\n3. 邀请心理咨询师开展“和谐亲子关系”小型讲座，提供咨询。\n4. 上门慰问失独母亲和单亲妈妈，送上慰问品和社区关怀。',
+                        press:'略 **视频脚本：** 略',
+                        script:'' }
+                ],
+                6: [                    { id:'co6-1', date:'6月5日（世界环境日）', title:'垃圾分类·环保新时尚（世界环境日）', formats:['科普视频','图文/海报','活动招募'], brief:'宣传垃圾分类知识，招募环保志愿者。',
+                        science:'【分类标准】可回收物（玻、金、塑、纸、衣），有害垃圾（电池、灯管、过期药品），厨余垃圾（剩饭剩菜、瓜果皮核、花卉绿植），其他垃圾（受污染的纸张、卫生用品、尘土）。常见误区：大骨头、贝壳因不易粉碎属于其他垃圾，一次性电池无汞属于其他垃圾。\n【变废为宝】厨余垃圾可堆肥制成花土；旧衣物可改造为购物袋或抹布。',
+                        idea:'1. 开发“垃圾分类大作战”微信小游戏，拖拽垃圾到对应桶，计时排名，前30名到社区领奖品。\n2. 举办旧物置换市集，居民用闲置物品交换绿植、日用品，促进资源循环。\n3. 招募垃圾分类志愿督导员，在垃圾集中投放点现场指导，帮助居民养成习惯。\n4. 制作动画短片，展示错误投放的垃圾如何污染环境，正确分类后的资源化利用。',
+                        press:'略 **视频脚本：** 略',
+                        script:'' }
+                ],
+                7: [                    { id:'co7-1', date:'7月（暑假）', title:'暑期儿童夏令营·快乐成长', formats:['活动招募'], brief:'防溺水“六不准”，用电安全（不湿手摸插座），不给陌生人开门，牢记家长电话和110。',
+                        science:'【儿童安全】防溺水“六不准”，用电安全（不湿手摸插座），不给陌生人开门，牢记家长电话和110。\n【兴趣培养】绘画、手工、书法等活动能锻炼专注力和创造力，对儿童大脑发育有益。\n【心理健康】夏令营的集体生活有助于减少屏幕时间，培养社交能力和独立性。',
+                        idea:'1. 联合辖区培训机构、大学生志愿者，开设免费或低偿公益课堂（绘画、书法、科普实验）。\n2. 安排“小小消防员”“小小银行家”等职业体验活动，带孩子走进消防队、银行网点参观。\n3. 每周五下午定为安全教育日，播放动画并演练防震、防火逃生。\n4. 结营时举办作品展览和汇报演出，邀请家长参加。',
+                        press:'略 **视频脚本：** 略',
+                        script:'' }
+                ],
+                8: [                    { id:'co8-1', date:'8月（七夕）', title:'七夕邻里节·幸福百家宴', formats:['邻里故事'], brief:'源于牛郎织女传说，又称“乞巧节”，古代女子会穿针引线祈求心灵手巧。',
+                        science:'【七夕文化】源于牛郎织女传说，又称“乞巧节”，古代女子会穿针引线祈求心灵手巧。如今被视为中国的情人节。\n【饮食卫生】夏季气温高，食物容易变质，百家宴建议现做现吃，凉菜在两小时内食用完毕。\n【邻里关系】研究表明，和谐的邻里关系能显著降低孤独感，提升幸福感。社区百家宴正是促进邻里交流的良好载体。',
+                        idea:'1. 每家带一道拿手菜，在社区广场或活动室拼成长桌宴，互相品尝，投票评选“最受欢迎菜品”。\n2. 邀请社区金婚夫妇分享婚姻保鲜秘诀，传承良好家风。\n3. 设置“巧手穿针”传统游戏，孩子们体验乞巧习俗，连穿三根针者获小礼品。\n4. 社区提供主食、饮料和一次性餐具，安排文艺爱好者即兴表演。',
+                        press:'略 **视频脚本：** 略',
+                        script:'' }
+                ],
+                9: [                    { id:'co9-1', date:'9月（中秋）', title:'中秋团圆·手工月饼DIY', formats:['义诊/体验','民俗体验'], brief:'农历八月十五，赏月、吃月饼、阖家团圆，寓意丰收和幸福。',
+                        science:'【中秋节俗】农历八月十五，赏月、吃月饼、阖家团圆，寓意丰收和幸福。\n【月饼健康】传统月饼高糖高油，三高人群应浅尝辄止，搭配茶水解腻。冰皮月饼相对低脂。\n【社区共情】通过共同制作美食，拉近邻里关系，让新市民和外来人口感受到家一般的温暖。',
+                        idea:'1. 邀请糕点师傅教做冰皮月饼，亲子家庭共同揉面、包馅、压模，材料由社区提供。\n2. 将制作好的月饼包装，由志愿者送给社区孤寡老人、低保户和坚守岗位的物业人员。\n3. 晚上在社区广场举办小型赏月茶话会，居民围坐品茶、吃月饼、拉家常。\n4. 布置中秋主题拍照背景板，供居民合影留念。',
+                        press:'略 **视频脚本：** 略',
+                        script:'' }
+                ],
+                10: [                    { id:'co10-1', date:'10月（重阳节）', title:'重阳节·敬老爱老', formats:['志愿服务','邻里故事','图文/海报'], brief:'慰问高龄老人，举办重阳宴，拍摄邻里温情故事。',
+                        science:'（人文关怀）重阳节又称老人节，倡导全社会尊老敬老。社区为老服务包括生活照料、健康关怀、精神慰藉。\n【老年权益】《老年人权益保障法》规定子女应常回家看看或经常问候。',
+                        idea:'1. 为社区金婚、钻石婚老人拍摄纪念照，弥补年轻时无婚纱照的遗憾，并制作成相册赠送。\n2. 举办社区“百家宴”或“长寿面”活动，老年人欢聚一堂，共享美食。\n3. 征集“我与好邻居”暖心故事，通过社区公众号推送，弘扬孝老爱亲传统。\n4. 志愿者上门为高龄、空巢老人送重阳糕、保暖用品，并帮助检查冬季取暖安全。',
+                        press:'略 **视频脚本：** 略',
+                        script:'' }
+                ],
+                11: [                    { id:'co11-1', date:'11月（感恩节前后）', title:'感恩邻里节·志愿服务大集', formats:['志愿服务','邻里故事'], brief:'参与志愿服务能提升个人归属感和社会价值感，有效降低退休后抑郁风险。',
+                        science:'【志愿服务益处】参与志愿服务能提升个人归属感和社会价值感，有效降低退休后抑郁风险。\n【冬季健康】冬季是心脑血管疾病高发期，注意保暖、监测血压。流感疫苗接种正当时。\n【用电安全】检查取暖设备，使用合格插线板，避免超负荷。',
+                        idea:'1. 整合辖区资源，邀请医院、理发店、家电维修店在社区广场设立便民服务摊位，提供免费或低偿服务。\n2. 设置“感恩留言墙”，居民用便利贴写下对邻居、社区工作人员的感谢话语。\n3. 志愿者上门为高龄老人检修电路、更换老化插头，安装扶手等适老化改造。\n4. 向参与服务的志愿者颁发“社区好邻居”证书和小纪念品。',
+                        press:'略 **视频脚本：** 略',
+                        script:'' }
+                ],
+                12: [                    { id:'co12-1', date:'12月（冬至）', title:'冬至饺子宴·暖心迎新年', formats:['民俗体验','邻里故事'], brief:'冬至是“数九”开端，阴极之至，阳气始生。',
+                        science:'【冬至养生】冬至是“数九”开端，阴极之至，阳气始生。宜温补养阳，适当食用羊肉、萝卜、饺子（寓意“交子”），多食黑色食物如黑芝麻、黑豆。早卧晚起，护阳气。\n【邻里互助】冬至饺子宴是北方多地社区传统项目，通过共同劳动和分享，拉近邻里距离，让社区更有温度。',
+                        idea:'1. 社区提供饺子馅料和面皮，居民分组进行包饺子比赛，设“最快速度”“最佳创意”“最美造型”等奖项。\n2. 煮熟后大家围坐分享，并将部分饺子打包，由社区工作人员和志愿者送至独居、残疾老人家中。\n3. 在活动现场播放冬至文化习俗短片，介绍全国各地冬至饮食差异。\n4. 发放2027年新年挂历和“福”字，提前营造新年氛围。',
+                        press:'略 **视频脚本：** 略',
+                        script:'' }
+                ]
+            }
+        },
+        party: {
+            name: '党建', icon: 'fa-flag',
+            months: {
+                1: [                    { id:'pa1-1', date:'1月1日', title:'元旦新程·主题党日', formats:['科普视频','图文/海报'], brief:'党员必须履行的八项义务包括：学习党的理论、贯彻党的方针、服务人民、遵守党纪、维护团结、开展...',
+                        science:'【党章学习】党员必须履行的八项义务包括：学习党的理论、贯彻党的方针、服务人民、遵守党纪、维护团结、开展批评与自我批评、密切联系群众、发扬新风尚。\n【新年规划】基层党支部应制定年度学习计划、“三会一课”安排和主题党日活动方案，明确责任分工。党员个人可制定理论学习和志愿服务计划。\n【党内关怀】关心困难党员和老党员是党的优良传统，通过走访慰问，把温暖送到心坎上。',
+                        idea:'1. 组织“第一议题”学习，集中学习习近平主席2026年新年贺词，并结合岗位实际谈体会。\n2. 每位党员写下“2026我的服务承诺”，张贴在党务公开栏，接受群众监督。\n3. 支委带队走访慰问退休老党员、生活困难党员，送去学习资料、慰问金和生活物资。\n4. 录制“党员新年寄语”短视频，剪辑后在支部群和公众号推送。',
+                        press:'标题：新年第一课，奋进新征程——XX党支部开展1月主题党日活动\n导语：新年伊始，XX党支部组织全体党员开展“学习新年贺词，汲取奋进力量”主题党日，以学促行开新局。\n正文：会上，支部书记领学了习近平主席2026年新年贺词，党员们结合岗位实际畅谈体会。随后，大家写下“2026我的服务承诺”，包括完成多少次志愿服务、解决多少件群众难事等具体目标，公开接受监督。支部还走访慰问了2名退休老党员，送上学习资料和慰问金，并听他们讲述初心故事。\n结尾：党员们表示，要起好步、开好头，以崭新面貌投入新年工作。',
+                        script:'时长：60秒 风格：庄重奋进\n0-15秒：支部会议室，党员齐聚，领学新年贺词，做笔记\n15-35秒：党员书写承诺卡，特写“完成10次志愿服务”“学习理论著作3本”等，张贴上墙\n35-50秒：慰问老党员，亲切交谈，送上大红“福”字\n50-60秒：全体党员面向党旗，字幕“新的一年，从心出发”' }
+                ],
+                2: [                    { id:'pa2-1', date:'2月', title:'春节·暖心慰问党员', formats:['志愿服务'], brief:'《中国共产党党内关怀帮扶办法》规定，要关心党员身心健康，帮助解决实际困难，特别是对生活困难...',
+                        science:'【党内关怀帮扶】《中国共产党党内关怀帮扶办法》规定，要关心党员身心健康，帮助解决实际困难，特别是对生活困难党员、老党员要定期走访慰问。\n【春节传统与党性】春节是万家团圆的日子，党员坚守岗位、服务群众，体现了舍小家为大家的奉献精神。\n【家风建设】党员应带头传承好家风，廉洁修身、廉洁齐家。',
+                        idea:'1. 支部委员分组带队，上门走访慰问生活困难党员、建国前入党老党员，送上慰问信、年货和春联。\n2. 年轻党员为老党员家贴春联、打扫卫生，听他们讲述革命年代的故事，录制“初心口述史”。\n3. 拍摄“春节我在岗”系列照片或短片，记录春节期间坚守一线的党员身影。\n4. 召开线上“云拜年”茶话会，流动党员和无法回家的党员分享当地过节习俗。',
+                        press:'标题：岁寒情深暖人心——XX党支部春节前走访慰问老党员\n导语：春节临近，XX党支部开展“寒冬送暖”走访慰问活动，为辖区内生活困难党员、老党员送上组织的关怀和新春祝福。\n正文：每到一户，支部成员都与老党员促膝交谈，询问健康状况和生活困难，并送上米面油等慰问品及手写春联。有着50年党龄的赵大爷激动地说：“感谢组织一直记挂着我。”年轻党员还帮助赵大爷打扫了房屋，并录下了他讲述抗美援朝经历的珍贵影像。\n结尾：支部书记表示，老党员是宝贵财富，要用心用情做好服务保障，让他们安享晚年。',
+                        script:'时长：75秒 风格：温情纪实\n0-15秒：支部成员提着慰问品走在小区路上，敲响老党员家门\n15-45秒：走进老党员家，握手，送上春联，一起贴窗花，其乐融融\n45-65秒：老党员拿出老照片，回忆入党故事，年轻党员认真聆听\n65-75秒：合影留念，字幕“慰问一人，温暖一户，带动一片”' }
+                ],
+                3: [                    { id:'pa3-1', date:'3月（两会后）', title:'全国两会精神学习', formats:['直播'], brief:'全国人民代表大会是最高国家权力机关，中国人民政治协商会议是政治协商机构。',
+                        science:'【两会知识】全国人民代表大会是最高国家权力机关，中国人民政治协商会议是政治协商机构。两会通常在3月召开，审议政府工作报告、预算报告等重要文件。\n【政府工作报告要点】重点关注教育、医疗、养老等民生领域的新政策、新目标，如提高基本公共卫生服务经费人均财政补助标准、推进义务教育优质均衡发展等。\n【党员责任】党员应率先学习领会两会精神，向身边群众宣传解读惠民政策，并结合本职岗位抓好落实。',
+                        idea:'1. 组织集中收看两会开闭幕会直播，安排专人记录重点内容。\n2. 印发“政府工作报告一图读懂”折页，分发给支部党员和社区居民。\n3. 利用“学习强国”平台开展两会专题答题竞赛，以党小组为单位比拼。\n4. 开展“我眼中的两会”微感言征集，党员撰写百字心得，择优在党建宣传栏展示。',
+                        press:'标题：学习两会精神，凝聚奋进力量——XX党支部开展专题学习会\n导语：全国两会胜利闭幕后，XX党支部迅速组织专题学习，深入领会政府工作报告核心要义，结合工作实际谋划落实举措。\n正文：支部书记领读了报告中关于民生保障、社会治理等内容，党员们围绕“如何在本职岗位贯彻两会精神”踊跃发言。支部还组织了“学习强国”两会专题答题赛，以赛促学。同时，支部将报告要点制作成通俗易懂的图解，通过社区微信群转发，向居民宣传惠民政策。\n结尾：党员们表示，要将两会精神转化为工作动力，提升服务群众水平。',
+                        script:'时长：65秒 风格：严肃认真\n0-15秒：会议室，党员们收看两会视频，投影屏幕亮着国徽\n15-40秒：分组讨论，笔记特写，党员轮流发言，有人举例说明如何落实\n40-55秒：手机答题界面，排行榜滚动，“学习达人”出炉\n55-65秒：党建宣传栏张贴心得，标题“我眼中的两会”，字幕“学深悟透，笃行实干”' }
+                ],
+                4: [                    { id:'pa4-1', date:'4月（清明节前）', title:'清明祭英烈·精神永传承', formats:['文物故事'], brief:'井冈山精神、长征精神、延安精神、抗战精神等是中国共产党人精神谱系的重要组成部分，核心内涵包...',
+                        science:'【革命精神谱系】井冈山精神、长征精神、延安精神、抗战精神等是中国共产党人精神谱系的重要组成部分，核心内涵包括坚定信念、艰苦奋斗、不怕牺牲、依靠群众等。\n【党史故事】可讲述本地一位烈士事迹，如：18岁的战士在解放战争中用身体堵枪眼，牺牲前留下家书“妈妈，我很好，不要牵挂……”，实际为国捐躯。\n【祭扫礼仪】敬献花篮时需整理挽联，向烈士行三鞠躬礼。参观纪念馆保持肃静，不触摸文物。',
+                        idea:'1. 组织全体党员前往烈士陵园敬献花篮，重温入党誓词，绕行纪念碑一周。\n2. 公众号推送“清明·永远的丰碑”英烈事迹长图，开展线上献花、点烛寄语活动。\n3. 观看红色电影《长津湖》片段，党员座谈交流观后感。\n4. 青年党员诵读烈士家书（如赵一曼致子书、夏明翰就义诗），录音在社区广播播放。',
+                        press:'标题：缅怀革命先烈，赓续红色血脉——XX党支部开展清明祭扫活动\n导语：清明节，XX党支部全体党员来到烈士陵园，向革命先烈敬献花篮，并在纪念碑前重温入党誓词，接受党性洗礼。\n正文：苍松翠柏间，党员们列队肃立，默哀鞠躬。支部书记上前整理挽联，带领大家重温入党誓词，铿锵誓言回荡在陵园上空。随后，大家参观了烈士纪念馆，聆听讲解员讲述先烈们浴血奋战的故事。许多党员在无名烈士墓前驻足，深深鞠躬。\n结尾：青年党员小陈说：“每次祭扫都是一次灵魂的触动，我们要传承遗志，在本职岗位发光发热。”',
+                        script:'时长：80秒 风格：庄严肃穆\n0-20秒：陵园全景，党员手持菊花缓步走上台阶，背景松柏\n20-45秒：敬献花篮，默哀，特写党员凝重的表情；重温誓词，举拳过肩\n45-70秒：馆内参观，凝视历史照片和文物，听讲解员讲述\n70-80秒：阳光透过云层照在党徽上，字幕“缅怀先烈，砥砺前行”' }
+                ],
+                5: [                    { id:'pa5-1', date:'5月4日', title:'五四运动·青春向党', formats:['图文/海报','温情短片'], brief:'纪念五四运动，青年党员风采。',
+                        science:'【五四运动历史意义】1919年5月4日，北京学生率先示威游行，反对巴黎和会损害中国主权，最终发展成全国性的反帝反封建爱国运动，是新民主主义革命的开端，孕育了爱国、进步、民主、科学的五四精神。\n【新时代青年使命】习近平总书记寄语青年：立大志、明大德、成大才、担大任。青年党员应在科技创新、乡村振兴、疫情防控等一线冲锋在前。',
+                        idea:'1. 拍摄青年党员在不同岗位（如医生、教师、工程师、基层干部）奋斗的纪实短片，展现“青春向党”的实际行动。\n2. 组织青年党员、团员到红色教育基地重温入党/入团誓词，由党支部书记领誓。\n3. 发布五四历史知识长图，梳理从1919到2026的重大青春足迹，在公众号推送。\n4. 举办“青春向党”主题演讲或座谈，邀请优秀青年党员分享成长故事。',
+                        press:'标题：弘扬五四精神，汇聚青春力量——XX党支部开展五四主题教育活动\n导语：在五四青年节到来之际，XX党支部组织青年党员、团员开展“青春向党”主题教育活动，通过重温誓词、岗位建功分享、参观纪念馆等，激励青年担当时代使命。\n正文：当天清晨，30余名青年党员在烈士纪念碑前重温入党誓词，誓言铿锵有力。随后举办的“我的青春在一线”分享会上，援鄂护士、扶贫干部等优秀青年代表讲述了亲身经历，令在场者动容。活动还安排参观了五四运动专题展，通过珍贵历史图片和影像，让青年深刻理解五四精神的当代价值。\n结尾：党组织负责人寄语青年，要把爱国情、强国志、报国行自觉融入工作实践中。',
+                        script:'时长：90秒 风格：热血剪辑\n0-15秒：历史黑白影像：五四学生游行队伍，叠加快节奏音乐\n15-50秒：现代青年党员奋战在不同岗位：无影灯下手术、讲台前授课、实验室攻关、田间地头助农\n50-70秒：重温誓词现场，青年庄严举拳，穿插历史与现代宣誓镜头叠化\n70-90秒：字幕“青春万岁，强国有我”，LOGO' }
+                ],
+                6: [                    { id:'pa6-1', date:'6月（迎七一）', title:'迎七一·党的知识竞赛', formats:['科普视频','图文/海报'], brief:'中共一大1921年7月23日在上海召开，代表13名。',
+                        science:'【党史要点】中共一大1921年7月23日在上海召开，代表13名。遵义会议（1935）确立了毛泽东的领导地位。党的七大确立毛泽东思想为指导思想。十一届三中全会开启改革开放。十九大确立习近平新时代中国特色社会主义思想为指导思想。\n【党纪学习教育】新修订的《中国共产党纪律处分条例》于2024年施行，对六项纪律作了细化，党员要知敬畏、存戒惧、守底线。\n【党员义务与权利】八项义务包括学习、工作模范、服务人民、遵纪守法等；八项权利包括参加组织生活、对党提出建议等。',
+                        idea:'1. 采用笔试初赛+现场抢答复赛的形式，各党小组组建3人代表队，增强团队荣誉感。\n2. 竞赛内容涵盖二十大精神、党章、党纪、党史、时事政策等，观众互动环节答对赠红色书籍。\n3. 全程录像，剪辑后作为微党课素材在各党小组学习会上播放。\n4. 设置“风险题”，分值高但答错扣分，增加悬念和观赏性。',
+                        press:'标题：以赛促学，铭记党史——XX党支部举办迎七一知识竞赛\n导语：为迎接建党105周年，XX党支部举办“学党史、感党恩、跟党走”知识竞赛，6支代表队激烈角逐，展现了扎实的理论功底。\n正文：竞赛设必答题、抢答题和风险题三个环节，现场高潮迭起。在“历史事件排序”题中，选手们快速在白板上写出时间线，争分夺秒。最终第一党小组获得一等奖。观众互动环节，台下党员也争先恐后举手抢答，气氛热烈。\n结尾：支部书记表示，知识竞赛不仅检验了学习成果，更激发了全体党员的学习热情。',
+                        script:'时长：70秒 风格：紧张活泼\n0-15秒：竞赛现场，选手入座，主持人宣布开始，台下掌声\n15-45秒：抢答环节，选手快速按铃，有人抢答成功击掌庆祝，有人犯规扣分叹息\n45-60秒：观众举手抢答，答对后收到《习近平的七年知青岁月》等书籍\n60-70秒：颁奖合影，字幕“铭记党史，砥砺前行”' }
+                ],
+                7: [
+                    { id:'pa7-1', date:'7月1日', title:'建党节·不忘初心 牢记使命', formats:['图文/海报','温情短片','直播'], brief:'庆祝中国共产党成立105周年，表彰优秀党员。',
+                        science:'【党的光辉历程】1921年建党，经过28年浴血奋战建立新中国，改革开放40多年创造经济快速发展奇迹，进入新时代全面建成小康社会，到2026年建党105周年。\n【入党誓词】“我志愿加入中国共产党，拥护党的纲领，遵守党的章程……”80字誓词是党员对党的庄严承诺，应常温常新。\n【七一勋章】颁授党内最高荣誉，向优秀共产党员致敬。',
+                        idea:'1. 召开庆祝大会，表彰优秀共产党员、优秀党务工作者和先进基层党组织，穿插播放事迹短片。\n2. 新党员入党宣誓，老党员重温誓词，为老党员代表佩戴“光荣在党50年”纪念章。\n3. 制作“百年征程”数字长卷或动态H5，展示党的重大事件，党员可签名接力。\n4. 组织观看红色电影或大型文献纪录片，撰写心得体会并在宣传栏展示。',
+                        press:'标题：庆祝建党105周年——XX党支部召开“七一”表彰大会\n导语：7月1日，XX党支部隆重召开庆祝中国共产党成立105周年暨“两优一先”表彰大会，表彰优秀党员、优秀党务工作者，新老党员共同宣誓。\n正文：大会在雄壮国歌声中开幕。支部书记致辞回顾党的辉煌历程和支部年度成绩。随后播放了《平凡中的闪耀》优秀党员事迹短片，展示了他们在各自岗位上的担当。在宣誓环节，两名新党员在党旗下庄严宣誓，全体党员起立重温誓词，声音响彻会场。几位老党员获颁“光荣在党50年”纪念章，激动得热泪盈眶。\n结尾：党员们表示要以先进为榜样，在新征程上创造新业绩。',
+                        script:'时长：120秒 风格：庄重深情\n0-20秒：天安门广场升旗（资料画面）叠化到支部会场党旗，国歌响起\n20-55秒：老中青三代党员口述入党初心，穿插不同年代党员工作照片\n55-90秒：表彰大会现场，优秀党员颁奖，新党员宣誓，老党员抚摸纪念章\n90-120秒：全体党员大合唱《没有共产党就没有新中国》，字幕“不忘初心，牢记使命”' },
+                    { id:'pa7-2', date:'7月7日', title:'七七事变·勿忘国耻', formats:['图文/海报','科普视频'], brief:'纪念全民族抗战爆发，开展爱国主义教育。',
+                        science:'【七七事变】1937年7月7日夜，日军在北平西南卢沟桥附近演习时，借口一名士兵失踪，要求进入宛平县城搜查，遭拒后向中国守军开枪射击，又炮轰宛平城，第29军奋起抵抗。七七事变是日本帝国主义全面侵华战争的开始，也是全民族抗战的起点。\n【抗日英雄】佟麟阁、赵登禹两位将军在指挥战斗中壮烈殉国，是抗战中最初牺牲的国军高级将领。\n【伟大抗战精神】天下兴亡、匹夫有责的爱国情怀；视死如归、宁死不屈的民族气节；不畏强暴、血战到底的英雄气概；百折不挠、坚忍不拔的必胜信念。',
+                        idea:'1. 制作“七七事变时间线”长图，从7月7日晚到7月底平津沦陷，清晰呈现事件脉络，在朋友圈和群分享。\n2. 组织党员观看《七七事变》电影或文献纪录片，并在支部群交流感悟。\n3. 登录“中国人民抗日战争纪念馆”线上VR展厅，开展线上参观和献花。\n4. 在爱国主义教育基地或学校开展“勿忘国耻”主题演讲。',
+                        press:'标题：铭记历史，吾辈自强——XX党支部开展纪念七七事变主题教育活动\n导语：今天是七七事变89周年纪念日，XX党支部组织党员通过线上献花、观看史料展览、座谈交流等形式，缅怀抗日英烈，铭记苦难历史。\n正文：上午10时，防空警报试鸣，全体人员肃立默哀。随后，大家观看了短片《卢沟桥的枪声》，重温那段烽火岁月。在“铭记与前行”座谈会上，青年党员踊跃发言，“落后就要挨打的历史教训永远不能忘记。”下午，支部公众号发布了历史知识长图和线上祭奠H5，吸引了数千人参与献花留言。\n结尾：支部书记强调，铭记历史不是为了延续仇恨，而是要以史为鉴，开创未来。',
+                        script:'时长：70秒 风格：历史影像\n0-15秒：黑白纪录片：卢沟桥战火、二十九军士兵奋勇抵抗，机枪扫射\n15-40秒：旁白叙述事变经过，配合历史地图动画，显示日军进攻路线\n40-60秒：现代卢沟桥，小学生手捧鲜花，老兵举手敬礼，和平鸽飞过\n60-70秒：字幕“勿忘国耻，吾辈自强”' }
+                ],
+                8: [                    { id:'pa8-1', date:'8月1日', title:'建军节·致敬最可爱的人', formats:['温情短片','图文/海报'], brief:'慰问退役老兵，讲述军旅故事。',
+                        science:'【建军节由来】1927年8月1日，周恩来、贺龙、叶挺、朱德、刘伯承等领导南昌起义，打响了武装反抗国民党反动派的第一枪。8月1日因此成为中国人民解放军建军纪念日。\n【退役军人保障】《退役军人保障法》自2021年施行，涵盖了退役安置、就业创业、抚恤优待、褒扬激励等内容，保障退役军人合法权益。\n【国防教育】全民应增强国防观念，关心支持国防和军队建设，党员应发挥带头作用。',
+                        idea:'1. 走访慰问辖区内退役老兵，送上慰问品，为他们拍摄军装照（或穿珍藏的旧军装），并录制口述战争历史。\n2. 联合社区卫生服务站，为退役军人提供免费体检，包括血压血糖、心电图、B超等项目。\n3. 组织学生志愿者为老兵表演文艺节目，写感谢信，开展“听老兵讲故事”红色传承活动。\n4. 制作建军节主题海报，发布“致敬最可爱的人”推文。',
+                        press:'标题：庆祝建军99周年——XX党支部开展“致敬最可爱的人”系列活动\n导语：8月1日，XX党支部组织走访慰问退役军人，开展老兵座谈会，并联合社区医院提供免费体检，向“最可爱的人”致以崇高敬意。\n正文：在座谈会上，抗美援朝老兵张大爷虽年逾九旬，仍清晰回忆起当年战斗场景，他说：“若有战，召必回！”在场人员无不动容。随后，医疗志愿者为老兵们进行了血压、血糖、心电图等全面体检，并建立健康档案。同时，支部公众号推出“老兵口述历史”系列短片，首集播放量即破万。\n结尾：支部负责人表示，退役军人是党和国家的宝贵财富，要做好服务保障，让他们安享晚年。',
+                        script:'时长：95秒 风格：采访记录\n0-20秒：老兵缓慢穿上挂满勋章的旧军装，手颤抖着扣上纽扣，对镜端正军帽\n20-55秒：老兵口述战场经历，穿插历史影像资料，声音哽咽：“好多战友，都没回来……”\n55-80秒：体检现场，医生耐心听诊，老兵行军礼感谢，年轻学生献花敬少先队礼\n80-95秒：全体老兵与支部党员合影，字幕“致敬最可爱的人”' }
+                ],
+                9: [
+                    { id:'pa9-1', date:'9月3日', title:'抗战胜利纪念日·铭记胜利', formats:['图文/海报','科普视频'], brief:'纪念中国人民抗日战争胜利81周年。',
+                        science:'【抗战胜利】1945年8月15日，日本宣布无条件投降；9月2日，在东京湾密苏里号战舰上签署投降书；9月3日被确定为中国人民抗日战争胜利纪念日。中国战场是东方主战场，抗击和牵制了日本陆军主力，付出3500万以上军民伤亡的巨大牺牲。\n【意义】抗战胜利是近代以来中国抗击外敌入侵第一次取得完全胜利，洗刷了民族耻辱，提高了国际地位。',
+                        idea:'1. 发布抗战知识在线问答H5，共20题，涵盖重大战役、英雄人物等，满分者可获纪念电子证书。\n2. 组织参观本地抗战纪念馆或登录其线上VR展厅，党员佩戴党徽，庄重参观。\n3. 制作“胜利时刻”历史图文对比：1945年庆祝抗战胜利的老照片与今日中国繁荣景象并列，冲击力强。\n4. 观看抗战题材纪录片《大后方》或《我的抗战》，并组织座谈交流。',
+                        press:'标题：铭记胜利，珍爱和平——XX党支部纪念抗战胜利81周年\n导语：9月3日是中国人民抗日战争胜利纪念日，XX党支部通过线上知识竞赛、观影、座谈等形式，重温抗战历史，缅怀先烈，厚植爱国情怀。\n正文：抗战知识问答H5上线后，吸引了超过5000人次参与，满分率高达35%。下午组织的观影活动中，许多人看到日本投降签字场景时热泪盈眶。青年代表在座谈会上表示，“这和平，来之不易，我们要用行动守护。”当晚，支部公众号推送了“胜利时刻”历史对比图文，展现1945年与今日中国的巨变。\n结尾：历史是最好的教科书，不忘过去，才能更好开创未来。',
+                        script:'时长：60秒 风格：历史对比\n0-20秒：黑白片：1945年9月2日密苏里舰受降仪式，中国代表签字，民众欢庆\n20-40秒：现代中国军队阅兵方阵，航母、歼20战机，画面叠化，激昂音乐\n40-55秒：抗战老兵在纪念碑前献花，少年儿童歌唱《松花江上》\n55-60秒：字幕“铭记历史，珍爱和平”' },
+                    { id:'pa9-2', date:'9月18日', title:'九一八事变·警钟长鸣', formats:['图文/海报','科普视频'], brief:'纪念九一八，开展防空警报试鸣。',
+                        science:'【九一八事变】1931年9月18日夜，日本关东军自炸南满铁路柳条湖段，反诬中国军队破坏，突然炮轰沈阳北大营，进攻沈阳城。由于国民政府的不抵抗政策，东北军大部不战而退，日军在四个月内侵占整个东北，3000多万同胞沦为亡国奴。\n【东北抗联】杨靖宇、赵尚志、赵一曼等英雄在白山黑水间坚持抗战14年，杨靖宇牺牲时胃里只有草根棉絮。\n【防空警报含义】预先警报（鸣36秒停24秒，3遍）、空袭警报（鸣6秒停6秒，15遍）、解除警报（长鸣3分钟）。9月18日上午9时18分，许多城市会拉响防空警报，提醒人们勿忘国耻。',
+                        idea:'1. 制作“九一八事变时间轴”长图，从当晚柳条湖爆炸到1932年2月东北全境沦陷，清晰标注。\n2. 9月18日上午9时18分，组织党员统一默哀3分钟，以简短仪式铭记。\n3. 发布防空警报辨识科普短视频，同时介绍九一八历史。\n4. 参观残历碑等九一八遗址或线上祭奠。',
+                        press:'标题：勿忘九一八，吾辈当自强——XX党支部举行纪念活动\n导语：9月18日是九一八事变95周年纪念日，XX党支部组织党员开展“勿忘国耻”主题纪念活动，上午9时18分全市防空警报拉响，全体人员肃立默哀。\n正文：默哀结束后，支部举行了简短而庄重的宣誓仪式：“铭记历史，吾辈自强。”现场还发布了原创历史长图《九一八·不可忘却的记忆》，在公众号阅读量迅速破万。下午，部分党员代表前往残历碑广场敬献花篮。青年党员表示，这一天是每个中国人都应铭记的日子。\n结尾：历史不能忘，也不敢忘。唯有自强不息，方能避免悲剧重演。',
+                        script:'时长：65秒 风格：严肃纪实\n0-10秒：防空警报响起，行人纷纷驻足，车辆鸣笛，城市瞬间静止\n10-35秒：黑白史实影像：九一八当晚炮火，日军占领沈阳，难民流离失所，旁白沉痛陈述\n35-55秒：现代残历碑特写，默哀人群，学生向纪念碑献花\n55-65秒：字幕“历史不能忘，吾辈当自强”' }
+                ],
+                10: [
+                    { id:'pa10-1', date:'10月1日', title:'国庆节·礼赞祖国', formats:['图文/海报','温情短片','直播'], brief:'庆祝国庆，展示建设成就。',
+                        science:'（展示建设成就，激发爱国热情）\n【建国77周年】1949年10月1日中华人民共和国成立，2026年是77周年。\n【成就展示】高铁里程世界第一、5G技术领先、脱贫攻坚全面胜利。',
+                        idea:'【设计思路】\n1. 直播本单位升旗仪式，全员合唱国歌。\n2. 制作“我与国旗合影”H5，生成专属国庆海报。\n3. 拍摄各行各业奋斗者祝福祖国生日短片。\n4. 线上征集“我家的国庆故事”，择优展播。',
+                        press:'【新闻稿模板】\n标题：庆祝中华人民共和国成立77周年——XX单位举行庄严升旗仪式\n导语：10月1日清晨，XX单位举行升国旗仪式，全体干部职工高唱国歌，共同祝福祖国母亲77华诞。\n正文：7时整，护旗手迈着铿锵步伐护卫国旗走向升旗台。在雄壮的国歌声中，鲜艳的五星红旗冉冉升起，全体人员行注目礼。随后，大家挥动手中小国旗，齐声高喊“祖国，生日快乐！”。单位还同步上线了“我与国旗合影”H5，干部职工纷纷在朋友圈晒出与国旗的“云合影”。\n结尾：党委书记在致辞中表示，要将对祖国的热爱转化为干事创业的强大动力。',
+                        script:'【视频脚本】\n时长：80秒 风格：宏大热烈\n0-20秒：天安门广场升旗仪式（资料），叠化到本单位升旗，国歌奏响\n20-50秒：快剪各地国庆景色：烟花、红灯笼、人们笑容\n50-70秒：本单位职工手持国旗合唱《我和我的祖国》，特写不同岗位\n70-80秒：字幕“礼赞祖国，筑梦未来”' },
+                    { id:'pa10-2', date:'10月22日', title:'红军长征胜利纪念日·弘扬长征精神', formats:['图文/海报','科普视频'], brief:'纪念红军长征胜利90周年。',
+                        science:'【长征重要事件】1934年10月出发，湘江战役、遵义会议（1935.1）、四渡赤水、飞夺泸定桥（1935.5）、过雪山草地，1936年10月三大主力会宁会师。\n【长征精神】坚定信念、奋斗不息；不畏艰险、不怕牺牲；独立自主、实事求是；顾全大局、严守纪律；依靠人民、患难与共。',
+                        idea:'【设计思路】\n1. 制作动态长征路线图H5，点亮重要节点。\n2. 开展“重走长征路”健步走打卡活动。\n3. 征文活动“新时代的长征路”征集心得。\n4. 观看《长征》纪录片，举办分享会。',
+                        press:'【新闻稿模板】\n标题：弘扬长征精神，走好新时代长征路——纪念红军长征胜利90周年\n导语：10月22日是红军长征胜利90周年纪念日，XX单位开展了一系列纪念活动，激励干部职工发扬长征精神，在新征程上奋勇前行。\n正文：单位公众号推送的“长征路线图”H5，以交互形式展现长征关键节点，深受欢迎。线下组织了为期一周的“万步有约”健步走模拟长征，每天对应一段征程。征文中，青年党员写道：“每一代人有每一代人的长征路，我们的长征就是在本职岗位上攻坚克难。”\n结尾：单位领导号召，面对新时代的挑战，要拿出当年红军“爬雪山、过草地”的决心和勇气。',
+                        script:'【视频脚本】\n时长：85秒 风格：动画再现\n0-15秒：动画地图，箭头从瑞金出发，旁白：“1934年10月，一支队伍踏上了史诗般的远征。”\n15-50秒：动画再现湘江血战、遵义会议曙光、飞夺泸定桥、翻越雪山、过草地\n50-70秒：切换现代：高铁穿越高山、大桥横跨峡谷，今昔对比\n70-85秒：字幕“每一代人有每一代人的长征”，LOGO' }
+                ],
+                11: [                    { id:'pa11-1', date:'11月（党风廉政建设教育月）', title:'党风廉政建设教育月', formats:['科普视频','图文/海报'], brief:'党员廉洁自律规范、警示教育、家风建设。',
+                        science:'【廉洁自律准则】党员廉洁自律规范：坚持公私分明、崇廉拒腐、尚俭戒奢、吃苦在前。党员领导干部廉洁自律规范：廉洁从政、廉洁用权、廉洁修身、廉洁齐家。\n【警示教育】分析近期查处的违纪违法典型案例，算好政治账、经济账、名誉账、家庭账、亲情账、自由账、健康账“人生七笔账”，常怀敬畏之心。\n【家风建设】家风连着党风，党员应带头树好家风，管好亲属，构筑反腐倡廉的家庭防线。',
+                        idea:'【设计思路】\n1. 组织党员赴廉政教育基地（如监狱或廉政教育展馆）参观，现场听职务犯罪人员（视频）忏悔，触及灵魂。\n2. 观看中央纪委国家监委摄制的警示教育片《零容忍》或《永远吹冲锋号》选集，并撰写观后感。\n3. 开展“廉洁家书”助廉活动，邀请党员家属写一封情真意切的廉洁叮嘱信，择优在支部会上朗读。\n4. 设计廉洁电脑桌面壁纸、手机屏保，内容为“清正廉洁”书法、莲花图案等，党员自愿下载使用。',
+                        press:'【新闻稿模板】\n标题：清风扬正气，廉洁促发展——XX党支部廉政教育月活动纪实\n导语：11月，XX党支部深入开展党风廉政建设教育月活动，通过参观基地、观看警示片、家书助廉等形式，筑牢党员拒腐防变思想防线。\n正文：在廉政教育基地，一幅幅警示图片、一件件反面案例让党员深受震撼。警示教育片中落马官员声泪俱下的忏悔更是发人深省。支部还发起了“廉洁家书”活动，许多党员家属提笔写道：“不义之财莫伸手，平安团圆才是福。”这些家书在支部会上朗读后，不少党员红了眼眶。\n结尾：支部书记强调，廉洁是党员基本底线，要常怀敬畏之心，守住政治生命线。',
+                        script:'【视频脚本】\n时长：75秒 风格：严肃警醒\n0-15秒：教育基地大门，党徽与“廉”字雕塑，警钟长鸣\n15-45秒：观看警示案例展板，触目惊心数字，职务犯罪庭审画面（处理），党员表情凝重\n45-65秒：家属书写家书，特写“勿以恶小而为之”，支部会上朗读，党员动容\n65-75秒：党员在党旗下庄严承诺，字幕“清正廉洁，永葆本色”' }
+                ],
+                12: [
+                    { id:'pa12-1', date:'12月13日', title:'南京大屠杀死难者国家公祭日', formats:['图文/海报','科普视频'], brief:'缅怀同胞，铭记历史。',
+                        science:'【南京大屠杀】1937年12月13日日军占领南京后，进行了长达40多天的大规模屠杀，30万以上中国平民和战俘被杀害。\n【国家公祭日】2014年设立，以国家名义祭奠，表达铭记历史、维护和平的立场。',
+                        idea:'【设计思路】\n1. 组织烛光纪念活动，现场诵读《和平宣言》。\n2. 制作黑白海报，配以“30万，不是数字，是人”等文案。\n3. 线上献花H5，参与者可点亮虚拟蜡烛。\n4. 开展“和平”主题书画展。',
+                        press:'【新闻稿模板】\n标题：12·13国家公祭日——XX单位举行烛光祭奠活动\n导语：12月13日，南京大屠杀死难者国家公祭日。晚上7时，XX单位全体干部职工手持白菊，在烛光中缅怀南京大屠杀遇难同胞，祈愿和平。\n正文：现场，大家观看了公祭日直播，聆听《和平宣言》。随后，职工代表朗诵了原创诗歌《紫金草》。摇曳的烛光中，许多人热泪盈眶。单位开发的“线上献花”H5同步上线，参与者可点亮虚拟蜡烛并留言，24小时内共点亮蜡烛3万余支。\n结尾：铭记，不只是民族的悲怆，还有落后必亡的训诫；纪念，从不为宣扬复仇，只为许下复兴的心愿：吾辈当自强。',
+                        script:'【视频脚本】\n时长：60秒 风格：肃穆感动\n0-10秒：黑白南京城墙，飘落的雪花，字幕“1937.12.13”\n10-30秒：历史影像：难民奔走、哭泣，旁白沉痛叙述\n30-45秒：现代烛光祭奠，人们手持白菊，低头默哀\n45-55秒：和平鸽飞过，紫金草盛开\n55-60秒：字幕“30万同胞，我们从未忘记”' },
+                    { id:'pa12-2', date:'12月底', title:'年终总结·党员民主评议', formats:['图文/海报'], brief:'总结年度工作，开展批评与自我批评。',
+                        science:'【民主评议流程】个人自评：党员对照党员标准和评议内容，总结一年来思想、工作、作风等方面情况，查找不足。党员互评：其他党员对其进行评议，摆问题、提意见，开展批评与自我批评。民主测评：发放测评表，按“优秀、合格、基本合格、不合格”四个等次对党员进行无记名投票。\n【党性分析】对照《党章》和《廉洁自律准则》，查找在理想信念、宗旨意识、纪律作风等方面的差距，分析根源，制定整改措施。\n【评优表彰】对评为优秀的党员进行表彰，对不合格党员进行教育帮助或组织处理。',
+                        idea:'【设计思路】\n1. 支部书记代表支委会做年度工作报告，全面回顾党建、业务工作，并通报查摆问题情况，接受党员评议。\n2. 党员逐一进行个人总结发言，其他党员对其进行批评帮助，做到“红脸出汗”。\n3. 开展无记名民主测评，当场计票，公布结果，确定优秀党员名单。\n4. 讨论并通过2027年支部工作计划，明确新目标、新任务。',
+                        press:'【新闻稿模板】\n标题：总结提升，再启新程——XX党支部召开年终党员大会暨民主评议\n导语：12月底，XX党支部召开年终总结暨民主评议党员大会，盘点年度工作，开展批评与自我批评，凝聚共识谋划新篇。\n正文：支部书记代表支委报告全年工作，重点回顾了党史学习教育、为民办实事等成效，并自查了理论学习不够系统等问题。随后，党员们开诚布公，自我批评不遮丑，相互批评有辣味，如指出某同志“工作方法简单”“联系群众不够”等。经无记名投票，5名同志被评为年度优秀党员。大会还讨论通过了2027年支部工作计划。\n结尾：党员们表示，将以更加饱满的状态迎接新一年挑战，把会议成果转化为推动工作的动力。',
+                        script:'【视频脚本】\n时长：70秒 风格：纪实会议\n0-15秒：会议室全景，党旗悬挂，支部书记述职，PPT数据图表\n15-45秒：党员轮流发言，有人坦诚不足，有人认真记录；互评环节，诚恳提出意见\n45-60秒：填写测评表，投入投票箱，计票员唱票\n60-70秒：全体鼓掌通过决议，为优秀党员颁奖，合影，字幕“总结过往，展望未来”' }
+                ]
+            }
+        }
+    };
+    let currentIndustry = 'hospital', currentMonth = '6', currentFormat = 'all', currentSearchTerm = '', currentEvents = [];
+    const formatIconMap = {
+        '科普视频': {text:'视频',icon:'fas fa-video'}, '直播':{text:'直播',icon:'fas fa-broadcast-tower'},
+        '义诊/体验':{text:'义诊',icon:'fas fa-notes-medical'}, '温情短片':{text:'温情',icon:'fas fa-heart'},
+        '图文/海报':{text:'图文',icon:'fas fa-image'}, '讲座/培训':{text:'讲座',icon:'fas fa-chalkboard-teacher'},
+        '演练/开放日':{text:'演练',icon:'fas fa-fire-extinguisher'}, '沉浸式云游':{text:'云游',icon:'fas fa-cloud'},
+        '文物故事':{text:'文物',icon:'fas fa-hand-holding-heart'}, '旅游攻略':{text:'攻略',icon:'fas fa-map-location-dot'},
+        '民俗体验':{text:'民俗',icon:'fas fa-mask'}, '志愿服务':{text:'志愿',icon:'fas fa-handshake-angle'},
+        '邻里故事':{text:'邻里',icon:'fas fa-house-user'}, '活动招募':{text:'招募',icon:'fas fa-bullhorn'}
+    };
+    function getFormattedFormat(n){ return formatIconMap[n] || {text:n,icon:'fas fa-tag'}; }
+    function showLoading(){ document.getElementById('loadingOverlay').classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function hideLoading(){ document.getElementById('loadingOverlay').classList.remove('active'); document.body.style.overflow = ''; }
+    function getEvents(i,m,f,s){
+        let fd = [];
+        const dt = DB[i]; if(!dt) return [];
+        const md = dt.months[m]||[];
+        fd = f==='all'? md : md.filter(e=>e.formats&&e.formats.includes(f));
+        if(s){ const t=s.toLowerCase(); fd=fd.filter(e=>e.title.toLowerCase().includes(t)||e.brief.toLowerCase().includes(t)); }
+        return fd;
+    }
+    function updateStats(evs){
+        document.getElementById('statTotal').textContent = evs.length;
+        let v=0,l=0,c=0,w=0,p=0;
+        evs.forEach(e=>{ if(e.formats){ if(e.formats.includes('科普视频'))v++; if(e.formats.includes('直播'))l++; if(e.formats.includes('义诊/体验'))c++; if(e.formats.includes('温情短片'))w++; if(e.formats.includes('图文/海报'))p++; } });
+        document.getElementById('statVideo').textContent=v; document.getElementById('statLive').textContent=l; document.getElementById('statClinic').textContent=c; document.getElementById('statWarm').textContent=w; document.getElementById('statPhoto').textContent=p;
+    }
+    function renderCards(evs, ind){
+        const g=document.getElementById('cardsGrid'), il=document.getElementById('industryLabel'), mt=document.getElementById('monthTitle');
+        const mn=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+        const mName=mn[parseInt(currentMonth)-1]||currentMonth+'月';
+        const idata=DB[ind]; const iname=idata?.name||ind; const icls=idata?.icon||'fa-briefcase';
+        il.innerHTML=`<i class="fas ${icls}"></i> ${iname}`; mt.innerHTML=`<i class="fas fa-calendar-alt"></i> ${mName} 策划方案`;
+        if(!evs||evs.length===0){ g.innerHTML=`<div class="no-results"><i class="fas fa-box-open"></i><h3>暂无活动</h3><p>调整筛选条件试试。</p></div>`; updateStats([]); return; }
+        let h='';
+        evs.forEach(e=>{ const mnf=e.formats&&e.formats.length?getFormattedFormat(e.formats[0]):{text:'活动',icon:'fas fa-tag'};
+            const ot=e.formats?e.formats.map(f=>{ const fmt=getFormattedFormat(f); return `<span class="format-tag"><i class="${fmt.icon}"></i> ${fmt.text}</span>`; }).join('') : '';
+            h+=`<div class="event-card" data-id="${e.id}" data-industry="${ind}" data-month="${currentMonth}"><div class="card-top"><span class="date-badge"><i class="fas fa-calendar-day"></i> ${e.date}</span><span class="main-type-tag"><i class="${mnf.icon}"></i> ${mnf.text}</span></div><h3><i class="fas fa-bullseye"></i> ${e.title}</h3><div class="brief">${e.brief}</div><div class="card-footer"><div class="formats">${ot}</div><span class="click-hint">查看详情 <i class="fas fa-arrow-right"></i></span></div></div>`; });
+        g.innerHTML=h; updateStats(evs);
+        document.querySelectorAll('.event-card').forEach(card=>{ card.addEventListener('click',function(){ showLoading(); const id=this.dataset.id,ind=this.dataset.industry,m=this.dataset.month; setTimeout(()=>{openModal(ind,m,id); hideLoading();},300); }); });
+    }
+    function openModal(ind,m,id){
+        const dt=DB[ind]; if(!dt) return; const evs=dt.months[m]||[]; const e=evs.find(ev=>ev.id===id); if(!e) return;
+        document.getElementById('modalTitle').innerHTML=`<i class="fas fa-bullseye"></i> ${e.title}`;
+        const mf=e.formats?e.formats.map(f=>getFormattedFormat(f).text).join(' · '):'';
+        document.getElementById('modalSub').textContent=`📅 ${e.date}  ·  ${mf}`;
+        document.getElementById('modalScience').innerHTML=(e.science||'暂无内容').replace(/\n/g,'<br>');
+        document.getElementById('modalIdea').innerHTML=(e.idea||'暂无内容').replace(/\n/g,'<br>');
+        document.getElementById('modalPress').innerHTML=(e.press||'暂无内容').replace(/\n/g,'<br>');
+        document.getElementById('modalScript').innerHTML=(e.script||'暂无内容').replace(/\n/g,'<br>');
+        document.querySelectorAll('.tab-content').forEach(t=>{t.classList.remove('active'); t.setAttribute('aria-hidden','true');});
+        document.querySelectorAll('.modal-tabs button').forEach(b=>{b.classList.remove('active'); b.setAttribute('aria-selected','false');});
+        document.getElementById('tab1').classList.add('active'); document.getElementById('tab1').setAttribute('aria-hidden','false');
+        const ft=document.querySelector('.modal-tabs button[data-tab="tab1"]'); ft.classList.add('active'); ft.setAttribute('aria-selected','true');
+        document.getElementById('modalOverlay').classList.add('active'); document.body.style.overflow='hidden';
+    }
+    function closeModal(){ document.getElementById('modalOverlay').classList.remove('active'); document.body.style.overflow=''; }
+    document.getElementById('applyFilters').addEventListener('click',()=>{ showLoading(); currentIndustry=document.getElementById('industrySelect').value; currentMonth=document.getElementById('monthSelect').value; currentFormat=document.getElementById('formatSelect').value; currentSearchTerm=document.getElementById('searchInput').value; const evs=getEvents(currentIndustry,currentMonth,currentFormat,currentSearchTerm); currentEvents=evs; renderCards(evs,currentIndustry); hideLoading(); });
+    document.getElementById('resetFilters').addEventListener('click',()=>{ showLoading(); document.getElementById('industrySelect').value='hospital'; document.getElementById('monthSelect').value='6'; document.getElementById('formatSelect').value='all'; document.getElementById('searchInput').value=''; currentIndustry='hospital'; currentMonth='6'; currentFormat='all'; currentSearchTerm=''; const evs=getEvents(currentIndustry,currentMonth,currentFormat,currentSearchTerm); currentEvents=evs; renderCards(evs,currentIndustry); hideLoading(); });
+    document.getElementById('modalClose').addEventListener('click',closeModal);
+    document.getElementById('modalOverlay').addEventListener('click',function(e){ if(e.target===this) closeModal(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&document.getElementById('modalOverlay').classList.contains('active')) closeModal(); });
+    document.querySelectorAll('.modal-tabs button').forEach(btn=>{ btn.addEventListener('click',function(){ const tid=this.dataset.tab; document.querySelectorAll('.modal-tabs button').forEach(b=>{b.classList.remove('active'); b.setAttribute('aria-selected','false');}); this.classList.add('active'); this.setAttribute('aria-selected','true'); document.querySelectorAll('.tab-content').forEach(t=>{t.classList.remove('active'); t.setAttribute('aria-hidden','true');}); document.getElementById(tid).classList.add('active'); document.getElementById(tid).setAttribute('aria-hidden','false'); }); });
+    window.addEventListener('DOMContentLoaded',()=>{ showLoading(); const evs=getEvents('hospital','6','all',''); currentEvents=evs; renderCards(evs,'hospital'); hideLoading(); document.querySelectorAll('.modal-tabs button').forEach(b=>{ b.setAttribute('id',`modalTabs-${b.dataset.tab}`); }); });
+    </script>
+</body>
+</html>
